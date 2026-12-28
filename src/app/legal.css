@@ -214,35 +214,31 @@ img, svg { max-width: 100%; }
 /* tablet- und 374px-Padding: siehe tokens.css */
 
 /* ============================================================
-   CURSOR — leerer Kreis in Tinte, gefuellt ueber Links/Buttons
-   Position setzt GSAP (transform), Groesse/Fuellung per data-mode.
+   CURSOR — Sucher: Punkt auf dem Zeiger, vier Ecken folgen und legen
+   sich um Links und Buttons. Lage und Groesse setzt Cursor.tsx.
+   difference: in Papier auf Tinte und in Tinte auf Papier sichtbar.
    ============================================================ */
-.cursor {
+.cursor,
+.cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
   pointer-events: none;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--color-fg);
-  border-radius: 50%;
-  background-color: transparent;
+  color: var(--color-bg);
+  mix-blend-mode: difference;
   opacity: 0;
-  transition:
-    width 300ms var(--ease),
-    height 300ms var(--ease),
-    background-color 300ms var(--ease),
-    border-color 300ms var(--ease),
-    opacity 200ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
-.cursor[data-visible="true"] { opacity: 1; }
-.cursor[data-mode="fill"] {
-  width: 56px;
-  height: 56px;
-  background-color: var(--color-fg);
-  border-color: transparent;
-}
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: currentColor; }
+.cursor[data-visible="true"],
+.cursor-dot[data-visible="true"] { opacity: 1; }
+.cursor[data-mode="none"] { opacity: 0; }
+.cursor i { position: absolute; width: 8px; height: 8px; border: 0 solid currentColor; }
+.cursor i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.cursor i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.cursor i:nth-child(3) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.cursor i:nth-child(4) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
 /* nativen Cursor nur ausblenden, wenn der eigene laeuft */
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor,

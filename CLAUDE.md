@@ -26,7 +26,12 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   `messages/en.json`, beide mit denselben Schluesseln.
 - Impressum und Datenschutz nur auf Deutsch; /en/... leitet um.
 - Farben: nur Papier (`--color-bg`) und Tinte (`--color-fg`) samt deren
-  Alpha-Stufen. Kein Farbsystem, keine Farbfelder, alle Schrift schwarz.
+  Alpha-Stufen. Kein Farbsystem, keine weiteren Farben. Tintenflaechen
+  (`.section--ink`, `.ink`: Kontakt, Footer) tauschen nur diese beiden.
+- Leitidee "Ausschnitt verschieben": Hero-Rahmen (`motion/HeroFrame.tsx`,
+  zieh- und per Tastatur bedienbar, oeffnet sich beim Scrollen), Lesefokus
+  mit wanderndem Portraitausschnitt (`motion/ReadingFocus.tsx`), Kontakt
+  oeffnet sich als Flaeche (`motion/PanelReveal.tsx`), Cursor als Sucher.
 - Startseite: genau drei Abschnitte ([ 01 ] décadre, [ 02 ] projekte,
   [ 03 ] kontakt). Ohne echtes Projekt entfaellt projekte, kontakt wird
   [ 02 ]; Nummern und Auswahl nur in `src/lib/sections.ts`.
@@ -55,8 +60,8 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
 - `overflow-x` auf html/body ist `clip`, nicht `hidden` (sonst kein
   position: sticky am Viewport).
 - Globaler UI-Zustand in `src/store/useAppStore.ts`; nichts, was sich pro
-  Frame aendert. Cursor-Zustand per `data-cursor="fill"` (Links und
-  Buttons gelten automatisch als "fill").
+  Frame aendert. Cursor: die Ecken legen sich um Links, Buttons und
+  `data-cursor="fill"`; `data-cursor="none"` blendet sie aus.
 - Die Seite muss ohne JS vollstaendig sichtbar sein.
 
 @AGENTS.md

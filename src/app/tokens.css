@@ -58,3 +58,13 @@
 @media (max-width: 374px) {
   :root { --pad-x: 16px; }
 }
+
+/* Tintenflaeche (Kontakt, Footer): dieselben zwei Farben, vertauscht */
+.section--ink,
+.ink {
+  --color-bg:    #111111;
+  --color-fg:    #F2F1ED;
+  --color-fg-60: rgba(242, 241, 237, 0.60);
+  --color-fg-40: rgba(242, 241, 237, 0.40);
+  --color-fg-15: rgba(242, 241, 237, 0.15);
+}

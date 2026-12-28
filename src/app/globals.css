@@ -98,6 +98,8 @@ html[data-pins] .section-head__num { visibility: hidden; }
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
+.section--ink,
+.ink { background: var(--color-bg); color: var(--color-fg); }
 /* small mono note under the work heading */
 .work__note {
   font-family: var(--font-mono);
@@ -263,13 +265,96 @@ body::after {
 /* ============================================================
    HERO — fullscreen + brutal display
    ============================================================ */
-.hero {
+.hero { position: relative; }
+.hero__stage {
+  --fx: 35%;
+  --fy: 25%;
+  --fw: 44%;
+  --fh: 30%;
   position: relative;
   height: 100vh;
+  height: 100svh;
   min-height: 640px;
   overflow: hidden;
   background: var(--color-bg);
   color: var(--color-fg);
+}
+/* Scrollweg, auf dem sich der Rahmen oeffnet; nur mit JS und Bewegung */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero { height: 200vh; height: 200svh; }
+  html.js .hero__stage { position: sticky; top: 0; }
+}
+/* Verdeckte Ebene, sichtbar nur im Rahmen (HeroFrame) */
+.hero__under {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--color-fg);
+  clip-path: inset(
+    var(--fy)
+    calc(100% - var(--fx) - var(--fw))
+    calc(100% - var(--fy) - var(--fh))
+    var(--fx)
+  );
+}
+.hero__under .hero__title,
+.hero__under .hero__caption,
+.hero__under .hero__scroll { color: var(--color-bg); }
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  filter: brightness(0.72);
+}
+.frame {
+  position: absolute;
+  z-index: 4;
+  left: var(--fx);
+  top: var(--fy);
+  width: var(--fw);
+  height: var(--fh);
+  color: var(--color-fg);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+/* Finger: senkrecht scrollt die Seite, waagerecht angesetzt zieht den Rahmen */
+@media (pointer: coarse) { .frame { touch-action: pan-y; } }
+.frame:active { cursor: grabbing; }
+.frame:focus-visible { outline-offset: 10px; }
+.hero__lens[data-open="true"] .frame { pointer-events: none; }
+.frame__corners i { position: absolute; width: 18px; height: 18px; border: 0 solid currentColor; }
+.frame__corners i:nth-child(1) { top: -6px; left: -6px; border-width: 2px 0 0 2px; }
+.frame__corners i:nth-child(2) { top: -6px; right: -6px; border-width: 2px 2px 0 0; }
+.frame__corners i:nth-child(3) { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; }
+.frame__corners i:nth-child(4) { bottom: -6px; left: -6px; border-width: 0 0 2px 2px; }
+/* Schildchen unter dem Rahmen, am unteren Rand darueber (data-flip) */
+.frame__label {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 10px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: opacity var(--dur) var(--ease);
+}
+.hero__lens[data-flip="true"] .frame__label { top: auto; bottom: 100%; }
+.hero__lens[data-open="true"] .frame__label { opacity: 0; }
+html:not(.js) .frame__label { display: none; }
+@media (max-width: 700px) {
+  .hero__stage { --fx: 16%; --fy: 20%; --fw: 72%; --fh: 30%; }
 }
 .hero__overlay {
   position: relative;
@@ -278,14 +363,12 @@ body::after {
   padding: 0 var(--pad-x);
   display: grid;
   grid-template-rows: 1fr auto;
-  max-width: var(--max-width);
-  margin-inline: auto;
 }
 .hero__title {
   align-self: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(64px, 12vw, 200px);
+  font-size: clamp(64px, min(17vw, 27vh), 340px);
   line-height: 0.95;
   letter-spacing: -0.05em;
   color: var(--color-fg);
@@ -315,7 +398,7 @@ body::after {
 .hero__scroll:link, .hero__scroll:visited { color: var(--color-fg); }
 
 @media (max-width: 640px) {
-  .hero { min-height: 540px; }
+  .hero__stage { min-height: 540px; }
   .hero__title span:nth-child(2) { padding-left: 24px; }
   .hero__title span:nth-child(3) { padding-left: 48px; }
 
@@ -341,10 +424,10 @@ body::after {
    ============================================================ */
 .about__body {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 64px;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(48px, 7vw, 120px);
   align-items: start;
-  margin-top: 80px;
+  margin-top: 96px;
 }
 .about__copy {
   display: flex;
@@ -355,6 +438,26 @@ body::after {
   line-height: 1.55;
 }
 .about__copy p { margin: 0; text-wrap: pretty; }
+/* grosser Lesetext auf der Startseite, links Platz fuer die klebende Nummer */
+.about__body .about__copy {
+  gap: 1.5em;
+  max-width: none;
+  padding-left: 74px;
+  font-size: clamp(21px, 2vw, 32px);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+/* Lesefokus (ReadingFocus) */
+[data-read] { transition: opacity var(--dur-slow) var(--ease); }
+html[data-reading] [data-read]:not([data-active]) { opacity: 0.4; }
+.about__count {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
 .about__slot {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -362,13 +465,23 @@ body::after {
   color: var(--color-bg);
   overflow: hidden;
 }
+@media (min-width: 901px) {
+  .about__slot {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    max-height: calc(100vh - var(--header-height) - 48px);
+    width: 100%;
+  }
+}
 .about__slot-media {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
 }
+html[data-reading] .about__slot-media { transition: transform 900ms var(--ease-out-expo), transform-origin 900ms var(--ease-out-expo); }
 @media (max-width: 900px) {
   .about__body { grid-template-columns: 1fr; gap: 48px; }
   /* gestapelt: Portrait zuerst, dann der Text */
   .about__slot { order: -1; }
+  .about__body .about__copy { padding-left: 0; }
 }
 
 /* ============================================================
@@ -745,35 +858,31 @@ html:not(.js) .gallery__controls { visibility: hidden; }
 .menu__bottom b { color: var(--color-fg); font-weight: 400; white-space: nowrap; }
 
 /* ============================================================
-   CURSOR — leerer Kreis in Tinte, gefuellt ueber Links/Buttons
-   Position setzt GSAP (transform), Groesse/Fuellung per data-mode.
+   CURSOR — Sucher: Punkt auf dem Zeiger, vier Ecken folgen und legen
+   sich um Links und Buttons. Lage und Groesse setzt Cursor.tsx.
+   difference: in Papier auf Tinte und in Tinte auf Papier sichtbar.
    ============================================================ */
-.cursor {
+.cursor,
+.cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
   pointer-events: none;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--color-fg);
-  border-radius: 50%;
-  background-color: transparent;
+  color: var(--color-bg);
+  mix-blend-mode: difference;
   opacity: 0;
-  transition:
-    width 300ms var(--ease),
-    height 300ms var(--ease),
-    background-color 300ms var(--ease),
-    border-color 300ms var(--ease),
-    opacity 200ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
-.cursor[data-visible="true"] { opacity: 1; }
-.cursor[data-mode="fill"] {
-  width: 56px;
-  height: 56px;
-  background-color: var(--color-fg);
-  border-color: transparent;
-}
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: currentColor; }
+.cursor[data-visible="true"],
+.cursor-dot[data-visible="true"] { opacity: 1; }
+.cursor[data-mode="none"] { opacity: 0; }
+.cursor i { position: absolute; width: 8px; height: 8px; border: 0 solid currentColor; }
+.cursor i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.cursor i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.cursor i:nth-child(3) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.cursor i:nth-child(4) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
 /* nativen Cursor nur ausblenden, wenn der eigene laeuft */
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor,
@@ -790,9 +899,6 @@ html:not(.js) .gallery__controls { visibility: hidden; }
 html { overflow-x: clip; width: 100%; max-width: 100%; }
 body { max-width: 100%; }
 canvas, img, video, svg { max-width: 100%; }
-
-/* hero uses the dynamic viewport unit where supported (mobile URL bar) */
-.hero { height: 100vh; height: 100dvh; }
 
 /* safe-area insets — notch / dynamic island / home indicator */
 .hdr {
@@ -812,7 +918,7 @@ canvas, img, video, svg { max-width: 100%; }
 
 /* small phones — scale every nowrap display headline so it fits 320px */
 @media (max-width: 480px) {
-  .hero__title { font-size: clamp(56px, 18vw, 104px); }
+  .hero__title { font-size: 25vw; }
   .hero__title span:nth-child(2) { padding-left: 14px; }
   .hero__title span:nth-child(3) { padding-left: 28px; }
   .section-title { font-size: clamp(44px, 14vw, 72px); }
@@ -830,7 +936,3 @@ canvas, img, video, svg { max-width: 100%; }
   .contact__meta a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-/* very small phones (--pad-x: 16px steht in tokens.css) */
-@media (max-width: 374px) {
-  .hero__title { font-size: clamp(48px, 17vw, 80px); }
-}

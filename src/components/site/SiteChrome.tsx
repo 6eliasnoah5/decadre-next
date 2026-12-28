@@ -66,7 +66,7 @@ export async function SiteHeaderBar({
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "footer" });
   return (
-    <footer>
+    <footer className="ink">
       <div className="ftr">
         <div><b>{t("brand")}</b> {t("left")}</div>
         <div className="center"><LocalClock clockId="clock" /></div>

@@ -22,7 +22,9 @@
   "hero": {
     "label": "intro",
     "caption": "[ elias noah nies — producer — worldwide ]",
-    "scroll": "[ scroll ↓ ]"
+    "scroll": "[ scroll ↓ ]",
+    "frameHint": "[ drag the frame ]",
+    "frameLabel": "Move the picture frame. Arrow keys move it, with Shift they resize it, Enter jumps to the next framing."
   },
   "sections": {
     "order": [

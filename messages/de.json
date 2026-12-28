@@ -22,7 +22,9 @@
   "hero": {
     "label": "einstieg",
     "caption": "[ elias noah nies — producer — weltweit ]",
-    "scroll": "[ scroll ↓ ]"
+    "scroll": "[ scroll ↓ ]",
+    "frameHint": "[ rahmen ziehen ]",
+    "frameLabel": "Bildausschnitt verschieben. Pfeiltasten bewegen den Rahmen, mit Umschalttaste ändern sie seine Größe, Enter springt zum nächsten Ausschnitt."
   },
   "sections": {
     "order": [

@@ -8,6 +8,9 @@ import { projectMeta, VISIBLE_PROJECTS } from "@/lib/content";
 import { getSections, type Section, type SectionKey } from "@/lib/sections";
 import Gallery from "@/components/Gallery";
 import MagneticLink from "@/components/motion/MagneticLink";
+import HeroFrame from "@/components/motion/HeroFrame";
+import PanelReveal from "@/components/motion/PanelReveal";
+import ReadingFocus from "@/components/motion/ReadingFocus";
 import HeroReveal from "@/components/motion/HeroReveal";
 import TextReveal from "@/components/motion/TextReveal";
 import StickyNumbers from "@/components/motion/StickyNumbers";
@@ -65,8 +68,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     </div>
   );
 
+  const heroWords = ["Form", "Frame", "Friction"].map((word) => <span key={word}>{word}</span>);
+
   const paragraphs = (items: string[]) =>
-    items.map((p) => <p key={p.slice(0, 40)} data-split="">{p}</p>);
+    items.map((p) => <p key={p.slice(0, 40)} data-split="" data-read="">{p}</p>);
 
   return (
     <>
@@ -75,22 +80,33 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <main id="top">
 
         {/* ============ HERO ============ */}
+        {/* Papierebene und darunter dieselbe Flaeche mit Portrait; HeroFrame
+            zeigt die untere nur innerhalb des Rahmens. */}
         <section className="hero" aria-label={t("hero.label")}>
-          <div className="hero__overlay">
-            <h1 className="hero__title">
-              <span>Form</span>
-              <span>Frame</span>
-              <span>Friction</span>
-            </h1>
-            <div className="hero__bar">
-              <div className="hero__caption">{t("hero.caption")}</div>
-              <a className="hero__scroll" href={`#${decadre.id}`}>{t("hero.scroll")}</a>
+          <div className="hero__stage">
+            <div className="hero__overlay">
+              <h1 className="hero__title">{heroWords}</h1>
+              <div className="hero__bar">
+                <div className="hero__caption">{t("hero.caption")}</div>
+                <a className="hero__scroll" href={`#${decadre.id}`}>{t("hero.scroll")}</a>
+              </div>
             </div>
+            <HeroFrame label={t("hero.frameLabel")} hint={t("hero.frameHint")}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- statisches Portrait, bewusst ohne next/image */}
+              <img className="hero__photo" src="/images/about-portrait.jpeg" alt="" fetchPriority="high" />
+              <div className="hero__overlay">
+                <p className="hero__title">{heroWords}</p>
+                <div className="hero__bar">
+                  <span className="hero__caption">{t("hero.caption")}</span>
+                  <span className="hero__scroll">{t("hero.scroll")}</span>
+                </div>
+              </div>
+            </HeroFrame>
           </div>
         </section>
 
         {/* ============ [ 01 ] DÉCADRE — wer, warum, was; Text und Portrait ============ */}
-        <section className="section section--close-bottom" id={decadre.id} aria-label={decadre.label}>
+        <section className={projekte ? "section section--close-bottom" : "section"} id={decadre.id} aria-label={decadre.label}>
           {sectionPin(decadre)}
           <div className="container">
             {sectionHead(
@@ -110,6 +126,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 {/* Portrait 4:5, austauschbar; auf Mobil vor dem Text (CSS order) */}
                 {/* eslint-disable-next-line @next/next/no-img-element -- statisches Portrait, bewusst ohne next/image */}
                 <img className="about__slot-media" src="/images/about-portrait.jpeg" alt={t("decadre.portraitAlt")} />
+                {/* Zaehler fuellt ReadingFocus, ohne JS bleibt er leer */}
+                <span className="about__count" aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -117,7 +135,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
         {/* ============ PROJEKTE — Galerie, entfaellt ohne echte Projekte ============ */}
         {projekte && (
-          <section className="section section--close-top section--close-bottom" id={projekte.id} aria-label={projekte.label}>
+          <section className="section section--close-top" id={projekte.id} aria-label={projekte.label}>
             {sectionPin(projekte)}
             {/* Galerie bringt eigene Container mit, die Spur laeuft ueber die volle Breite */}
             <Gallery
@@ -145,7 +163,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         )}
 
         {/* ============ KONTAKT ============ */}
-        <section className="section section--close-top" id={kontakt.id} aria-label={kontakt.label}>
+        <section className="section section--ink" id={kontakt.id} aria-label={kontakt.label}>
           {sectionPin(kontakt)}
           <div className="container">
             {sectionHead(kontakt, <h2 className="section-title" data-split="">{t("contact.title")}</h2>)}
@@ -171,6 +189,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <HeroReveal />
       <TextReveal />
+      <ReadingFocus />
+      <PanelReveal />
       <StickyNumbers />
       <SiteFooter locale={locale} />
     </>
