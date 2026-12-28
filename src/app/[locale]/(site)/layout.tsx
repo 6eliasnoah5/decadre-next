@@ -48,7 +48,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ECEFEA",
+  themeColor: "#EEEEEE",
 };
 
 export default async function SiteLayout({ children, params }: LayoutProps<"/[locale]">) {

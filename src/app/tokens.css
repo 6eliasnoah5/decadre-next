@@ -5,26 +5,26 @@
    ============================================================ */
 :root {
   /* colors -------------------------------------------------- */
-  --color-bg:       #ECEFEA;   /* Papier: kuehles, helles Grau   */
-  --color-fg:       #0E1A15;   /* Tinte: fast schwarzes Gruen    */
+  --color-bg:       #EEEEEE;   /* Papier: helles, neutrales Grau */
+  --color-fg:       #111111;   /* Tinte: fast schwarz           */
 
   /* Papier minus Tinte: ergibt mit mix-blend-mode difference auf Papier genau
      Tinte und wird auf dunklen Fotos hell. Nur fuer die Schrift im Hero. */
-  --color-invert:   #DED5D5;
+  --color-invert:   #DDDDDD;
 
   /* alpha derivatives of --color-fg (NOT separate colors) -- */
-  --color-fg-60: rgba(14, 26, 21, 0.66);   /* meta / captions */
-  --color-fg-40: rgba(14, 26, 21, 0.40);   /* inactive        */
-  --color-fg-15: rgba(14, 26, 21, 0.18);   /* hairline        */
+  --color-fg-60: rgba(17, 17, 17, 0.66);   /* meta / captions */
+  --color-fg-40: rgba(17, 17, 17, 0.40);   /* inactive        */
+  --color-fg-15: rgba(17, 17, 17, 0.18);   /* hairline        */
 
   /* Handy-Bildschirm im Kontakt (ContactPhone), sonst nirgends */
-  --phone-frame: #0B0D0C;
-  --phone-edge:  #59645E;
+  --phone-frame: #0B0B0B;
+  --phone-edge:  #5F5F5F;
   --phone-light: #FFFFFF;
-  --phone-dark:  #111412;
+  --phone-dark:  #121212;
   --phone-blue:  #0068D6;
-  --phone-line:  rgba(17, 20, 18, 0.14);
-  --phone-glass: rgba(18, 36, 28, 0.42);
+  --phone-line:  rgba(18, 18, 18, 0.14);
+  --phone-glass: rgba(24, 24, 24, 0.42);
   /* auf Apple-Geraeten die Systemschrift */
   --font-phone: -apple-system, BlinkMacSystemFont, var(--font-body-src), system-ui, sans-serif;
 
@@ -115,17 +115,17 @@
 
 /* Tintenflaeche (Kontakt, Footer): Papier und Tinte vertauscht */
 .ink {
-  --color-bg:    #0E1A15;
-  --color-fg:    #ECEFEA;
-  --color-fg-60: rgba(236, 239, 234, 0.66);
-  --color-fg-40: rgba(236, 239, 234, 0.50);
-  --color-fg-15: rgba(236, 239, 234, 0.18);
+  --color-bg:    #111111;
+  --color-fg:    #EEEEEE;
+  --color-fg-60: rgba(238, 238, 238, 0.66);
+  --color-fg-40: rgba(238, 238, 238, 0.50);
+  --color-fg-15: rgba(238, 238, 238, 0.18);
 }
 
 /* auf dem Film (Kontakt) braucht Nebentext mehr Kontrast */
 .section--film.ink {
-  --color-fg-60: rgba(236, 239, 234, 0.88);
-  --color-fg-15: rgba(236, 239, 234, 0.34);
+  --color-fg-60: rgba(238, 238, 238, 0.88);
+  --color-fg-15: rgba(238, 238, 238, 0.34);
 }
 
 @media (min-resolution: 1.6dppx) { :root { --photo-scale: 0.75; } }

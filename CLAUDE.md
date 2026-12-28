@@ -39,7 +39,7 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   mit Handy-Bildschirm (`ContactPhone.tsx`, echte Links, nichts Externes),
   Cursor als Sucher.
 - Fotos nur im Hero, alle Schwarz-Weiss, gleicher Look, gleiches Format;
-  Daten in `src/lib/photos.ts`. Videos einfarbig (siehe DESIGN.md) vom eigenen Server
+  Daten in `src/lib/photos.ts`. Videos Schwarz-Weiss vom eigenen Server
   (`LoopVideo`), ohne Ton, anhaltbar. Vor dem Commit Metadaten entfernen,
   Telefonnummern und Kennzeichen unkenntlich machen.
 - Startseite: genau drei Abschnitte ([ 01 ] décadre, [ 02 ] projekte,

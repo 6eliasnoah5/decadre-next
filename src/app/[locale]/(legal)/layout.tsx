@@ -39,7 +39,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ECEFEA",
+  themeColor: "#EEEEEE",
 };
 
 export default async function LegalLayout({ children, params }: LayoutProps<"/[locale]">) {

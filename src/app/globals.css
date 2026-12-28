@@ -495,8 +495,8 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
 .person__copy p { max-width: 56ch; margin: 0; text-wrap: pretty; }
 .loop video { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .loop__toggle { margin-top: 12px; padding: 4px 0; font-family: var(--font-mono); font-size: var(--text-sm); }
-/* Band in Tinte: Wasser, darunter Ziel bis Transparenz. Greift das Gruen
-   vom Seitenende in der Mitte auf. */
+/* Band in Tinte: Wasser, darunter Ziel bis Transparenz. Greift die
+   dunkle Flaeche vom Seitenende in der Mitte auf. */
 .band { margin-top: var(--section-spacing); padding-bottom: var(--section-spacing); }
 .band .points { margin-top: 64px; }
 .loop--wide video { aspect-ratio: auto; height: auto; }

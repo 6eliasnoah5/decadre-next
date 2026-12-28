@@ -12,15 +12,14 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 ## Farben
 | Rolle | Wert | Token |
 |---|---|---|
-| Papier | `#ECEFEA` | `--color-bg` |
-| Tinte | `#0E1A15` | `--color-fg` |
+| Papier | `#EEEEEE` | `--color-bg` |
+| Tinte | `#111111` | `--color-fg` |
 | Nebentext, inaktiv, Linie | Tinte, abgestuft | `--color-fg-60`, `-40`, `-15` |
 
-- Bewusst nur zwei Farben, dazu Fotos in Schwarz-Weiß. Eine
-  Signalfarbe gibt es nicht mehr, sie hat den Fluss unterbrochen.
-- Das dunkle Grün der Tinte kommt zweimal als Fläche (`.ink`): in der Mitte
-  als Band mit Wasser und den Punkten (`.band`), am Ende bei Kontakt und
-  Footer. Die beiden Naturfilme sind im selben Grün eingefärbt.
+- Rein Schwarz, Weiß und Grau, ohne Farbstich, passend zu den Fotos und
+  Filmen. Keine Signalfarbe, sie hat den Fluss unterbrochen.
+- Die Tinte kommt zweimal als Fläche (`.ink`): in der Mitte als Band mit
+  Wasser und den Punkten (`.band`), am Ende bei Kontakt und Footer.
 - Ausnahme: der Handy-Bildschirm (`--phone-*`, `--font-phone`) darf aussehen
   wie ein echtes Gerät, samt Farben und runden Ecken. Nur dort. Kein
   Apple-Logo, keine Symbole von Apple.
@@ -38,8 +37,7 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 - Kein Zoom. Größer als die Auflösung nur in Grenzen (`--photo-scale`).
 - Die Schrift im Einstieg mischt sich mit dem Foto (`--color-invert`), auch
   deshalb nur Schwarz-Weiß. Sonst keine Schrift auf Fotos.
-- Videos stumm, anhaltbar, vom eigenen Server. Elias in Schwarz-Weiß, Wasser
-  und Wald im Grün der Tinte.
+- Videos stumm, in Schwarz-Weiß, anhaltbar, vom eigenen Server.
 - Vor dem Veröffentlichen: Metadaten entfernen, Telefonnummern und
   Kennzeichen unkenntlich machen, erkennbare Personen nur mit Einwilligung.
 
