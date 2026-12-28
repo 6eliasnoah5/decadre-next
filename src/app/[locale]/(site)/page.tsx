@@ -5,14 +5,14 @@ import type { Locale } from "@/i18n/routing";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/lib/site";
 import { HOME_PATHS, localeAlternates, projectPaths } from "@/lib/i18n-meta";
 import { projectMeta, VISIBLE_PROJECTS } from "@/lib/content";
-import { PHOTO_ROWS } from "@/lib/photos";
+import { HERO_PHOTOS } from "@/lib/photos";
 import { getSections, type Section, type SectionKey } from "@/lib/sections";
 import Gallery from "@/components/Gallery";
 import MagneticLink from "@/components/motion/MagneticLink";
 import HeroFrame from "@/components/motion/HeroFrame";
 import PanelReveal from "@/components/motion/PanelReveal";
 import MediaReveal from "@/components/motion/MediaReveal";
-import PhotoGroup from "@/components/PhotoGroup";
+import ContactPhone from "@/components/ContactPhone";
 import LoopVideo from "@/components/LoopVideo";
 import HeroReveal from "@/components/motion/HeroReveal";
 import TextReveal from "@/components/motion/TextReveal";
@@ -20,8 +20,8 @@ import { SiteHeaderBar, SiteFooter } from "@/components/site/SiteChrome";
 
 // Startseite. Alle Texte aus messages/<locale>.json, Sektions-IDs je Sprache.
 // Reihenfolge: Hero, [ 01 ] décadre (Bedeutung, Punkte, Person),
-// projekte (Galerie, nur mit echten Projekten), Fotos, kontakt. Die Nummern
-// kommen aus src/lib/sections.ts.
+// projekte (Galerie, nur mit echten Projekten), kontakt. Fotos nur im
+// Hero. Die Nummern kommen aus src/lib/sections.ts.
 
 type ContactMeta = { label: string; value: string; link?: "email" | "instagram" };
 
@@ -82,14 +82,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 <a className="hero__scroll" href={`#${decadre.id}`}>{t("hero.scroll")}</a>
               </div>
             </div>
-            <HeroFrame label={t("hero.frameLabel")} hint={t("hero.frameHint")}>
-              {/* eslint-disable @next/next/no-img-element -- Fotos unveraendert ausliefern, bewusst ohne next/image */}
-              <img className="frame__photo" src="/images/reiter.jpg" width={1088} height={721} alt="" fetchPriority="high" data-photo="" data-active="" />
-              <img className="frame__photo" src="/images/wandbild.jpg" width={542} height={360} alt="" fetchPriority="low" data-photo="" />
-              <img className="frame__photo" src="/images/stau.jpg" width={542} height={360} alt="" fetchPriority="low" data-photo="" />
-              <img className="frame__photo" src="/images/mauer.jpg" width={542} height={360} alt="" fetchPriority="low" data-photo="" />
-              {/* eslint-enable @next/next/no-img-element */}
-            </HeroFrame>
+            <HeroFrame
+              label={t("hero.frameLabel")}
+              hint={t("hero.frameHint")}
+              next={t("hero.frameNext")}
+              alts={HERO_PHOTOS.map((key) => t(`hero.photos.${key}`))}
+            />
           </div>
         </section>
 
@@ -105,19 +103,28 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               </h2>,
             )}
 
-            {/* Wortbedeutung, darunter ein Foto */}
+            {/* Wortbedeutung */}
             <div className="meaning">
-              <div className="meaning__side">
-                <p className="meaning__entry">
-                  <b lang="fr">{t("decadre.meaning.term")}</b>
-                  <span>{t("decadre.meaning.note")}</span>
-                </p>
-                {/* eslint-disable-next-line @next/next/no-img-element -- statisches Foto, bewusst ohne next/image */}
-                <img className="meaning__photo" src="/images/gang.jpg" width={360} height={542} loading="lazy" alt={t("decadre.photoAlt")} data-frame-in="" />
-              </div>
+              <p className="meaning__entry">
+                <b lang="fr">{t("decadre.meaning.term")}</b>
+                <span>{t("decadre.meaning.note")}</span>
+              </p>
               <p className="meaning__text" data-split="">{t("decadre.meaning.text")}</p>
             </div>
 
+          </div>
+
+          {/* Wasser als Trenner, ueber die volle Breite */}
+          <LoopVideo
+            variant="wide"
+            src="/video/wasser.mp4"
+            poster="/video/wasser.jpg"
+            label={t("video.water")}
+            play={t("video.play")}
+            pause={t("video.pause")}
+          />
+
+          <div className="container">
             <dl className="points">
               {(t.raw("decadre.points") as { label: string; text: string }[]).map((p) => (
                 <div className="points__row" key={p.label}>
@@ -132,8 +139,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 src="/video/elias.mp4"
                 poster="/video/elias.jpg"
                 label={t("decadre.person.videoLabel")}
-                play={t("decadre.person.play")}
-                pause={t("decadre.person.pause")}
+                play={t("video.play")}
+                pause={t("video.pause")}
               />
               <div className="person__copy">
                 <p className="person__lead" data-split="">{t("decadre.person.lead")}</p>
@@ -177,22 +184,17 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           </section>
         )}
 
-        {/* ============ FOTOS — ohne Nummer, dazwischen das Wasser ============ */}
-        <section className="strip" aria-label={t("photos.label")}>
-          <PhotoGroup photos={PHOTO_ROWS[0]} />
-          <LoopVideo
-            wide
-            src="/video/wasser.mp4"
-            poster="/video/wasser.jpg"
-            label={t("photos.videoLabel")}
-            play={t("decadre.person.play")}
-            pause={t("decadre.person.pause")}
-          />
-          <PhotoGroup photos={PHOTO_ROWS[1]} />
-        </section>
-
         {/* ============ KONTAKT ============ */}
-        <section className="section section--signal" id={kontakt.id} aria-label={kontakt.label}>
+        <section className="section section--film ink" id={kontakt.id} aria-label={kontakt.label}>
+          {/* Vorbeiziehender Wald als Hintergrund */}
+          <LoopVideo
+            variant="cover"
+            src="/video/wald.mp4"
+            poster="/video/wald.jpg"
+            label={t("video.forest")}
+            play={t("video.play")}
+            pause={t("video.pause")}
+          />
           <div className="container">
             {sectionHead(kontakt, <h2 className="section-title" data-split="">{t("contact.title")}</h2>)}
 
@@ -200,27 +202,46 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <MagneticLink href={`mailto:${CONTACT_EMAIL}`} split>{t("contact.big")}</MagneticLink>
             </p>
 
-            {/* Aufruf an Leute, die Projekte mit umsetzen wollen */}
-            <div className="join">
-              <p className="join__text" data-split="">{t("contact.joinText")}</p>
-              <a
-                className="join__link"
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("contact.joinSubject"))}`}
-              >
-                {t("contact.joinLink")}
-              </a>
-            </div>
-
-            {/* Eintraege im Raster (mobil zwei Spalten). Ein leerer
-                Wert laesst die Zelle stehen, damit das Raster nicht umbricht. */}
-            <dl className="contact__meta">
-              {(t.raw("contact.meta") as ContactMeta[]).map((item, i) => (
-                <div className="col" key={i}>
-                  <dt className="lbl">{item.label}</dt>
-                  <dd>{metaValue(item)}</dd>
+            <div className="contact__foot">
+              <div>
+                {/* Aufruf an Leute, die Projekte mit umsetzen wollen */}
+                <div className="join">
+                  <p className="join__text" data-split="">{t("contact.joinText")}</p>
+                  <a
+                    className="join__link"
+                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("contact.joinSubject"))}`}
+                  >
+                    {t("contact.joinLink")}
+                  </a>
                 </div>
-              ))}
-            </dl>
+
+                {/* Eintraege im Raster (mobil zwei Spalten). Ein leerer
+                    Wert laesst die Zelle stehen, damit das Raster nicht umbricht. */}
+                <dl className="contact__meta">
+                  {(t.raw("contact.meta") as ContactMeta[]).map((item, i) => (
+                    <div className="col" key={i}>
+                      <dt className="lbl">{item.label}</dt>
+                      <dd>{metaValue(item)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              {/* Handy-Bildschirm mit Instagram und Mail; die Links links bleiben */}
+              <ContactPhone
+                email={CONTACT_EMAIL}
+                instagram={INSTAGRAM_URL}
+                texts={{
+                  label: t("contact.phone.label"),
+                  mail: t("contact.phone.mail"),
+                  to: t("contact.phone.to"),
+                  subject: t("contact.phone.subject"),
+                  draft: t("contact.phone.draft"),
+                  openMail: t("contact.phone.openMail"),
+                  openInstagram: t("contact.phone.openInstagram"),
+                  back: t("contact.phone.back"),
+                }}
+              />
+            </div>
           </div>
         </section>
 

@@ -1,13 +1,12 @@
 /* ============================================================
    TOKENS — change these to retune the system
    Gemeinsame Quelle fuer globals.css (site) und legal.css (legal).
-   Papier, Tinte und eine Signalfarbe.
+   Papier und Tinte.
    ============================================================ */
 :root {
   /* colors -------------------------------------------------- */
   --color-bg:       #ECEFEA;   /* Papier: kuehles, helles Grau   */
   --color-fg:       #0E1A15;   /* Tinte: fast schwarzes Gruen    */
-  --color-signal:   #FF7A3D;   /* Signal: Orange aus dem Hero-Foto */
 
   /* Papier minus Tinte: ergibt mit mix-blend-mode difference auf Papier genau
      Tinte und wird auf dunklen Fotos hell. Nur fuer die Schrift im Hero. */
@@ -103,20 +102,19 @@
   :root { --pad-x: 16px; }
 }
 
-/* Signalflaeche (Kontakt): Tinte auf Orange */
-.section--signal {
-  --color-bg:    var(--color-signal);
-  --color-fg-60: rgba(14, 26, 21, 0.80);
-  --color-fg-15: rgba(14, 26, 21, 0.30);
-}
-
-/* Tintenflaeche (Footer): Papier und Tinte vertauscht */
+/* Tintenflaeche (Kontakt, Footer): Papier und Tinte vertauscht */
 .ink {
   --color-bg:    #0E1A15;
   --color-fg:    #ECEFEA;
   --color-fg-60: rgba(236, 239, 234, 0.66);
   --color-fg-40: rgba(236, 239, 234, 0.50);
   --color-fg-15: rgba(236, 239, 234, 0.18);
+}
+
+/* auf dem Film (Kontakt) braucht Nebentext mehr Kontrast */
+.section--film.ink {
+  --color-fg-60: rgba(236, 239, 234, 0.88);
+  --color-fg-15: rgba(236, 239, 234, 0.34);
 }
 
 @media (min-resolution: 1.6dppx) { :root { --photo-scale: 0.75; } }

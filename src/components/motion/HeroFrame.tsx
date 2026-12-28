@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionCapability } from "@/hooks/useMotionCapability";
 import { useAppStore } from "@/store/useAppStore";
+import { HERO_PHOTOS, PHOTO_HEIGHT, PHOTO_WIDTH, photoSrc, photoSrcSet } from "@/lib/photos";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,7 +14,8 @@ gsap.registerPlugin(ScrollTrigger);
 // Aufloesung hinaus vergroessert, damit es scharf bleibt.
 //
 // Ziehen verschiebt, jede der vier Ecken aendert die Groesse, ein Klick
-// wechselt das Foto ([data-photo]). Tastatur: Pfeile verschieben, mit
+// wechselt das Foto; Balken und Zaehler zeigen, dass es mehrere sind. Daten
+// in src/lib/photos.ts, alle im gleichen Format. Tastatur: Pfeile verschieben, mit
 // Umschalttaste aendern sie die Groesse, Enter wechselt.
 //
 // Hier nur Schwarz-Weiss-Fotos: Die Schrift mischt sich mit dem Foto
@@ -32,22 +34,35 @@ const STEP = 32; // px je Tastendruck
 const MAX_STRETCH = 1.5;
 
 const clamp = gsap.utils.clamp;
-const two = (n: number) => String(Math.round(n * 100)).padStart(2, "0");
+const RATIO = PHOTO_WIDTH / PHOTO_HEIGHT;
+const COUNT = HERO_PHOTOS.length;
+const two = (n: number) => String(n).padStart(2, "0");
 
 export default function HeroFrame({
   label,
   hint,
-  children,
+  next,
+  alts,
 }: {
   label: string;
   hint: string;
-  /** Fotos mit [data-photo], width und height; das erste mit data-active */
-  children: ReactNode;
+  /** Beschriftung des Wechsel-Knopfs */
+  next: string;
+  /** Beschreibungen in der Reihenfolge von HERO_PHOTOS */
+  alts: string[];
 }) {
   const { reducedMotion } = useMotionCapability();
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLButtonElement>(null);
-  const posRef = useRef<HTMLSpanElement>(null);
+  const [photo, setPhoto] = useState(0);
+  // Breite des Fotos fuer die Wahl der Datei; undefined = Startlage im CSS
+  const [width, setWidth] = useState<number | undefined>();
+
+  // Das naechste Foto schon laden, damit der Wechsel sofort kommt
+  useEffect(() => {
+    const following = rootRef.current?.querySelectorAll("img")[(photo + 1) % COUNT];
+    if (following) following.loading = "eager";
+  }, [photo]);
 
   // ---------- Ziehen, Groesse, Tastatur ----------
   useEffect(() => {
@@ -55,37 +70,32 @@ export default function HeroFrame({
     const frame = frameRef.current;
     if (!root || !frame) return;
     const narrow = window.matchMedia("(max-width: 700px), (max-aspect-ratio: 1/1)");
-    const photos = Array.from(root.querySelectorAll<HTMLImageElement>("[data-photo]"));
-    let photo = 0;
-    // von Hand gewaehlte Breite, bleibt ueber einen Fotowechsel erhalten
+    const photos = root.querySelectorAll("img");
+    let current = 0;
+    // von Hand gewaehlte Breite
     let wanted: number | null = null;
 
-    const pixels = () => Number(photos[photo].getAttribute("width"));
-    const ratio = () => pixels() / Number(photos[photo].getAttribute("height"));
     const read = (): Box => ({ x: frame.offsetLeft, y: frame.offsetTop, w: frame.offsetWidth });
     const top = () => document.getElementById("header")?.offsetHeight ?? 0;
     const maxWidth = () =>
       Math.min(
-        (pixels() * MAX_STRETCH) / Math.max(MAX_STRETCH, window.devicePixelRatio),
+        (PHOTO_WIDTH * MAX_STRETCH) / Math.max(MAX_STRETCH, window.devicePixelRatio),
         root.clientWidth,
-        (root.clientHeight - top()) * ratio(),
+        (root.clientHeight - top()) * RATIO,
       );
 
     const note = () => {
       const b = read();
-      if (posRef.current) {
-        posRef.current.textContent = `x ${two(b.x / root.clientWidth)} y ${two(b.y / root.clientHeight)}`;
-      }
-      // Schildchen nach innen, wenn neben dem Rahmen kein Platz ist (schmal
-      // steht es darueber, sonst darunter)
-      const tight = narrow.matches ? b.y < top() + 28 : b.y + b.w / ratio() > root.clientHeight - 32;
+      // Leiste nach innen, wenn neben dem Rahmen kein Platz ist (schmal steht
+      // sie darueber, sonst darunter)
+      const tight = narrow.matches ? b.y < top() + 40 : b.y + b.w / RATIO > root.clientHeight - 44;
       root.dataset.flip = String(tight);
     };
     const place = (b: Box) => {
       const w = clamp(MIN_W, maxWidth(), b.w);
       if (wanted !== null) frame.style.width = `${w}px`;
       frame.style.left = `${clamp(0, root.clientWidth - w, b.x)}px`;
-      frame.style.top = `${clamp(top(), Math.max(top(), root.clientHeight - w / ratio()), b.y)}px`;
+      frame.style.top = `${clamp(top(), Math.max(top(), root.clientHeight - w / RATIO), b.y)}px`;
       note();
     };
     const resize = (b: Box) => {
@@ -94,6 +104,7 @@ export default function HeroFrame({
     };
     const home = () => {
       wanted = null;
+      setWidth(undefined);
       ["left", "top", "width"].forEach((p) => frame.style.removeProperty(p));
       note();
     };
@@ -130,7 +141,7 @@ export default function HeroFrame({
       }
       // Die gegenueberliegende Ecke bleibt stehen. Der Zeiger wird auf die
       // Diagonale projiziert, so folgt die Ecke in beide Richtungen.
-      const r = ratio();
+      const r = RATIO;
       const h = from.w / r;
       const right = from.x + from.w;
       const bottom = from.y + h;
@@ -141,7 +152,9 @@ export default function HeroFrame({
       resize({ x: sx < 0 ? right - w : from.x, y: sy < 0 ? bottom - w / r : from.y, w });
     };
     const onUp = (e: PointerEvent) => {
-      if (e.pointerId === drag?.id) drag = null;
+      if (e.pointerId !== drag?.id) return;
+      drag = null;
+      if (wanted !== null) setWidth(Math.round(wanted));
     };
     // Klick ohne Ziehen (auch Enter und Leertaste): naechstes Foto
     const onClick = () => {
@@ -149,10 +162,13 @@ export default function HeroFrame({
         moved = false;
         return;
       }
-      photo = (photo + 1) % photos.length;
-      photos.forEach((el, i) => el.toggleAttribute("data-active", i === photo));
-      root.style.setProperty("--photo-px", `${pixels()}px`);
-      onResize();
+      const index = (current + 1) % COUNT;
+      current = index;
+      const img = photos[index];
+      img.loading = "eager";
+      // erst zeigen, wenn das Foto da ist; bei schnellen Klicks zaehlt der letzte
+      const show = () => index === current && setPhoto(index);
+      img.decode().then(show, show);
     };
     const onKey = (e: KeyboardEvent) => {
       const dir: Record<string, [number, number]> = {
@@ -169,7 +185,7 @@ export default function HeroFrame({
       if (e.shiftKey) {
         // rechts und hoch groesser, um die Mitte
         const w = clamp(MIN_W, maxWidth(), b.w + 2 * (d[0] - d[1]));
-        resize({ x: b.x - (w - b.w) / 2, y: b.y - (w - b.w) / ratio() / 2, w });
+        resize({ x: b.x - (w - b.w) / 2, y: b.y - (w - b.w) / RATIO / 2, w });
       } else {
         place({ x: b.x + d[0], y: b.y + d[1], w: b.w });
       }
@@ -239,15 +255,37 @@ export default function HeroFrame({
   return (
     <div ref={rootRef} className="hero__lens">
       <button ref={frameRef} type="button" className="frame" aria-label={label} data-cursor="none">
-        <span className="frame__photos" aria-hidden="true">{children}</span>
+        <span className="frame__photos" aria-hidden="true">
+          {HERO_PHOTOS.map((key, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- eigene Dateigroessen, bewusst ohne next/image
+            <img
+              key={key}
+              className="frame__photo"
+              sizes={width ? `${width}px` : "(max-width: 700px) 84vw, 52vw"}
+              srcSet={photoSrcSet(key)}
+              src={photoSrc(key)}
+              width={PHOTO_WIDTH}
+              height={PHOTO_HEIGHT}
+              alt=""
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              data-active={i === photo ? "" : undefined}
+            />
+          ))}
+        </span>
         <span className="frame__grips" aria-hidden="true">
           <i data-grip="nw" /><i data-grip="ne" /><i data-grip="se" /><i data-grip="sw" />
         </span>
-        <span className="frame__label" aria-hidden="true">
-          <span>{hint}</span>
-          <span ref={posRef} className="frame__pos" />
+        <span className="frame__bar" aria-hidden="true">
+          <span className="frame__ticks">
+            {HERO_PHOTOS.map((key, i) => <i key={key} data-on={i === photo ? "" : undefined} />)}
+          </span>
+          <span className="frame__count">{`${two(photo + 1)} / ${two(COUNT)}`}</span>
+          <span className="frame__next">{next}</span>
+          <span className="frame__hint">{hint}</span>
         </span>
       </button>
+      <span className="sr-only" role="status">{`${two(photo + 1)} / ${two(COUNT)}: ${alts[photo]}`}</span>
     </div>
   );
 }

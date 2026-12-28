@@ -23,9 +23,17 @@
     "label": "intro",
     "caption": "[ elias noah nies — producer — worldwide ]",
     "scroll": "[ scroll ↓ ]",
-    "frameHint": "[ drag / corners / click ]",
+    "frameHint": "drag, resize at the corners",
     "frameLabel": "Photo behind the lettering. Arrow keys move it, with Shift they resize it, Enter switches the photo.",
-    "lead": "Documentary and investigative work in film, photography and text."
+    "lead": "Documentary and investigative work in film, photography and text.",
+    "frameNext": "[ next photo → ]",
+    "photos": {
+      "stau": "Queue of cars, a boy standing at the roadside",
+      "tankstelle": "Petrol station on a country road below a mountainside, two people on a scooter",
+      "obststand": "Roadside fruit stand, a woman sitting by the crates, melons stacked beside her",
+      "reiter": "Rider on a hill, parked cars behind",
+      "container": "Rubbish container covered in graffiti in a street at night"
+    }
   },
   "sections": {
     "order": [
@@ -83,9 +91,7 @@
     "person": {
       "lead": "I'm Elias Noah Nies. Producer.",
       "text": "I trained as an industrial engineer, led AI and software projects, and built an EdTech company before a placement brought me into video production; I currently work as a producer in-house. Structural thinking on one side, visual instinct on the other. I can read the engineering and I can shoot the film, and I don't think those are separate fields.",
-      "videoLabel": "Elias Noah Nies sitting on a bench, drinking coffee",
-      "play": "[ play ]",
-      "pause": "[ pause ]"
+      "videoLabel": "Elias Noah Nies sitting on a bench, drinking coffee"
     },
     "more": "[ + read more ]",
     "body": [
@@ -97,24 +103,7 @@
       "Alongside the investigative work I like working with people who built something real. Founders and teams who can talk about their product without needing a slide. Emerging fashion labels. Performance and sport brands treating movement as a cultural field rather than lifestyle content. Artists and cultural operators building something that doesn't fit an existing category.",
       "The subject is secondary. The question is whether it should reach people it currently doesn't."
     ],
-    "keywords": "producing · photo · video · styling",
-    "photoAlt": "Narrow corridor with handrails in yellowish light"
-  },
-  "photos": {
-    "label": "photos",
-    "videoLabel": "Moving water surface, dark waves with bright edges",
-    "alt": {
-      "meer": "Two parked cars on a seafront road, between them a person on a bench seen from behind",
-      "mauer": "Parked estate car in a narrow street beside a stone wall, black and white",
-      "wandbild": "Mural of veiled figures and a horse, black and white",
-      "daecher": "View over tiled roofs and apartment buildings in a city",
-      "felsen": "Camper van at the side of a road below a high rock face",
-      "stau": "Cars in a traffic jam, a person standing at the roadside, black and white",
-      "haus": "White house with a red tiled roof on a road below a wooded slope",
-      "fassade": "Facade of an apartment block with balconies, shutters and air conditioners",
-      "lkw": "Orange truck with watermelons on its bed in front of dark woods",
-      "berge": "Grassy hills in front of a mountain range"
-    }
+    "keywords": "producing · photo · video · styling"
   },
   "projekte": {
     "title": "Projects.",
@@ -169,7 +158,17 @@
         "value": "[ ↗ instagram ]",
         "link": "instagram"
       }
-    ]
+    ],
+    "phone": {
+      "label": "Phone with Instagram and mail",
+      "mail": "mail",
+      "to": "to",
+      "subject": "subject",
+      "draft": "Hello Elias",
+      "openMail": "[ → open mail ]",
+      "openInstagram": "[ ↗ open profile ]",
+      "back": "[ ← back ]"
+    }
   },
   "footer": {
     "brand": "Décadre",
@@ -178,5 +177,11 @@
     "imprint": "[ legal notice ]",
     "privacy": "[ privacy ]",
     "base": "© 2026 décadre. all rights reserved."
+  },
+  "video": {
+    "play": "[ play ]",
+    "pause": "[ pause ]",
+    "water": "Moving water surface",
+    "forest": "Forest passing by a window"
   }
 }

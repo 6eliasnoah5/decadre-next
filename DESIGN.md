@@ -14,25 +14,26 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 |---|---|---|
 | Papier | `#ECEFEA` | `--color-bg` |
 | Tinte | `#0E1A15` | `--color-fg` |
-| Signal | `#FF7A3D` | `--color-signal` |
 | Nebentext, inaktiv, Linie | Tinte, abgestuft | `--color-fg-60`, `-40`, `-15` |
 
-- Die Farben kommen aus dem Foto des Melonenlasters: Lack und dunkler Wald.
-- Signal nur als große Fläche für Kontakt (`.section--signal`), mit Tinte
-  darauf. Nie als Textfarbe, der Kontrast auf Papier reicht nicht.
-- Der Footer (`.ink`) tauscht Papier und Tinte.
+- Bewusst nur zwei Farben, dazu Fotos und Filme in Schwarz-Weiß. Eine
+  Signalfarbe gibt es nicht mehr, sie hat den Fluss unterbrochen.
+- Kontakt und Footer (`.ink`) tauschen Papier und Tinte. Kontakt liegt auf
+  einem dunklen Film (`.section--film`), höchstens mittleres Grau, damit die
+  Schrift lesbar bleibt.
 - Keine weiteren Farben, keine Schatten, keine Verläufe, keine runden Ecken.
 
 ## Bilder
-- Fotos unverfälscht, in Farbe oder Schwarz-Weiß wie aufgenommen. Elias in
-  Schwarz-Weiß mit Korn.
-- Immer ganz und im Originalformat, kein Beschnitt per CSS, kein Zoom. Beim
-  Hineinscrollen öffnen sie sich aus einem Ausschnitt.
-- Nie größer als die Auflösung: höchstens Bildpixel mal `--photo-scale`.
-  Neue Fotos deshalb möglichst mit 2400 px Breite oder mehr liefern.
-- Schrift auf Fotos nur im Einstieg. Sie mischt sich dort mit dem Foto
-  (`--color-invert`), deshalb stehen dort nur Schwarz-Weiß-Fotos.
-- Fotos der Startseite: `src/lib/photos.ts`, Reihenfolge und Raster dort.
+- Fotos stehen nur im Einstieg (`src/lib/photos.ts`), sonst nirgends. Einzelne
+  Projekte bringen eigene Bilder mit.
+- Alle in Schwarz-Weiß mit gleichem Look: tiefes, nicht ganz geschlossenes
+  Schwarz, Weiß bei etwa 236, sichtbares Filmkorn. Grün eher dunkel umsetzen.
+- Alle im selben Format: 2400 × 1592 px, dazu 1600 und 800 px als WebP. Andere
+  Formate vorsichtig zuschneiden, nichts Wichtiges anschneiden.
+- Kein Zoom. Größer als die Auflösung nur in Grenzen (`--photo-scale`).
+- Die Schrift im Einstieg mischt sich mit dem Foto (`--color-invert`), auch
+  deshalb nur Schwarz-Weiß. Sonst keine Schrift auf Fotos.
+- Videos stumm, Schwarz-Weiß, anhaltbar, vom eigenen Server.
 - Vor dem Veröffentlichen: Metadaten entfernen, Telefonnummern und
   Kennzeichen unkenntlich machen, erkennbare Personen nur mit Einwilligung.
 
@@ -72,10 +73,10 @@ auf dem Handy kleiner, damit „Datenschutz.“ in eine Zeile passt.
 |---|---|
 | Foto hinter der Schrift, zieh- und skalierbar | `src/components/motion/HeroFrame.tsx` |
 | Bild öffnet sich aus einem Ausschnitt | `src/components/motion/MediaReveal.tsx` |
-| Kurzes Loop-Video, anhaltbar, mit `wide` über die volle Breite | `src/components/LoopVideo.tsx` |
-| Fotos im 12er-Raster | `src/components/PhotoGroup.tsx` |
+| Kurzes Loop-Video, anhaltbar, `wide`: volle Breite, `cover`: Hintergrund | `src/components/LoopVideo.tsx` |
+| Handy-Bildschirm mit Instagram und Mail (einzige runde Ecken) | `src/components/ContactPhone.tsx` |
 | Punkte mit Label links, Text rechts | `.points` in `globals.css` |
-| Sich öffnende Signalfläche | `src/components/motion/PanelReveal.tsx` |
+| Sich öffnende Filmfläche | `src/components/motion/PanelReveal.tsx` |
 | Cursor als Sucher | `src/components/Cursor.tsx` |
 | Abschnittskopf: Nummer, Überschrift, Hinweis | `.section-head` in `globals.css` |
 

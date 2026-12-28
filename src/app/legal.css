@@ -233,9 +233,6 @@ img, svg { max-width: 100%; }
 .cursor[data-visible="true"],
 .cursor-dot[data-visible="true"] { opacity: 1; }
 .cursor[data-mode="none"] { opacity: 0; }
-/* auf der Signalflaeche waere difference blaeulich */
-.cursor[data-tone="ink"],
-.cursor-dot[data-tone="ink"] { color: var(--color-fg); mix-blend-mode: normal; }
 .cursor i { position: absolute; width: 8px; height: 8px; border: 0 solid currentColor; }
 .cursor i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
 .cursor i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }

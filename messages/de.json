@@ -23,9 +23,17 @@
     "label": "einstieg",
     "caption": "[ elias noah nies — producer — weltweit ]",
     "scroll": "[ scroll ↓ ]",
-    "frameHint": "[ ziehen / ecken / klicken ]",
+    "frameHint": "ziehen, an den ecken skalieren",
     "frameLabel": "Foto hinter der Schrift. Pfeiltasten bewegen es, mit Umschalttaste ändern sie seine Größe, Enter wechselt das Foto.",
-    "lead": "Dokumentarische und investigative Arbeit in Film, Foto und Text."
+    "lead": "Dokumentarische und investigative Arbeit in Film, Foto und Text.",
+    "frameNext": "[ nächstes bild → ]",
+    "photos": {
+      "stau": "Autoschlange, am Straßenrand steht ein Junge",
+      "tankstelle": "Tankstelle an einer Landstraße unter einem Berghang, zwei Menschen auf einem Roller",
+      "obststand": "Obststand am Straßenrand, eine Frau sitzt vor Kisten, daneben gestapelte Melonen",
+      "reiter": "Reiter auf einem Hügel, dahinter abgestellte Autos",
+      "container": "Müllcontainer mit Graffiti in einer Straße bei Nacht"
+    }
   },
   "sections": {
     "order": [
@@ -83,9 +91,7 @@
     "person": {
       "lead": "Ich bin Elias Noah Nies. Producer.",
       "text": "Von Haus aus bin ich Wirtschaftsingenieur. Ich habe KI- und Softwareprojekte geleitet und ein EdTech-Unternehmen aufgebaut, bevor ich über ein Praktikum in die Videoproduktion gekommen bin; aktuell arbeite ich angestellt als Producer. Strukturdenken auf der einen Seite, visueller Instinkt auf der anderen. Ich kann die Technik lesen und den Film drehen und halte das nicht für zwei getrennte Bereiche.",
-      "videoLabel": "Elias Noah Nies sitzt auf einer Bank und trinkt Kaffee",
-      "play": "[ abspielen ]",
-      "pause": "[ anhalten ]"
+      "videoLabel": "Elias Noah Nies sitzt auf einer Bank und trinkt Kaffee"
     },
     "more": "[ + mehr lesen ]",
     "body": [
@@ -97,24 +103,7 @@
       "Neben der investigativen Arbeit arbeite ich gern mit Leuten, die etwas Echtes gebaut haben. Gründerinnen und Teams, die über ihr Produkt reden können, ohne eine Folie zu brauchen. Junge Modelabels. Sport- und Performance-Marken, die Bewegung als kulturelles Feld behandeln und nicht als Lifestyle-Content. Künstlerinnen und Kulturarbeiter, die an etwas bauen, für das es noch keine Schublade gibt.",
       "Welches Thema, ist zweitrangig. Die Frage ist, ob es Leute erreichen sollte, die es bisher nicht erreicht."
     ],
-    "keywords": "producing · foto · video · styling",
-    "photoAlt": "Schmaler, gelblich beleuchteter Gang mit Handläufen"
-  },
-  "photos": {
-    "label": "fotos",
-    "videoLabel": "Bewegte Wasseroberfläche, dunkle Wellen mit hellen Kanten",
-    "alt": {
-      "meer": "Zwei parkende Autos an einer Uferstraße, dazwischen eine Person von hinten auf einer Bank am Meer",
-      "mauer": "Geparkter Kombi in einer engen Straße neben einer Steinmauer, schwarz-weiß",
-      "wandbild": "Wandbild mit verhüllten Figuren und einem Pferd, schwarz-weiß",
-      "daecher": "Blick über Ziegeldächer und Wohnhäuser einer Stadt",
-      "felsen": "Wohnmobil am Rand einer Straße vor einer hohen Felswand",
-      "stau": "Autos im Stau, am Rand steht eine Person, schwarz-weiß",
-      "haus": "Weißes Haus mit rotem Ziegeldach an einer Straße vor bewaldetem Hang",
-      "fassade": "Fassade eines Wohnblocks mit Balkonen, Rollläden und Klimageräten",
-      "lkw": "Orangefarbener Lastwagen mit Wassermelonen auf der Ladefläche vor dunklem Wald",
-      "berge": "Grasige Hügel vor einer Bergkette"
-    }
+    "keywords": "producing · foto · video · styling"
   },
   "projekte": {
     "title": "Projekte.",
@@ -169,7 +158,17 @@
         "value": "[ ↗ instagram ]",
         "link": "instagram"
       }
-    ]
+    ],
+    "phone": {
+      "label": "Handy mit Instagram und Mail",
+      "mail": "mail",
+      "to": "an",
+      "subject": "betreff",
+      "draft": "Hallo Elias",
+      "openMail": "[ → mail öffnen ]",
+      "openInstagram": "[ ↗ profil öffnen ]",
+      "back": "[ ← zurück ]"
+    }
   },
   "footer": {
     "brand": "Décadre",
@@ -178,5 +177,11 @@
     "imprint": "[ impressum ]",
     "privacy": "[ datenschutz ]",
     "base": "© 2026 décadre. alle rechte vorbehalten."
+  },
+  "video": {
+    "play": "[ abspielen ]",
+    "pause": "[ anhalten ]",
+    "water": "Bewegte Wasseroberfläche",
+    "forest": "Vorbeiziehender Wald durch ein Fenster"
   }
 }

@@ -74,7 +74,7 @@ img, video { display: block; max-width: 100%; }
 /* engerer Uebergang zwischen [ 01 ] und [ 02 ] */
 .section--close-bottom { padding-bottom: 56px; }
 .section--close-top    { padding-top: 56px; }
-.section--signal,
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ink { background: var(--color-bg); color: var(--color-fg); }
 /* small mono note under the work heading */
 .work__note {
@@ -255,10 +255,10 @@ body::after {
 .hero__lens { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .frame {
   position: absolute;
-  left: 43%;
+  left: 45%;
   top: 11%;
   /* nie groesser als die Aufloesung des Fotos, nie hoeher als die Buehne */
-  width: min(54%, calc(var(--photo-px, 1088px) * var(--photo-scale)), calc((100svh - 220px) * 1.5));
+  width: min(52%, calc(2400px * var(--photo-scale)), calc((100svh - 220px) * 1.5));
   color: var(--color-fg);
   pointer-events: auto;
   touch-action: none;
@@ -284,12 +284,14 @@ body::after {
 .frame__grips i:nth-child(2)::before { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
 .frame__grips i:nth-child(3)::before { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 .frame__grips i:nth-child(4)::before { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
-/* Schildchen unter dem Foto, am unteren Rand darin (data-flip) */
-.frame__label {
+/* Leiste unter dem Foto: Knopf zum Wechseln, Balken, Zaehler, Hinweis.
+   Am unteren Rand rutscht sie ins Foto (data-flip). */
+.frame__bar {
   position: absolute;
   right: 0;
   top: calc(100% + 14px);
   display: flex;
+  align-items: center;
   gap: 16px;
   color: var(--color-fg);
   font-family: var(--font-mono);
@@ -297,22 +299,37 @@ body::after {
   letter-spacing: var(--track-mono);
   white-space: nowrap;
 }
-.hero__lens[data-flip="true"] .frame__label {
-  top: auto;
-  right: 12px;
-  bottom: 12px;
+.frame__next {
   padding: 6px 10px;
   background: var(--color-fg);
   color: var(--color-bg);
+  font-size: var(--text-sm);
+  cursor: pointer;
 }
-html:not(.js) .frame__label, html:not(.js) .frame__grips { display: none; }
+.frame:hover .frame__next { text-decoration: underline; text-underline-offset: 4px; }
+.frame__hint { position: absolute; right: 0; top: calc(100% + 10px); color: var(--color-fg-60); }
+.frame__ticks { display: flex; gap: 4px; }
+.frame__ticks i { width: 18px; height: 2px; background: var(--color-fg-40); }
+.frame__ticks i[data-on] { height: 6px; background: var(--color-fg); }
+.hero__lens[data-flip="true"] .frame__bar {
+  top: auto;
+  right: 12px;
+  bottom: 12px;
+  padding-left: 10px;
+  background: var(--color-bg);
+}
+.hero__lens[data-flip="true"] .frame__hint { display: none; }
+html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
 @media (max-width: 700px), (max-aspect-ratio: 1/1) {
-  .frame { left: 8%; top: 112px; width: min(84%, calc(var(--photo-px, 1088px) * var(--photo-scale))); }
-  /* darunter steht die Schrift, also Schildchen nach oben */
-  .frame__label { top: auto; bottom: calc(100% + 14px); right: auto; left: 0; }
-  .hero__lens[data-flip="true"] .frame__label { right: auto; left: 12px; }
-  .frame__pos { display: none; }
+  .frame { left: 8%; top: 124px; width: min(84%, calc(2400px * var(--photo-scale))); }
+  /* darunter steht die Schrift, also Leiste nach oben */
+  .frame__bar { top: auto; bottom: calc(100% + 14px); right: auto; left: 0; }
+  .hero__lens[data-flip="true"] .frame__bar { top: 12px; right: auto; bottom: auto; left: 12px; }
+  .frame__hint { display: none; }
+  .frame__next { order: -1; }
+  .hero__lens[data-flip="true"] .frame__bar { padding: 0 10px 0 0; }
 }
+@media (max-width: 480px) { .frame__count { display: none; } }
 /* Schrift ueber dem Foto. Sie rechnet sich gegen den Untergrund: Tinte auf
    Papier und hellem Himmel, hell auf dunklem Grund. Deshalb hat .hero__overlay
    kein eigenes z-index (sonst mischt sie sich nicht mit dem Foto). */
@@ -426,7 +443,6 @@ html:not(.js) .frame__label, html:not(.js) .frame__grips { display: none; }
   gap: 32px var(--gutter);
   margin-top: 96px;
 }
-.meaning__side { display: flex; flex-direction: column; gap: 40px; }
 .meaning__entry {
   display: flex;
   flex-direction: column;
@@ -448,7 +464,6 @@ html:not(.js) .frame__label, html:not(.js) .frame__grips { display: none; }
   letter-spacing: var(--track-tight);
   text-wrap: pretty;
 }
-.meaning__photo { width: min(100%, calc(360px * var(--photo-scale))); height: auto; }
 
 .points { margin: var(--section-spacing) 0 0; }
 .points__row {
@@ -468,26 +483,6 @@ html:not(.js) .frame__label, html:not(.js) .frame__grips { display: none; }
   text-wrap: pretty;
 }
 
-/* Fotos zwischen den Abschnitten: Originalformat, 12er-Raster (PhotoGroup) */
-.strip { padding-bottom: var(--section-spacing); display: grid; gap: var(--section-spacing); }
-.photos {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: clamp(40px, 7vw, 112px) var(--gutter);
-  align-items: end;
-}
-.photo {
-  grid-column: var(--col) / span var(--span);
-  width: min(100%, calc(var(--px) * var(--photo-scale)));
-  height: auto;
-}
-/* rechte Bilder schliessen rechts ab */
-.photo:nth-child(even) { justify-self: end; }
-@media (max-width: 700px) {
-  .photo { grid-column: 1 / -1; }
-}
-
 .person {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -499,16 +494,19 @@ html:not(.js) .frame__label, html:not(.js) .frame__grips { display: none; }
 .person__copy p { max-width: 56ch; margin: 0; text-wrap: pretty; }
 .loop video { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .loop__toggle { margin-top: 12px; padding: 4px 0; font-family: var(--font-mono); font-size: var(--text-sm); }
+.loop--wide { margin: var(--section-spacing) 0; }
 .loop--wide video { aspect-ratio: auto; height: auto; }
 .loop--wide .loop__toggle { margin-left: max(var(--pad-x), calc((100% - var(--max-width)) / 2 + var(--pad-x))); }
+/* Film als Hintergrund des Abschnitts, Knopf unten rechts */
+.section--film { position: relative; overflow: hidden; }
+.section--film > .container { position: relative; }
+.loop--cover video { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; pointer-events: none; }
+.loop--cover .loop__toggle { position: absolute; right: var(--pad-x); bottom: 16px; z-index: 1; margin: 0; }
 /* ohne JS startet nichts, also kein Knopf */
 html:not(.js) .loop__toggle { display: none; }
 @media (max-width: 700px) {
   .meaning, .points__row, .person { grid-template-columns: 1fr; }
   .meaning { margin-top: 56px; }
-  /* Reihenfolge: Eintrag, Kernaussage, Foto */
-  .meaning__side { display: contents; }
-  .meaning__photo { order: 1; width: 62%; margin-top: 16px; justify-self: end; }
   .points dt { padding-top: 0; }
 }
 
@@ -741,8 +739,67 @@ html:not(.js) .gallery__controls { visibility: hidden; }
 }
 .contact__big a:hover { border-bottom-color: var(--color-fg); }
 
+/* links Aufruf und Angaben, rechts unten in der Ecke der Handy-Bildschirm */
+.contact__foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 64px clamp(32px, 7vw, 112px);
+  margin-top: 96px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-fg-15);
+}
+.phone {
+  width: 232px;
+  height: 464px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  /* einzige runde Ecken der Seite: ein Handy ohne sie liest sich nicht */
+  border: 6px solid var(--color-bg);
+  border-radius: 38px;
+  outline: 1px solid var(--color-fg-40);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--track-mono);
+}
+.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
+.phone__status i { width: 18px; height: 8px; border: 1px solid currentColor; background: linear-gradient(currentColor, currentColor) 0 0 / 70% 100% no-repeat; }
+.phone__screen { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.phone__screen:not([data-view="home"]) { justify-content: flex-start; padding-top: 40px; }
+.phone__apps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+html:not(.js) .phone__time { visibility: hidden; }
+.phone__time { padding-top: 28px; font-family: var(--font-display); font-weight: 600; font-size: min(var(--text-next), 64px); line-height: 1; letter-spacing: var(--track-display); text-align: center; }
+.phone__apps a:link, .phone__apps a:visited { color: inherit; }
+.phone__apps a { display: grid; justify-items: center; gap: 8px; }
+.phone__apps svg {
+  width: 72px;
+  height: 72px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--color-bg);
+  fill: none;
+  stroke: var(--color-fg);
+  stroke-width: 1.5;
+  transition: transform var(--dur) var(--ease);
+}
+.phone__apps a:active svg { transform: scale(0.94); }
+.phone a:focus-visible, .phone button:focus-visible { outline-color: var(--color-bg); }
+.phone__mail { margin: 0; }
+.phone__mail div { padding: 10px 0; border-bottom: 1px solid currentColor; }
+.phone__mail dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.phone__handle { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); letter-spacing: var(--track-tight); }
+.phone__open { padding: 14px; background: var(--color-bg); color: var(--color-fg); text-align: center; }
+.phone__open:link, .phone__open:visited { color: var(--color-fg); }
+.phone__back { color: inherit; min-height: 44px; margin-top: auto; text-align: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .phone__screen:not([data-view="home"]) { animation: phone-open var(--dur-slow) var(--ease); }
+}
+@keyframes phone-open { from { clip-path: inset(70% 20% 10% 20%); } to { clip-path: inset(0); } }
+
 /* Aufruf an Mitwirkende: Lesetext plus Mono-Link */
-.join { margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--color-fg-15); }
 .join__text {
   max-width: 34ch;
   margin: 0;
@@ -771,6 +828,8 @@ html:not(.js) .gallery__controls { visibility: hidden; }
 .contact__meta a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 @media (max-width: 900px) {
+  .contact__foot { grid-template-columns: 1fr; }
+  .phone { justify-self: end; }
   .contact__meta { grid-template-columns: 1fr 1fr; }
 }
 
@@ -918,9 +977,6 @@ html:not(.js) .gallery__controls { visibility: hidden; }
 .cursor[data-visible="true"],
 .cursor-dot[data-visible="true"] { opacity: 1; }
 .cursor[data-mode="none"] { opacity: 0; }
-/* auf der Signalflaeche waere difference blaeulich */
-.cursor[data-tone="ink"],
-.cursor-dot[data-tone="ink"] { color: var(--color-fg); mix-blend-mode: normal; }
 .cursor i { position: absolute; width: 8px; height: 8px; border: 0 solid currentColor; }
 .cursor i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
 .cursor i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }

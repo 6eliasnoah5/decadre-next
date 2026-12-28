@@ -7,8 +7,8 @@ import { useMotionCapability } from "@/hooks/useMotionCapability";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Die Signalflaeche (Kontakt) oeffnet sich beim Hineinscrollen aus einem
-// schmalen Ausschnitt auf die volle Breite, wie der Rahmen im Hero.
+// Die Filmflaeche (Kontakt) oeffnet sich beim Hineinscrollen aus einem
+// schmalen Ausschnitt auf die volle Breite.
 // Startzustand nur per JS, bei reduced motion nichts.
 
 export default function PanelReveal() {
@@ -17,7 +17,7 @@ export default function PanelReveal() {
   useGSAP(
     () => {
       if (reducedMotion) return;
-      gsap.utils.toArray<HTMLElement>(".section--signal").forEach((el) => {
+      gsap.utils.toArray<HTMLElement>(".section--film").forEach((el) => {
         gsap.fromTo(
           el,
           { clipPath: "inset(0% 24% 0% 24%)" },
