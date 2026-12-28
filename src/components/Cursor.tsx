@@ -76,6 +76,8 @@ function CursorFrame() {
     };
     const onOver = (e: PointerEvent) => {
       const el = e.target instanceof Element ? e.target.closest("[data-cursor], a, button") : null;
+      const ink = e.target instanceof Element && e.target.closest(".section--signal") !== null;
+      frame.dataset.tone = dot.dataset.tone = ink ? "ink" : "";
       const none = el?.getAttribute("data-cursor") === "none";
       target = none ? null : el;
       frame.dataset.mode = none ? "none" : el ? "fill" : "default";

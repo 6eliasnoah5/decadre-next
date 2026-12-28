@@ -1,17 +1,18 @@
 /* ============================================================
    TOKENS — change these to retune the system
    Gemeinsame Quelle fuer globals.css (site) und legal.css (legal).
-   Eine Flaeche (Papier), eine Schriftfarbe (Tinte).
+   Papier, Tinte und eine Signalfarbe.
    ============================================================ */
 :root {
   /* colors -------------------------------------------------- */
-  --color-bg:       #F2F1ED;   /* Papier, minimal entsaettigt   */
-  --color-fg:       #111111;   /* Tinte                          */
+  --color-bg:       #ECEFEA;   /* Papier: kuehles, helles Grau   */
+  --color-fg:       #0E1A15;   /* Tinte: fast schwarzes Gruen    */
+  --color-signal:   #FF7A3D;   /* Signal: Orange aus dem Hero-Foto */
 
   /* alpha derivatives of --color-fg (NOT separate colors) -- */
-  --color-fg-60: rgba(17, 17, 17, 0.60);   /* meta / captions */
-  --color-fg-40: rgba(17, 17, 17, 0.40);   /* inactive        */
-  --color-fg-15: rgba(17, 17, 17, 0.15);   /* hairline        */
+  --color-fg-60: rgba(14, 26, 21, 0.66);   /* meta / captions */
+  --color-fg-40: rgba(14, 26, 21, 0.40);   /* inactive        */
+  --color-fg-15: rgba(14, 26, 21, 0.18);   /* hairline        */
 
   /* fonts -------------------------------------------------- */
   /* *-src setzt next/font, siehe src/app/fonts.ts */
@@ -25,6 +26,7 @@
   --text-md:          17px;                      /* Fliesstext              */
   --text-lg:          24px;                      /* Kacheltitel, Rolle      */
   --text-read:        clamp(23px, 2.5vw, 40px);  /* grosser Lesetext        */
+  --text-statement:   clamp(30px, 4.4vw, 76px);  /* Kernaussage             */
   --text-next:        clamp(40px, 6vw, 96px);    /* Link naechstes Projekt  */
   --text-title-stack: clamp(48px, 7vw, 120px);   /* mehrzeilige Ueberschrift */
   --text-title:       clamp(56px, 8vw, 140px);   /* Abschnittsueberschrift  */
@@ -93,12 +95,18 @@
   :root { --pad-x: 16px; }
 }
 
-/* Tintenflaeche (Kontakt, Footer): dieselben zwei Farben, vertauscht */
-.section--ink,
+/* Signalflaeche (Kontakt): Tinte auf Orange */
+.section--signal {
+  --color-bg:    var(--color-signal);
+  --color-fg-60: rgba(14, 26, 21, 0.80);
+  --color-fg-15: rgba(14, 26, 21, 0.30);
+}
+
+/* Tintenflaeche (Footer): Papier und Tinte vertauscht */
 .ink {
-  --color-bg:    #111111;
-  --color-fg:    #F2F1ED;
-  --color-fg-60: rgba(242, 241, 237, 0.60);
-  --color-fg-40: rgba(242, 241, 237, 0.40);
-  --color-fg-15: rgba(242, 241, 237, 0.15);
+  --color-bg:    #0E1A15;
+  --color-fg:    #ECEFEA;
+  --color-fg-60: rgba(236, 239, 234, 0.66);
+  --color-fg-40: rgba(236, 239, 234, 0.50);
+  --color-fg-15: rgba(236, 239, 234, 0.18);
 }

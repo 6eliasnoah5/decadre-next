@@ -10,14 +10,14 @@ import Gallery from "@/components/Gallery";
 import MagneticLink from "@/components/motion/MagneticLink";
 import HeroFrame from "@/components/motion/HeroFrame";
 import PanelReveal from "@/components/motion/PanelReveal";
-import ReadingFocus from "@/components/motion/ReadingFocus";
+import MediaReveal from "@/components/motion/MediaReveal";
+import LoopVideo from "@/components/LoopVideo";
 import HeroReveal from "@/components/motion/HeroReveal";
 import TextReveal from "@/components/motion/TextReveal";
-import StickyNumbers from "@/components/motion/StickyNumbers";
 import { SiteHeaderBar, SiteFooter } from "@/components/site/SiteChrome";
 
 // Startseite. Alle Texte aus messages/<locale>.json, Sektions-IDs je Sprache.
-// Reihenfolge: Hero, [ 01 ] décadre (Text, Stichwortzeile, Portrait),
+// Reihenfolge: Hero, [ 01 ] décadre (Bedeutung, Punkte, Person),
 // projekte (Galerie, nur mit echten Projekten), kontakt. Die Nummern kommen
 // aus src/lib/sections.ts.
 
@@ -58,21 +58,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     </div>
   );
 
-  // Klebende Abschnittsnummer, direktes Kind der <section> (siehe
-  // StickyNumbers); ohne JS / bei reduced motion ausgeblendet.
-  const sectionPin = (s: Section) => (
-    <div className="section-pin" aria-hidden="true">
-      <div className="container">
-        <span className="section-pin__num">{s.num}</span>
-      </div>
-    </div>
-  );
-
-  const heroWords = ["Form", "Frame", "Friction"].map((word) => <span key={word}>{word}</span>);
-
-  const paragraphs = (items: string[]) =>
-    items.map((p) => <p key={p.slice(0, 40)} data-split="" data-read="">{p}</p>);
-
   return (
     <>
       <SiteHeaderBar locale={locale} paths={HOME_PATHS} onHome />
@@ -80,34 +65,32 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <main id="top">
 
         {/* ============ HERO ============ */}
-        {/* Papierebene und darunter dieselbe Flaeche mit Portrait; HeroFrame
-            zeigt die untere nur innerhalb des Rahmens. */}
+        {/* Grosse Woerter, davor ein ziehbares Foto im Rahmen (HeroFrame). */}
         <section className="hero" aria-label={t("hero.label")}>
           <div className="hero__stage">
             <div className="hero__overlay">
-              <h1 className="hero__title">{heroWords}</h1>
+              <h1 className="hero__title">
+                <span>Form</span>
+                <span>Frame</span>
+                <span>Friction</span>
+              </h1>
               <div className="hero__bar">
+                <p className="hero__lead">{t("hero.lead")}</p>
                 <div className="hero__caption">{t("hero.caption")}</div>
                 <a className="hero__scroll" href={`#${decadre.id}`}>{t("hero.scroll")}</a>
               </div>
             </div>
             <HeroFrame label={t("hero.frameLabel")} hint={t("hero.frameHint")}>
               {/* eslint-disable-next-line @next/next/no-img-element -- statisches Portrait, bewusst ohne next/image */}
-              <img className="hero__photo" src="/images/about-portrait.jpeg" alt="" fetchPriority="high" />
-              <div className="hero__overlay">
-                <p className="hero__title">{heroWords}</p>
-                <div className="hero__bar">
-                  <span className="hero__caption">{t("hero.caption")}</span>
-                  <span className="hero__scroll">{t("hero.scroll")}</span>
-                </div>
-              </div>
+              <img className="hero__photo" src="/images/hero-lkw.jpg" alt="" fetchPriority="high" data-photo="" data-active="" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- wie oben */}
+              <img className="hero__photo" src="/images/hero-berge.jpg" alt="" fetchPriority="low" data-photo="" />
             </HeroFrame>
           </div>
         </section>
 
-        {/* ============ [ 01 ] DÉCADRE — wer, warum, was; Text und Portrait ============ */}
+        {/* ============ [ 01 ] DÉCADRE — Bedeutung, Ziel und Arbeitsweise, Person ============ */}
         <section className={projekte ? "section section--close-bottom" : "section"} id={decadre.id} aria-label={decadre.label}>
-          {sectionPin(decadre)}
           <div className="container">
             {sectionHead(
               decadre,
@@ -117,22 +100,46 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 ))}
               </h2>,
             )}
-            <div className="about__body">
-              <div className="about__copy">
-                {paragraphs(t.raw("decadre.summary") as string[])}
+
+            {/* Wortbedeutung, darunter ein Foto */}
+            <div className="meaning">
+              <div className="meaning__side">
+                <p className="meaning__entry">
+                  <b lang="fr">{t("decadre.meaning.term")}</b>
+                  <span>{t("decadre.meaning.note")}</span>
+                </p>
+                {/* eslint-disable-next-line @next/next/no-img-element -- statisches Foto, bewusst ohne next/image */}
+                <img className="meaning__photo" src="/images/gang.jpg" width={360} height={542} loading="lazy" alt={t("decadre.photoAlt")} data-frame-in="" />
+              </div>
+              <p className="meaning__text" data-split="">{t("decadre.meaning.text")}</p>
+            </div>
+
+            <dl className="points">
+              {(t.raw("decadre.points") as { label: string; text: string }[]).map((p) => (
+                <div className="points__row" key={p.label}>
+                  <dt>{p.label}</dt>
+                  <dd data-split="">{p.text}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="person">
+              <LoopVideo
+                src="/video/elias.mp4"
+                poster="/video/elias.jpg"
+                label={t("decadre.person.videoLabel")}
+                play={t("decadre.person.play")}
+                pause={t("decadre.person.pause")}
+              />
+              <div className="person__copy">
+                <p className="person__lead" data-split="">{t("decadre.person.lead")}</p>
+                <p data-split="">{t("decadre.person.text")}</p>
                 {/* Ausfuehrlicher Text, klappt auch ohne JS auf */}
                 <details className="about__more">
                   <summary data-cursor="fill">{t("decadre.more")}</summary>
                   {(t.raw("decadre.body") as string[]).map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
                 </details>
                 <p className="work__note">{t("decadre.keywords")}</p>
-              </div>
-              <div className="about__slot">
-                {/* Portrait 4:5, austauschbar; auf Mobil vor dem Text (CSS order) */}
-                {/* eslint-disable-next-line @next/next/no-img-element -- statisches Portrait, bewusst ohne next/image */}
-                <img className="about__slot-media" src="/images/about-portrait.jpeg" alt={t("decadre.portraitAlt")} />
-                {/* Zaehler fuellt ReadingFocus, ohne JS bleibt er leer */}
-                <span className="about__count" aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -141,7 +148,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         {/* ============ PROJEKTE — Galerie, entfaellt ohne echte Projekte ============ */}
         {projekte && (
           <section className="section section--close-top" id={projekte.id} aria-label={projekte.label}>
-            {sectionPin(projekte)}
             {/* Galerie bringt eigene Container mit, die Spur laeuft ueber die volle Breite */}
             <Gallery
               items={VISIBLE_PROJECTS.map((p) => ({
@@ -168,8 +174,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         )}
 
         {/* ============ KONTAKT ============ */}
-        <section className="section section--ink" id={kontakt.id} aria-label={kontakt.label}>
-          {sectionPin(kontakt)}
+        <section className="section section--signal" id={kontakt.id} aria-label={kontakt.label}>
           <div className="container">
             {sectionHead(kontakt, <h2 className="section-title" data-split="">{t("contact.title")}</h2>)}
 
@@ -205,9 +210,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <HeroReveal />
       <TextReveal />
-      <ReadingFocus />
+      <MediaReveal />
       <PanelReveal />
-      <StickyNumbers />
       <SiteFooter locale={locale} />
     </>
   );

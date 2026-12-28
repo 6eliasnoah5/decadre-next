@@ -12,14 +12,22 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 ## Farben
 | Rolle | Wert | Token |
 |---|---|---|
-| Papier | `#F2F1ED` | `--color-bg` |
-| Tinte | `#111111` | `--color-fg` |
-| Nebentext, inaktiv, Linie | Tinte mit 60, 40, 15 % | `--color-fg-60`, `-40`, `-15` |
+| Papier | `#ECEFEA` | `--color-bg` |
+| Tinte | `#0E1A15` | `--color-fg` |
+| Signal | `#FF7A3D` | `--color-signal` |
+| Nebentext, inaktiv, Linie | Tinte, abgestuft | `--color-fg-60`, `-40`, `-15` |
 
-- Keine weiteren Farben. Farbe kommt nur aus Bildern.
-- Tintenflächen (`.section--ink`, `.ink`) tauschen Papier und Tinte. Auf der
-  Startseite nur für Kontakt und Footer.
-- Keine Schatten, keine Verläufe, keine runden Ecken.
+- Die Farben kommen aus dem Hero-Foto: Lack des Lasters, dunkler Wald.
+- Signal nur als große Fläche für Kontakt (`.section--signal`), mit Tinte
+  darauf. Nie als Textfarbe, der Kontrast auf Papier reicht nicht.
+- Der Footer (`.ink`) tauscht Papier und Tinte.
+- Keine weiteren Farben, keine Schatten, keine Verläufe, keine runden Ecken.
+
+## Bilder
+- Fotos in Farbe und unverfälscht. Elias in Schwarz-Weiß mit Korn.
+- Kein Text auf Fotos, kein Zoom. Bilder öffnen sich aus einem Ausschnitt.
+- Vor dem Veröffentlichen: Metadaten entfernen, Telefonnummern und
+  Kennzeichen unkenntlich machen, erkennbare Personen nur mit Einwilligung.
 
 ## Schriften
 | Schrift | Einsatz | Token |
@@ -35,6 +43,7 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 | `--text-md` | Fließtext |
 | `--text-lg` | Kacheltitel, Rolle |
 | `--text-read` | großer Lesetext |
+| `--text-statement` | Kernaussage, Vorstellung |
 | `--text-next`, `--text-title-stack`, `--text-title` | Überschriften und große Links |
 | `--text-menu`, `--text-contact`, `--text-hero` | je ein fester Platz |
 
@@ -54,9 +63,11 @@ auf dem Handy kleiner, damit „Datenschutz.“ in eine Zeile passt.
 ## Bausteine
 | Baustein | Datei |
 |---|---|
-| Rahmen im Einstieg | `src/components/motion/HeroFrame.tsx` |
-| Lesefokus mit wanderndem Bildausschnitt | `src/components/motion/ReadingFocus.tsx` |
-| Sich öffnende Tintenfläche | `src/components/motion/PanelReveal.tsx` |
+| Ziehbares Foto im Einstieg | `src/components/motion/HeroFrame.tsx` |
+| Bild öffnet sich aus einem Ausschnitt | `src/components/motion/MediaReveal.tsx` |
+| Kurzes Loop-Video, anhaltbar | `src/components/LoopVideo.tsx` |
+| Punkte mit Label links, Text rechts | `.points` in `globals.css` |
+| Sich öffnende Signalfläche | `src/components/motion/PanelReveal.tsx` |
 | Cursor als Sucher | `src/components/Cursor.tsx` |
 | Abschnittskopf: Nummer, Überschrift, Hinweis | `.section-head` in `globals.css` |
 

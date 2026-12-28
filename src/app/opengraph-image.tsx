@@ -14,8 +14,8 @@ export const alt = "Décadre Studio — Elias Noah Nies, Producer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#F2F1ED";
-const FG = "#111111";
+const BG = "#ECEFEA";
+const FG = "#0E1A15";
 const TITLE_SIZE = 136;
 
 export default async function OpengraphImage() {

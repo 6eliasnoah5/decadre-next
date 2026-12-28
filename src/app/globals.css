@@ -74,39 +74,7 @@ img, video { display: block; max-width: 100%; }
 /* engerer Uebergang zwischen [ 01 ] und [ 02 ] */
 .section--close-bottom { padding-bottom: 56px; }
 .section--close-top    { padding-top: 56px; }
-/* klebende Abschnittsnummer (StickyNumbers): nur mit html[data-pins],
-   dann ersetzt sie die Nummer im Abschnittskopf, die genau darunter liegt */
-.section-pin { display: none; }
-html[data-pins] .section-pin {
-  display: block;
-  position: sticky;
-  top: calc(var(--header-height) + 8px);
-  z-index: 5;
-  height: 0;
-  pointer-events: none;
-}
-html[data-pins] .section-head__num { visibility: hidden; }
-/* Kein Kleben, wo die Nummer ueber Text laufen wuerde: auf schmalen
-   Bildschirmen und in der Tintenflaeche */
-html[data-pins] .section--ink .section-pin { display: none; }
-html[data-pins] .section--ink .section-head__num { visibility: visible; }
-@media (max-width: 900px) {
-  html[data-pins] .section-pin { display: none; }
-  html[data-pins] .section-head__num { visibility: visible; }
-}
-.section-pin__num {
-  /* block statt inline-block: keine Zeilenbox, deren Strut die Nummer
-     gegenueber der im Kopf verschieben wuerde */
-  display: block;
-  width: fit-content;
-  padding-right: 8px;
-  background: var(--color-bg);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: var(--track-mono);
-  white-space: nowrap;
-}
-.section--ink,
+.section--signal,
 .ink { background: var(--color-bg); color: var(--color-fg); }
 /* small mono note under the work heading */
 .work__note {
@@ -274,10 +242,10 @@ body::after {
    ============================================================ */
 .hero { position: relative; }
 .hero__stage {
-  --fx: 35%;
-  --fy: 25%;
-  --fw: 44%;
-  --fh: 30%;
+  --fx: 50%;
+  --fy: 13%;
+  --fw: 46%;
+  --fh: 47%;
   position: relative;
   height: 100vh;
   height: 100svh;
@@ -291,7 +259,7 @@ body::after {
   html.js .hero { height: 200vh; height: 200svh; }
   html.js .hero__stage { position: sticky; top: 0; }
 }
-/* Verdeckte Ebene, sichtbar nur im Rahmen (HeroFrame) */
+/* Buehnengrosses Foto, sichtbar nur im Rahmen (HeroFrame) */
 .hero__under {
   position: absolute;
   inset: 0;
@@ -305,18 +273,19 @@ body::after {
     var(--fx)
   );
 }
-.hero__under .hero__title,
-.hero__under .hero__caption,
-.hero__under .hero__scroll { color: var(--color-bg); }
 .hero__photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 28%;
-  filter: brightness(0.72);
+  object-position: 50% 45%;
+  /* haengt am Rahmen (HeroFrame) */
+  transform: translate(var(--px, 0%), var(--py, 0%));
+  opacity: 0;
 }
+.hero__photo[data-active] { opacity: 1; }
+@media (max-width: 700px), (max-aspect-ratio: 1/1) { .hero__photo { object-position: 82% 50%; } }
 .frame {
   position: absolute;
   z-index: 4;
@@ -360,8 +329,8 @@ body::after {
 .hero__lens[data-flip="true"] .frame__label { top: auto; bottom: 100%; }
 .hero__lens[data-open="true"] .frame__label { opacity: 0; }
 html:not(.js) .frame__label { display: none; }
-@media (max-width: 700px) {
-  .hero__stage { --fx: 16%; --fy: 20%; --fw: 72%; --fh: 30%; }
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .hero__stage { --fx: 20%; --fy: 12%; --fw: 75%; --fh: 36%; }
 }
 .hero__overlay {
   position: relative;
@@ -390,9 +359,16 @@ html:not(.js) .frame__label { display: none; }
 .hero__bar {
   padding-bottom: 28px;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   align-items: end;
-  gap: 24px;
+  gap: 48px;
+}
+.hero__lead {
+  max-width: 26ch;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  letter-spacing: var(--track-read);
 }
 .hero__caption,
 .hero__scroll {
@@ -404,6 +380,10 @@ html:not(.js) .frame__label { display: none; }
 }
 .hero__scroll:link, .hero__scroll:visited { color: var(--color-fg); }
 
+/* schmal: Woerter unten, Platz fuer das Foto darueber */
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .hero__title { align-self: end; margin-bottom: 28px; }
+}
 @media (max-width: 640px) {
   .hero__stage { min-height: 540px; }
   .hero__title span:nth-child(2) { padding-left: 24px; }
@@ -429,13 +409,6 @@ html:not(.js) .frame__label { display: none; }
 /* ============================================================
    [ 03 ] ABOUT
    ============================================================ */
-.about__body {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: clamp(48px, 7vw, 120px);
-  align-items: start;
-  margin-top: 96px;
-}
 .about__copy {
   display: flex;
   flex-direction: column;
@@ -445,15 +418,6 @@ html:not(.js) .frame__label { display: none; }
   line-height: 1.55;
 }
 .about__copy p { margin: 0; text-wrap: pretty; }
-/* grosser Lesetext auf der Startseite, links Platz fuer die klebende Nummer */
-.about__body .about__copy {
-  gap: 1.5em;
-  max-width: none;
-  padding-left: 74px;
-  font-size: var(--text-read);
-  line-height: 1.32;
-  letter-spacing: var(--track-read);
-}
 .about__more { margin-top: 1em; font-size: var(--text-md); line-height: 1.55; letter-spacing: var(--track-body); }
 .about__more summary {
   width: fit-content;
@@ -466,41 +430,75 @@ html:not(.js) .frame__label { display: none; }
 .about__more summary::-webkit-details-marker { display: none; }
 .about__more[open] summary { opacity: 0.4; }
 .about__more p { max-width: 56ch; margin-top: 16px; }
-/* Lesefokus (ReadingFocus) */
-[data-read] { transition: opacity var(--dur-slow) var(--ease); }
-html[data-reading] [data-read]:not([data-active]) { opacity: 0.4; }
-.about__count {
-  position: absolute;
-  left: 12px;
-  bottom: 10px;
+/* Wortbedeutung, Punkte, Person */
+.meaning {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px var(--gutter);
+  margin-top: 96px;
+}
+.meaning__side { display: flex; flex-direction: column; gap: 40px; }
+.meaning__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 30ch;
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--track-mono);
+  font-size: var(--text-sm);
 }
-.about__slot {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  background: var(--color-fg);
-  color: var(--color-bg);
-  overflow: hidden;
+.meaning__entry b { font-weight: 500; }
+.meaning__entry span { color: var(--color-fg-60); }
+.meaning__text,
+.person__lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-statement);
+  line-height: 1.08;
+  letter-spacing: var(--track-tight);
+  text-wrap: pretty;
 }
-@media (min-width: 901px) {
-  .about__slot {
-    position: sticky;
-    top: calc(var(--header-height) + 24px);
-    max-height: calc(100vh - var(--header-height) - 48px);
-    width: 100%;
-  }
+.meaning__photo { width: min(100%, 360px); height: auto; }
+
+.points { margin: var(--section-spacing) 0 0; }
+.points__row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px var(--gutter);
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--color-fg-15);
 }
-.about__slot-media {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+.points dt { font-family: var(--font-mono); font-size: var(--text-sm); padding-top: 0.5em; }
+.points dd {
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--text-read);
+  line-height: 1.32;
+  letter-spacing: var(--track-read);
+  text-wrap: pretty;
 }
-html[data-reading] .about__slot-media { transition: transform 900ms var(--ease-out-expo), transform-origin 900ms var(--ease-out-expo); }
-@media (max-width: 900px) {
-  .about__body { grid-template-columns: 1fr; gap: 48px; }
-  /* gestapelt: Portrait zuerst, dann der Text */
-  .about__slot { order: -1; }
-  .about__body .about__copy { padding-left: 0; }
+
+.person {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-top: var(--section-spacing);
+}
+.person__copy { display: flex; flex-direction: column; gap: 24px; line-height: 1.55; }
+.person__copy p { max-width: 56ch; margin: 0; text-wrap: pretty; }
+.loop video { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.loop__toggle { margin-top: 12px; padding: 4px 0; font-family: var(--font-mono); font-size: var(--text-sm); }
+/* ohne JS startet nichts, also kein Knopf */
+html:not(.js) .loop__toggle { display: none; }
+@media (max-width: 700px) {
+  .meaning, .points__row, .person { grid-template-columns: 1fr; }
+  .meaning { margin-top: 56px; }
+  /* Reihenfolge: Eintrag, Kernaussage, Foto */
+  .meaning__side { display: contents; }
+  .meaning__photo { order: 1; width: 62%; margin-top: 16px; justify-self: end; }
+  .points dt { padding-top: 0; }
 }
 
 /* ============================================================
@@ -909,6 +907,9 @@ html:not(.js) .gallery__controls { visibility: hidden; }
 .cursor[data-visible="true"],
 .cursor-dot[data-visible="true"] { opacity: 1; }
 .cursor[data-mode="none"] { opacity: 0; }
+/* auf der Signalflaeche waere difference blaeulich */
+.cursor[data-tone="ink"],
+.cursor-dot[data-tone="ink"] { color: var(--color-fg); mix-blend-mode: normal; }
 .cursor i { position: absolute; width: 8px; height: 8px; border: 0 solid currentColor; }
 .cursor i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
 .cursor i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }

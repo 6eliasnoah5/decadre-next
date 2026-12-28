@@ -28,13 +28,17 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   (Datenschutz: keine Cookies). Alle Texte in `messages/de.json` und
   `messages/en.json`, beide mit denselben Schluesseln.
 - Impressum und Datenschutz nur auf Deutsch; /en/... leitet um.
-- Farben: nur Papier (`--color-bg`) und Tinte (`--color-fg`) samt deren
-  Alpha-Stufen. Kein Farbsystem, keine weiteren Farben. Tintenflaechen
-  (`.section--ink`, `.ink`: Kontakt, Footer) tauschen nur diese beiden.
-- Leitidee "Ausschnitt verschieben": Hero-Rahmen (`motion/HeroFrame.tsx`,
-  zieh- und per Tastatur bedienbar, oeffnet sich beim Scrollen), Lesefokus
-  mit wanderndem Portraitausschnitt (`motion/ReadingFocus.tsx`), Kontakt
-  oeffnet sich als Flaeche (`motion/PanelReveal.tsx`), Cursor als Sucher.
+- Farben: Papier (`--color-bg`), Tinte (`--color-fg`) samt Alpha-Stufen und
+  eine Signalfarbe (`--color-signal`), diese nur als Flaeche fuer Kontakt
+  (`.section--signal`). Footer: `.ink`. Keine weiteren Farben.
+- Leitidee "Ausschnitt verschieben": Hero-Foto (`motion/HeroFrame.tsx`,
+  zieh- und per Tastatur bedienbar, Klick wechselt das Foto, oeffnet sich
+  beim Scrollen), Bilder oeffnen sich aus einem Ausschnitt ohne Zoom
+  (`motion/MediaReveal.tsx`), Kontakt als Flaeche (`motion/PanelReveal.tsx`),
+  Cursor als Sucher.
+- Fotos in Farbe, Elias in Schwarz-Weiss mit Korn. Video vom eigenen Server
+  (`LoopVideo`), ohne Ton, anhaltbar. Vor dem Commit Metadaten entfernen,
+  Telefonnummern und Kennzeichen unkenntlich machen.
 - Startseite: genau drei Abschnitte ([ 01 ] décadre, [ 02 ] projekte,
   [ 03 ] kontakt). Ohne echtes Projekt entfaellt projekte, kontakt wird
   [ 02 ]; Nummern und Auswahl nur in `src/lib/sections.ts`.
@@ -57,6 +61,7 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   (reducedMotion, isTouch, canWebGL, tier). Bei reduced motion steht
   sofort der Endzustand. Startzustaende von Reveals nur per JS setzen,
   nie im CSS. Bewegungskomponenten in `src/components/motion/`.
+- Hero-Ziehen: Masse immer von `.hero__stage` nehmen (`offsetParent`).
 - Zeilen-Reveal: `data-split` nur auf Elemente mit reinem Text
   (SplitText.revert ersetzt den Inhalt). TextReveal setzt nur
   `visibility`, der Seitenuebergang (`src/lib/flipTransition.ts`,
