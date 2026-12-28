@@ -360,9 +360,10 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
   display: flex;
   flex-direction: column;
 }
-.hero__title span { display: block; white-space: nowrap; }
-.hero__title span:nth-child(2) { padding-left: clamp(40px, 8vw, 160px); }
-.hero__title span:nth-child(3) { padding-left: clamp(80px, 16vw, 320px); }
+.hero__title > span { display: block; white-space: nowrap; }
+.hero__word { display: inline-block; }
+.hero__title > span:nth-child(2) { padding-left: clamp(40px, 8vw, 160px); }
+.hero__title > span:nth-child(3) { padding-left: clamp(80px, 16vw, 320px); }
 
 .hero__bar {
   padding-bottom: 28px;
@@ -393,8 +394,8 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
 }
 @media (max-width: 640px) {
   .hero__stage { min-height: 540px; }
-  .hero__title span:nth-child(2) { padding-left: 24px; }
-  .hero__title span:nth-child(3) { padding-left: 48px; }
+  .hero__title > span:nth-child(2) { padding-left: 24px; }
+  .hero__title > span:nth-child(3) { padding-left: 48px; }
 
   /* hide the small mono section hints on mobile (kept on desktop) */
   /* Nummer in eigener Zeile ueber der Ueberschrift */
@@ -501,6 +502,24 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
 .band .points { margin-top: 64px; }
 .loop--wide video { aspect-ratio: auto; height: auto; }
 .loop--wide .loop__toggle { margin-left: max(var(--pad-x), calc((100% - var(--max-width)) / 2 + var(--pad-x))); }
+/* Wandernder Ausschnitt (ScrollShift). Ohne JS und bei reduced motion steht
+   der Film einfach da, sonst klebt die Buehne. Die Hoehe steht schon im CSS,
+   damit Sprungmarken (#kontakt) beim Laden stimmen; sichtbar ist der Film
+   auch so. Den Ausschnitt selbst setzt nur das JS. */
+.window__corners { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .window { height: 260vh; height: 260svh; }
+  html.js .window__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  html.js .window .loop,
+  html.js .window video { height: 100%; }
+  html.js .window .loop__toggle { position: absolute; left: 0; bottom: 16px; z-index: 1; padding: 6px 10px; background: var(--color-bg); }
+  .window[data-live] .window__corners { display: block; position: absolute; pointer-events: none; }
+}
+.window__corners i { position: absolute; width: 18px; height: 18px; border: 0 solid currentColor; }
+.window__corners i:nth-child(1) { top: -6px; left: -6px; border-width: 2px 0 0 2px; }
+.window__corners i:nth-child(2) { top: -6px; right: -6px; border-width: 2px 2px 0 0; }
+.window__corners i:nth-child(3) { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; }
+.window__corners i:nth-child(4) { bottom: -6px; left: -6px; border-width: 0 0 2px 2px; }
 /* Film als Hintergrund des Abschnitts, Knopf unten rechts */
 .section--film { position: relative; overflow: hidden; }
 .section--film > .container { position: relative; }
@@ -1077,8 +1096,8 @@ canvas, img, video, svg { max-width: 100%; }
 
 /* small phones — scale every nowrap display headline so it fits 320px */
 @media (max-width: 480px) {
-  .hero__title span:nth-child(2) { padding-left: 14px; }
-  .hero__title span:nth-child(3) { padding-left: 28px; }
+  .hero__title > span:nth-child(2) { padding-left: 14px; }
+  .hero__title > span:nth-child(3) { padding-left: 28px; }
   .contact__meta { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
 
   /* footer links may wrap between items (each item stays nowrap) */

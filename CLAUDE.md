@@ -66,6 +66,8 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   nie im CSS. Bewegungskomponenten in `src/components/motion/`.
 - Hero-Foto: Startlage nur im CSS (`.frame`). `.hero__overlay` ohne z-index,
   sonst mischt sich die Schrift nicht mit dem Foto.
+- Scroll-Effekte in `motion/ScrollShift.tsx`: klebende Buehne per CSS
+  (`.window`), nicht per `pin` (baut das DOM von React um).
 - Zeilen-Reveal: `data-split` nur auf Elemente mit reinem Text
   (SplitText.revert ersetzt den Inhalt). TextReveal setzt nur
   `visibility`, der Seitenuebergang (`src/lib/flipTransition.ts`,

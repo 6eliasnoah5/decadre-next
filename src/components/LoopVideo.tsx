@@ -48,7 +48,7 @@ export default function LoopVideo({
 
   return (
     <div className={variant ? `loop loop--${variant}` : "loop"}>
-      <video ref={ref} src={src} poster={poster} aria-label={label} muted loop playsInline preload="none" data-frame-in={variant === "cover" ? undefined : ""} />
+      <video ref={ref} src={src} poster={poster} aria-label={label} muted loop playsInline preload="none" data-frame-in={variant ? undefined : ""} />
       <button type="button" className="loop__toggle" onClick={() => setChoice(!running)}>
         {running ? pause : play}
       </button>

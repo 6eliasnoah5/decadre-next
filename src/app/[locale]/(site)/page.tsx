@@ -10,6 +10,7 @@ import { getSections, type Section, type SectionKey } from "@/lib/sections";
 import Gallery from "@/components/Gallery";
 import MagneticLink from "@/components/motion/MagneticLink";
 import HeroFrame from "@/components/motion/HeroFrame";
+import ScrollShift from "@/components/motion/ScrollShift";
 import PanelReveal from "@/components/motion/PanelReveal";
 import MediaReveal from "@/components/motion/MediaReveal";
 import ContactPhone from "@/components/ContactPhone";
@@ -72,9 +73,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <div className="hero__stage">
             <div className="hero__overlay">
               <h1 className="hero__title">
-                <span>Form</span>
-                <span>Frame</span>
-                <span>Friction</span>
+                <span><span className="hero__word">Form</span></span>
+                <span><span className="hero__word">Frame</span></span>
+                <span><span className="hero__word">Friction</span></span>
               </h1>
               <div className="hero__bar">
                 <p className="hero__lead">{t("hero.lead")}</p>
@@ -109,21 +110,27 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 <b lang="fr">{t("decadre.meaning.term")}</b>
                 <span>{t("decadre.meaning.note")}</span>
               </p>
-              <p className="meaning__text" data-split="">{t("decadre.meaning.text")}</p>
+              <p className="meaning__text" data-focus="">{t("decadre.meaning.text")}</p>
             </div>
 
           </div>
 
           {/* Band in Tinte ueber die volle Breite: Wasser, darunter die Punkte */}
           <div className="band ink">
-            <LoopVideo
-              variant="wide"
-              src="/video/wasser.mp4"
-              poster="/video/wasser.jpg"
-              label={t("video.water")}
-              play={t("video.play")}
-              pause={t("video.pause")}
-            />
+            {/* Ein Ausschnitt wandert beim Scrollen ueber das Wasser (ScrollShift) */}
+            <div className="window">
+              <div className="window__stage">
+                <LoopVideo
+                  variant="wide"
+                  src="/video/wasser.mp4"
+                  poster="/video/wasser.jpg"
+                  label={t("video.water")}
+                  play={t("video.play")}
+                  pause={t("video.pause")}
+                />
+                <span className="window__corners" aria-hidden="true"><i /><i /><i /><i /></span>
+              </div>
+            </div>
 
             <div className="container">
               <dl className="points">
@@ -253,6 +260,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       </main>
 
+      <ScrollShift />
       <HeroReveal />
       <TextReveal />
       <MediaReveal />

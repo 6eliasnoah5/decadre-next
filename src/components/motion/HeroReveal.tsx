@@ -21,7 +21,7 @@ export default function HeroReveal() {
   useGSAP(
     () => {
       if (reducedMotion) return;
-      const lines = gsap.utils.toArray<HTMLElement>(".hero__title span");
+      const lines = gsap.utils.toArray<HTMLElement>(".hero__title > span");
       const after = gsap.utils.toArray<HTMLElement>(".hero__caption, .hero__scroll");
       if (!lines.length) return;
       tl.current = gsap

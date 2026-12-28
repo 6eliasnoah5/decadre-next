@@ -81,6 +81,7 @@ auf dem Handy kleiner, damit „Datenschutz.“ in eine Zeile passt.
 | Handy-Bildschirm mit Instagram und Mail (einzige runde Ecken) | `src/components/ContactPhone.tsx` |
 | Punkte mit Label links, Text rechts | `.points` in `globals.css` |
 | Sich öffnende Filmfläche | `src/components/motion/PanelReveal.tsx` |
+| Am Scrollen: Wörter ziehen zur Seite, Text wird Wort für Wort scharf (`data-focus`), Ausschnitt wandert über den Film (`.window`) | `src/components/motion/ScrollShift.tsx` |
 | Cursor als Sucher | `src/components/Cursor.tsx` |
 | Abschnittskopf: Nummer, Überschrift, Hinweis | `.section-head` in `globals.css` |
 
@@ -89,6 +90,8 @@ auf dem Handy kleiner, damit „Datenschutz.“ in eine Zeile passt.
   `--section-spacing`. Der Einstieg geht über die volle Breite.
 - Trennung durch 1-px-Linien und Weißraum, nicht durch Kästen.
 - Ohne JavaScript und bei reduzierter Bewegung ist alles sofort sichtbar.
+- Scroll-Effekte sparsam: höchstens einer je Abschnitt, immer als
+  verschobener oder geöffneter Ausschnitt. Kein Effekt hält das Scrollen an.
 - Alles Ziehbare geht auch mit der Tastatur und blockiert das Scrollen nicht.
 
 ## Etwas Neues bauen
