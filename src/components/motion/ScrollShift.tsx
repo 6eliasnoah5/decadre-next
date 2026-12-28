@@ -80,7 +80,7 @@ export default function ScrollShift() {
             opacity: 1,
             ease: "none",
             stagger: 0.5,
-            scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 55%", scrub: true },
+            scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 75%", scrub: true },
           },
         );
         return split;
