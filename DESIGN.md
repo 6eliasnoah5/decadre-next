@@ -16,7 +16,7 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 | Tinte | `#0E1A15` | `--color-fg` |
 | Nebentext, inaktiv, Linie | Tinte, abgestuft | `--color-fg-60`, `-40`, `-15` |
 
-- Bewusst nur zwei Farben, dazu Fotos und Filme in Schwarz-Weiß. Eine
+- Bewusst nur zwei Farben, dazu Fotos in Schwarz-Weiß. Eine
   Signalfarbe gibt es nicht mehr, sie hat den Fluss unterbrochen.
 - Das dunkle Grün der Tinte kommt zweimal als Fläche (`.ink`): in der Mitte
   als Band mit Wasser und den Punkten (`.band`), am Ende bei Kontakt und
@@ -24,8 +24,8 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 - Ausnahme: der Handy-Bildschirm (`--phone-*`, `--font-phone`) darf aussehen
   wie ein echtes Gerät, samt Farben und runden Ecken. Nur dort. Kein
   Apple-Logo, keine Symbole von Apple.
-- `.ink` tauscht Papier und Tinte. Kontakt liegt auf einem dunklen Film (`.section--film`), höchstens mittleres Grau, damit die
-  Schrift lesbar bleibt.
+- `.ink` tauscht Papier und Tinte. Kontakt liegt auf einem dunklen Film
+  (`.section--film`), höchstens mittleres Grau, damit die Schrift lesbar bleibt.
 - Keine weiteren Farben, keine Schatten, keine Verläufe, keine runden Ecken.
 
 ## Bilder
