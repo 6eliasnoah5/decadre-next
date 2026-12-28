@@ -131,7 +131,10 @@
   "contact": {
     "title": "Contact.",
     "big": "[ → write me ]",
-    "joinText": "I'm looking for people to make projects with: research, writing, camera, sound, editing, photography. Everyone is welcome, and so are your own ideas. Tell me what you do and what you want to work on.",
+    "joinText": [
+      "I'm looking for people to make projects with: research, writing, camera, sound, editing, photography. Everyone is welcome, and so are your own ideas.",
+      "Décadre is meant to happen in person, too: at meetups where projects take shape together, and with pop-ups where filming takes place. Tell me what you do and what you want to work on."
+    ],
     "joinLink": "[ → join in ]",
     "joinSubject": "Join in",
     "meta": [

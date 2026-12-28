@@ -131,7 +131,10 @@
   "contact": {
     "title": "Kontakt.",
     "big": "[ → schreib mir ]",
-    "joinText": "Ich suche Leute, die Projekte mit umsetzen: Recherche, Text, Kamera, Ton, Schnitt, Fotografie. Alle sind willkommen, eigene Ideen auch. Schreib mir, was du machst und woran du arbeiten willst.",
+    "joinText": [
+      "Ich suche Leute, die Projekte mit umsetzen: Recherche, Text, Kamera, Ton, Schnitt, Fotografie. Alle sind willkommen, eigene Ideen auch.",
+      "Décadre soll auch vor Ort stattfinden: bei Treffen, auf denen Projekte gemeinsam entstehen, und mit Pop-ups dort, wo gedreht wird. Schreib mir, was du machst und woran du arbeiten willst."
+    ],
     "joinLink": "[ → mitmachen ]",
     "joinSubject": "Mitmachen",
     "meta": [

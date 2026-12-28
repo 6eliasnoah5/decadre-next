@@ -212,7 +212,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <div>
                 {/* Aufruf an Leute, die Projekte mit umsetzen wollen */}
                 <div className="join">
-                  <p className="join__text" data-split="">{t("contact.joinText")}</p>
+                  {(t.raw("contact.joinText") as string[]).map((x) => <p className="join__text" key={x} data-split="">{x}</p>)}
                   <a
                     className="join__link"
                     href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("contact.joinSubject"))}`}
