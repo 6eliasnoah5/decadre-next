@@ -28,13 +28,16 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
 - Farben: nur Papier (`--color-bg`) und Tinte (`--color-fg`) samt deren
   Alpha-Stufen. Kein Farbsystem, keine Farbfelder, alle Schrift schwarz.
 - Startseite: genau drei Abschnitte ([ 01 ] décadre, [ 02 ] projekte,
-  [ 03 ] kontakt). Keine Laufschrift. Abschnittskopf: Nummer, Ueberschrift
+  [ 03 ] kontakt). Ohne echtes Projekt entfaellt projekte, kontakt wird
+  [ 02 ]; Nummern und Auswahl nur in `src/lib/sections.ts`.
+  Keine Laufschrift. Abschnittskopf: Nummer, Ueberschrift
   und hint auf einer Grundlinie (Grid-Baseline, keine Pixelwerte).
 - Projekte: Daten nur in `src/lib/content.ts` (Typ `Project`). Galerie in
   `src/components/Gallery.tsx` (Endlosschleife, Klone nach Viewportbreite,
   kein Selbstlauf; bei reduced motion nativ), Detailseiten unter
   `src/app/[locale]/(site)/projekte/[slug]` (en: /en/projects/[slug]).
-  `placeholder: true` = noindex und nicht in der Sitemap. Videos erst
+  `placeholder: true` = nirgends oeffentlich (keine Kachel, keine Seite,
+  nicht in der Sitemap); Ausgabe nur ueber `VISIBLE_PROJECTS`. Videos erst
   nach Klick (`VideoEmbed`), Hosts in der CSP unter frame-src; vor dem
   ersten echten Video die Datenschutzerklaerung ergaenzen.
 - Keine ausgeschriebenen Jahreszahlen ("twentytwentysix" o. ae.),

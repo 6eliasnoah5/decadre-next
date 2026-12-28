@@ -1,8 +1,10 @@
-// Projekte fuer [ 03 ] projekte und die Detailseiten /projekte/[slug]
+// Projekte fuer den Abschnitt projekte und die Detailseiten /projekte/[slug]
 // (englisch /en/projects/[slug]). Reihenfolge der Galerie = Reihenfolge hier.
-// placeholder: true kennzeichnet Dummy-Eintraege ("Platzhalter" steht
-// sichtbar im Titel); sie erscheinen in der
-// Galerie, aber nicht in der Sitemap, und ihre Detailseiten sind noindex.
+// placeholder: true kennzeichnet Dummy-Eintraege; sie sind nirgends
+// oeffentlich (keine Kachel, keine Detailseite, nicht in der Sitemap).
+// Gibt es kein echtes Projekt, entfaellt der ganze Abschnitt samt
+// Navigationspunkt (src/lib/sections.ts). Der erste Eintrag mit
+// placeholder: false bringt beides zurueck.
 
 // Credit-Rollen sind ein einziger String fuer beide Sprachen, deshalb in den
 // branchenueblichen englischen Bezeichnungen.
@@ -28,7 +30,7 @@ export type Project = {
   placeholder: boolean;
 };
 
-export const PROJECTS: Project[] = [
+const PROJECTS: Project[] = [
   {
     slug: "platzhalter-eins",
     index: 1,
@@ -134,14 +136,21 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** Oeffentliche Projekte, ohne Platzhalter. Nur diese Liste verwenden. */
+export const VISIBLE_PROJECTS = PROJECTS.filter((p) => !p.placeholder);
+
 export function getProject(slug: string): Project | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
+  return VISIBLE_PROJECTS.find((p) => p.slug === slug);
 }
 
-/** Naechstes Projekt in der Reihenfolge, nach dem letzten wieder das erste. */
-export function getNextProject(slug: string): Project {
-  const i = PROJECTS.findIndex((p) => p.slug === slug);
-  return PROJECTS[(i + 1) % PROJECTS.length];
+/**
+ * Naechstes Projekt in der Reihenfolge, nach dem letzten wieder das erste;
+ * null, solange es nur ein Projekt gibt.
+ */
+export function getNextProject(slug: string): Project | null {
+  if (VISIBLE_PROJECTS.length < 2) return null;
+  const i = VISIBLE_PROJECTS.findIndex((p) => p.slug === slug);
+  return VISIBLE_PROJECTS[(i + 1) % VISIBLE_PROJECTS.length];
 }
 
 /** Mono-Zeile "auftraggeber · format · jahr"; fehlende Werte fallen weg. */

@@ -12,7 +12,7 @@ import { leaveWithFlip, pendingFlipId } from "@/lib/flipTransition";
 
 gsap.registerPlugin(Draggable, InertiaPlugin, ScrollTrigger);
 
-// Galerie fuer [ 02 ] projekte: horizontale Spur ueber die volle Breite,
+// Galerie fuer den Abschnitt projekte: horizontale Spur ueber die volle Breite,
 // beginnt an der linken Rasterkante.
 //
 // Grundzustand (ohne JS und bei reduced motion): natives horizontales

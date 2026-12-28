@@ -32,21 +32,18 @@
     ],
     "decadre": {
       "id": "decadre",
-      "num": "[ 01 ]",
       "label": "décadre",
       "hint": "[ who and why ]",
       "inHeader": true
     },
     "projekte": {
       "id": "projects",
-      "num": "[ 02 ]",
       "label": "projects",
       "hint": "[ selection ]",
       "inHeader": true
     },
     "kontakt": {
       "id": "contact",
-      "num": "[ 03 ]",
       "label": "contact",
       "hint": "",
       "inHeader": true
