@@ -23,8 +23,8 @@
     "label": "einstieg",
     "caption": "[ elias noah nies — producer — weltweit ]",
     "scroll": "[ scroll ↓ ]",
-    "frameHint": "[ ziehen / klicken ]",
-    "frameLabel": "Bildrahmen. Pfeiltasten bewegen ihn, mit Umschalttaste ändern sie seine Größe, Enter wechselt das Foto.",
+    "frameHint": "[ ziehen / ecken / klicken ]",
+    "frameLabel": "Foto hinter der Schrift. Pfeiltasten bewegen es, mit Umschalttaste ändern sie seine Größe, Enter wechselt das Foto.",
     "lead": "Dokumentarische und investigative Arbeit in Film, Foto und Text."
   },
   "sections": {
@@ -99,6 +99,22 @@
     ],
     "keywords": "producing · foto · video · styling",
     "photoAlt": "Schmaler, gelblich beleuchteter Gang mit Handläufen"
+  },
+  "photos": {
+    "label": "fotos",
+    "videoLabel": "Bewegte Wasseroberfläche, dunkle Wellen mit hellen Kanten",
+    "alt": {
+      "meer": "Zwei parkende Autos an einer Uferstraße, dazwischen eine Person von hinten auf einer Bank am Meer",
+      "mauer": "Geparkter Kombi in einer engen Straße neben einer Steinmauer, schwarz-weiß",
+      "wandbild": "Wandbild mit verhüllten Figuren und einem Pferd, schwarz-weiß",
+      "daecher": "Blick über Ziegeldächer und Wohnhäuser einer Stadt",
+      "felsen": "Wohnmobil am Rand einer Straße vor einer hohen Felswand",
+      "stau": "Autos im Stau, am Rand steht eine Person, schwarz-weiß",
+      "haus": "Weißes Haus mit rotem Ziegeldach an einer Straße vor bewaldetem Hang",
+      "fassade": "Fassade eines Wohnblocks mit Balkonen, Rollläden und Klimageräten",
+      "lkw": "Orangefarbener Lastwagen mit Wassermelonen auf der Ladefläche vor dunklem Wald",
+      "berge": "Grasige Hügel vor einer Bergkette"
+    }
   },
   "projekte": {
     "title": "Projekte.",

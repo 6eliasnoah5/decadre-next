@@ -23,8 +23,8 @@
     "label": "intro",
     "caption": "[ elias noah nies — producer — worldwide ]",
     "scroll": "[ scroll ↓ ]",
-    "frameHint": "[ drag / click ]",
-    "frameLabel": "Picture frame. Arrow keys move it, with Shift they resize it, Enter switches the photo.",
+    "frameHint": "[ drag / corners / click ]",
+    "frameLabel": "Photo behind the lettering. Arrow keys move it, with Shift they resize it, Enter switches the photo.",
     "lead": "Documentary and investigative work in film, photography and text."
   },
   "sections": {
@@ -99,6 +99,22 @@
     ],
     "keywords": "producing · photo · video · styling",
     "photoAlt": "Narrow corridor with handrails in yellowish light"
+  },
+  "photos": {
+    "label": "photos",
+    "videoLabel": "Moving water surface, dark waves with bright edges",
+    "alt": {
+      "meer": "Two parked cars on a seafront road, between them a person on a bench seen from behind",
+      "mauer": "Parked estate car in a narrow street beside a stone wall, black and white",
+      "wandbild": "Mural of veiled figures and a horse, black and white",
+      "daecher": "View over tiled roofs and apartment buildings in a city",
+      "felsen": "Camper van at the side of a road below a high rock face",
+      "stau": "Cars in a traffic jam, a person standing at the roadside, black and white",
+      "haus": "White house with a red tiled roof on a road below a wooded slope",
+      "fassade": "Facade of an apartment block with balconies, shutters and air conditioners",
+      "lkw": "Orange truck with watermelons on its bed in front of dark woods",
+      "berge": "Grassy hills in front of a mountain range"
+    }
   },
   "projekte": {
     "title": "Projects.",

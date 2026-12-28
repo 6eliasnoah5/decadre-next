@@ -24,7 +24,7 @@ export default function MediaReveal() {
           {
             clipPath: "inset(0% 0% 0% 0%)",
             ease: "none",
-            scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: true },
+            scrollTrigger: { trigger: el, start: "top 95%", end: "top 60%", scrub: true },
           },
         );
       });

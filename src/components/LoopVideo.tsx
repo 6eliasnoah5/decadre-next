@@ -13,6 +13,7 @@ export default function LoopVideo({
   label,
   play,
   pause,
+  wide = false,
 }: {
   src: string;
   poster: string;
@@ -20,6 +21,8 @@ export default function LoopVideo({
   label: string;
   play: string;
   pause: string;
+  /** ueber die volle Seitenbreite, im Format des Videos */
+  wide?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const { reducedMotion } = useMotionCapability();
@@ -44,7 +47,7 @@ export default function LoopVideo({
   }, [running]);
 
   return (
-    <div className="loop">
+    <div className={wide ? "loop loop--wide" : "loop"}>
       <video ref={ref} src={src} poster={poster} aria-label={label} muted loop playsInline preload="none" data-frame-in="" />
       <button type="button" className="loop__toggle" onClick={() => setChoice(!running)}>
         {running ? pause : play}

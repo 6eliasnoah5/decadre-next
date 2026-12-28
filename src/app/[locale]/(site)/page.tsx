@@ -5,12 +5,14 @@ import type { Locale } from "@/i18n/routing";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/lib/site";
 import { HOME_PATHS, localeAlternates, projectPaths } from "@/lib/i18n-meta";
 import { projectMeta, VISIBLE_PROJECTS } from "@/lib/content";
+import { PHOTO_ROWS } from "@/lib/photos";
 import { getSections, type Section, type SectionKey } from "@/lib/sections";
 import Gallery from "@/components/Gallery";
 import MagneticLink from "@/components/motion/MagneticLink";
 import HeroFrame from "@/components/motion/HeroFrame";
 import PanelReveal from "@/components/motion/PanelReveal";
 import MediaReveal from "@/components/motion/MediaReveal";
+import PhotoGroup from "@/components/PhotoGroup";
 import LoopVideo from "@/components/LoopVideo";
 import HeroReveal from "@/components/motion/HeroReveal";
 import TextReveal from "@/components/motion/TextReveal";
@@ -18,8 +20,8 @@ import { SiteHeaderBar, SiteFooter } from "@/components/site/SiteChrome";
 
 // Startseite. Alle Texte aus messages/<locale>.json, Sektions-IDs je Sprache.
 // Reihenfolge: Hero, [ 01 ] décadre (Bedeutung, Punkte, Person),
-// projekte (Galerie, nur mit echten Projekten), kontakt. Die Nummern kommen
-// aus src/lib/sections.ts.
+// projekte (Galerie, nur mit echten Projekten), Fotos, kontakt. Die Nummern
+// kommen aus src/lib/sections.ts.
 
 type ContactMeta = { label: string; value: string; link?: "email" | "instagram" };
 
@@ -65,7 +67,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <main id="top">
 
         {/* ============ HERO ============ */}
-        {/* Grosse Woerter, davor ein ziehbares Foto im Rahmen (HeroFrame). */}
+        {/* Grosse Woerter, dahinter ein Foto, das sich ziehen und skalieren laesst (HeroFrame). */}
         <section className="hero" aria-label={t("hero.label")}>
           <div className="hero__stage">
             <div className="hero__overlay">
@@ -81,10 +83,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               </div>
             </div>
             <HeroFrame label={t("hero.frameLabel")} hint={t("hero.frameHint")}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- statisches Portrait, bewusst ohne next/image */}
-              <img className="hero__photo" src="/images/hero-lkw.jpg" alt="" fetchPriority="high" data-photo="" data-active="" />
-              {/* eslint-disable-next-line @next/next/no-img-element -- wie oben */}
-              <img className="hero__photo" src="/images/hero-berge.jpg" alt="" fetchPriority="low" data-photo="" />
+              {/* eslint-disable @next/next/no-img-element -- Fotos unveraendert ausliefern, bewusst ohne next/image */}
+              <img className="frame__photo" src="/images/reiter.jpg" width={1088} height={721} alt="" fetchPriority="high" data-photo="" data-active="" />
+              <img className="frame__photo" src="/images/wandbild.jpg" width={542} height={360} alt="" fetchPriority="low" data-photo="" />
+              <img className="frame__photo" src="/images/stau.jpg" width={542} height={360} alt="" fetchPriority="low" data-photo="" />
+              <img className="frame__photo" src="/images/mauer.jpg" width={542} height={360} alt="" fetchPriority="low" data-photo="" />
+              {/* eslint-enable @next/next/no-img-element */}
             </HeroFrame>
           </div>
         </section>
@@ -172,6 +176,20 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             />
           </section>
         )}
+
+        {/* ============ FOTOS — ohne Nummer, dazwischen das Wasser ============ */}
+        <section className="strip" aria-label={t("photos.label")}>
+          <PhotoGroup photos={PHOTO_ROWS[0]} />
+          <LoopVideo
+            wide
+            src="/video/wasser.mp4"
+            poster="/video/wasser.jpg"
+            label={t("photos.videoLabel")}
+            play={t("decadre.person.play")}
+            pause={t("decadre.person.pause")}
+          />
+          <PhotoGroup photos={PHOTO_ROWS[1]} />
+        </section>
 
         {/* ============ KONTAKT ============ */}
         <section className="section section--signal" id={kontakt.id} aria-label={kontakt.label}>

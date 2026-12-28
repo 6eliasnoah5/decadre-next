@@ -31,12 +31,14 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
 - Farben: Papier (`--color-bg`), Tinte (`--color-fg`) samt Alpha-Stufen und
   eine Signalfarbe (`--color-signal`), diese nur als Flaeche fuer Kontakt
   (`.section--signal`). Footer: `.ink`. Keine weiteren Farben.
-- Leitidee "Ausschnitt verschieben": Hero-Foto (`motion/HeroFrame.tsx`,
-  zieh- und per Tastatur bedienbar, Klick wechselt das Foto, oeffnet sich
-  beim Scrollen), Bilder oeffnen sich aus einem Ausschnitt ohne Zoom
+- Leitidee "Ausschnitt verschieben": Schwarz-Weiss-Foto hinter der Schrift
+  (`motion/HeroFrame.tsx`, ziehbar, an den Ecken skalierbar, per Tastatur
+  bedienbar, Klick wechselt das Foto), Bilder oeffnen sich aus einem Ausschnitt ohne Zoom
   (`motion/MediaReveal.tsx`), Kontakt als Flaeche (`motion/PanelReveal.tsx`),
   Cursor als Sucher.
-- Fotos in Farbe, Elias in Schwarz-Weiss mit Korn. Video vom eigenen Server
+- Fotos nie beschneiden und nie groesser als Bildpixel mal `--photo-scale`
+  zeigen; Daten in `src/lib/photos.ts`, Ausgabe `PhotoGroup`. Der Fotostreifen
+  vor kontakt hat keine Nummer. Elias in Schwarz-Weiss mit Korn. Video vom eigenen Server
   (`LoopVideo`), ohne Ton, anhaltbar. Vor dem Commit Metadaten entfernen,
   Telefonnummern und Kennzeichen unkenntlich machen.
 - Startseite: genau drei Abschnitte ([ 01 ] décadre, [ 02 ] projekte,
@@ -61,7 +63,8 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   (reducedMotion, isTouch, canWebGL, tier). Bei reduced motion steht
   sofort der Endzustand. Startzustaende von Reveals nur per JS setzen,
   nie im CSS. Bewegungskomponenten in `src/components/motion/`.
-- Hero-Ziehen: Masse immer von `.hero__stage` nehmen (`offsetParent`).
+- Hero-Foto: Startlage nur im CSS (`.frame`). `.hero__overlay` ohne z-index,
+  sonst mischt sich die Schrift nicht mit dem Foto.
 - Zeilen-Reveal: `data-split` nur auf Elemente mit reinem Text
   (SplitText.revert ersetzt den Inhalt). TextReveal setzt nur
   `visibility`, der Seitenuebergang (`src/lib/flipTransition.ts`,

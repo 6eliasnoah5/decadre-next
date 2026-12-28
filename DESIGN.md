@@ -17,15 +17,22 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 | Signal | `#FF7A3D` | `--color-signal` |
 | Nebentext, inaktiv, Linie | Tinte, abgestuft | `--color-fg-60`, `-40`, `-15` |
 
-- Die Farben kommen aus dem Hero-Foto: Lack des Lasters, dunkler Wald.
+- Die Farben kommen aus dem Foto des Melonenlasters: Lack und dunkler Wald.
 - Signal nur als große Fläche für Kontakt (`.section--signal`), mit Tinte
   darauf. Nie als Textfarbe, der Kontrast auf Papier reicht nicht.
 - Der Footer (`.ink`) tauscht Papier und Tinte.
 - Keine weiteren Farben, keine Schatten, keine Verläufe, keine runden Ecken.
 
 ## Bilder
-- Fotos in Farbe und unverfälscht. Elias in Schwarz-Weiß mit Korn.
-- Kein Text auf Fotos, kein Zoom. Bilder öffnen sich aus einem Ausschnitt.
+- Fotos unverfälscht, in Farbe oder Schwarz-Weiß wie aufgenommen. Elias in
+  Schwarz-Weiß mit Korn.
+- Immer ganz und im Originalformat, kein Beschnitt per CSS, kein Zoom. Beim
+  Hineinscrollen öffnen sie sich aus einem Ausschnitt.
+- Nie größer als die Auflösung: höchstens Bildpixel mal `--photo-scale`.
+  Neue Fotos deshalb möglichst mit 2400 px Breite oder mehr liefern.
+- Schrift auf Fotos nur im Einstieg. Sie mischt sich dort mit dem Foto
+  (`--color-invert`), deshalb stehen dort nur Schwarz-Weiß-Fotos.
+- Fotos der Startseite: `src/lib/photos.ts`, Reihenfolge und Raster dort.
 - Vor dem Veröffentlichen: Metadaten entfernen, Telefonnummern und
   Kennzeichen unkenntlich machen, erkennbare Personen nur mit Einwilligung.
 
@@ -63,9 +70,10 @@ auf dem Handy kleiner, damit „Datenschutz.“ in eine Zeile passt.
 ## Bausteine
 | Baustein | Datei |
 |---|---|
-| Ziehbares Foto im Einstieg | `src/components/motion/HeroFrame.tsx` |
+| Foto hinter der Schrift, zieh- und skalierbar | `src/components/motion/HeroFrame.tsx` |
 | Bild öffnet sich aus einem Ausschnitt | `src/components/motion/MediaReveal.tsx` |
-| Kurzes Loop-Video, anhaltbar | `src/components/LoopVideo.tsx` |
+| Kurzes Loop-Video, anhaltbar, mit `wide` über die volle Breite | `src/components/LoopVideo.tsx` |
+| Fotos im 12er-Raster | `src/components/PhotoGroup.tsx` |
 | Punkte mit Label links, Text rechts | `.points` in `globals.css` |
 | Sich öffnende Signalfläche | `src/components/motion/PanelReveal.tsx` |
 | Cursor als Sucher | `src/components/Cursor.tsx` |
