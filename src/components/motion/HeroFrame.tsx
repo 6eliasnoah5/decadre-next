@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionCapability } from "@/hooks/useMotionCapability";
+import { getLenis, getScrollY } from "@/providers/SmoothScroll";
 import { useAppStore } from "@/store/useAppStore";
 import { HERO_PHOTOS, PHOTO_HEIGHT, PHOTO_WIDTH, photoSrc, photoSrcSet } from "@/lib/photos";
 
@@ -13,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 // (Seitenverhaeltnis fest, kein Beschnitt) und wird nie ueber seine
 // Aufloesung hinaus vergroessert, damit es scharf bleibt.
 //
-// Ziehen verschiebt, jede der vier Ecken aendert die Groesse, ein Klick
+// Ziehen verschiebt, jede der vier Ecken (oder zwei Finger) aendert die Groesse, ein Klick
 // wechselt das Foto; Balken und Zaehler zeigen, dass es mehrere sind. Daten
 // in src/lib/photos.ts, alle im gleichen Format. Tastatur: Pfeile verschieben, mit
 // Umschalttaste aendern sie die Groesse, Enter wechselt.
@@ -96,7 +97,8 @@ export default function HeroFrame({
       if (wanted !== null) frame.style.width = `${w}px`;
       frame.style.left = `${clamp(0, root.clientWidth - w, b.x)}px`;
       frame.style.top = `${clamp(top(), Math.max(top(), root.clientHeight - w / RATIO), b.y)}px`;
-      note();
+      // waehrend des Ziehens ist die Leiste ausgeblendet, sie soll nicht springen
+      if (root.dataset.dragging === undefined) note();
     };
     const resize = (b: Box) => {
       wanted = b.w;
@@ -111,49 +113,150 @@ export default function HeroFrame({
     const onResize = () => 
       frame.style.left ? place({ ...read(), w: wanted ?? frame.offsetWidth }) : note();
 
-    let drag: { id: number; px: number; py: number; from: Box; sx: number; sy: number } | null = null;
+    // ---------- Zeiger ----------
+    // Maus und Finger ziehen das Foto immer in jede Richtung; der Browser
+    // entscheidet nicht mehr mit, ob gescrollt wird (touch-action: none).
+    // Damit das Foto die Seite nicht festhaelt, gibt es das Scrollen weiter:
+    // Stoesst es oben oder unten an, scrollt der Rest der Bewegung die Seite,
+    // wie bei verschachtelten Scrollflaechen. Zwei Finger aendern die Groesse.
+    type Point = { x: number; y: number };
+    const points = new Map<number, Point>();
+    let mode: "press" | "move" | "corner" | "pinch" | null = null;
+    let start: Point = { x: 0, y: 0 }; // Zeiger zu Beginn
+    let from: Box = read(); // Rahmen zu Beginn
+    let sx = 0; // welche Ecke gezogen wird (-1 links, 1 rechts), 0 = Flaeche
+    let sy = 0;
+    let spread = 1; // Abstand der Finger zu Beginn
+    let scrollFrom = 0;
+    let scrolled = 0; // so weit hat diese Geste die Seite gescrollt
+    let speed = 0; // geglaettetes Scrolltempo in px je ms
+    let last = { y: 0, t: 0 };
+    let touch = false;
     let moved = false;
-    const onDown = (e: PointerEvent) => {
-      if (e.button !== 0 || drag) return;
-      // sx/sy: welche Ecke gezogen wird (-1 links/oben, 1 rechts/unten), 0 = Flaeche
-      const grip = (e.target as Element).closest<HTMLElement>("[data-grip]")?.dataset.grip ?? "";
-      drag = {
-        id: e.pointerId,
-        px: e.clientX,
-        py: e.clientY,
-        from: read(),
-        sx: grip ? (grip.includes("w") ? -1 : 1) : 0,
-        sy: grip ? (grip.includes("n") ? -1 : 1) : 0,
-      };
-      moved = false;
-      frame.setPointerCapture(e.pointerId);
+    let frameRequest = 0;
+
+    const middle = (): Point => {
+      const all = [...points.values()];
+      return { x: all.reduce((n, q) => n + q.x, 0) / all.length, y: all.reduce((n, q) => n + q.y, 0) / all.length };
     };
-    const onMove = (e: PointerEvent) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.px;
-      const dy = e.clientY - drag.py;
-      if (!moved && Math.hypot(dx, dy) < 4) return;
-      moved = true;
-      const { from, sx, sy } = drag;
-      if (!sx) {
-        place({ x: from.x + dx, y: from.y + dy, w: from.w });
+    const gap = () => {
+      const [a, b] = [...points.values()];
+      return Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+    };
+    // Geste neu ansetzen: beim Start, und wenn ein Finger dazukommt oder geht
+    const begin = (next: typeof mode) => {
+      mode = next;
+      start = middle();
+      from = read();
+      scrollFrom = getScrollY();
+      scrolled = 0;
+      speed = 0;
+      last = { y: start.y, t: performance.now() };
+      if (next === "pinch") spread = gap();
+    };
+    const scrollPage = (y: number) => {
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    };
+
+    // hoechstens einmal je Bild, mit dem letzten Stand der Finger
+    const update = () => {
+      frameRequest = 0;
+      if (!mode || !points.size) return;
+      const p = middle();
+      const dx = p.x - start.x;
+      const dy = p.y - start.y;
+      if (mode === "press") {
+        // Finger zittern beim Tippen, deshalb mehr Spielraum als bei der Maus
+        const way = Math.hypot(dx, dy);
+        if (way < (touch ? 9 : 4)) return;
+        moved = true;
+        root.dataset.dragging = "";
+        mode = sx ? "corner" : "move";
+        // beim Finger den Spielraum abziehen, damit das Foto nicht springt
+        if (touch) start = { x: start.x + (dx / way) * 9, y: start.y + (dy / way) * 9 };
+        update();
         return;
       }
-      // Die gegenueberliegende Ecke bleibt stehen. Der Zeiger wird auf die
-      // Diagonale projiziert, so folgt die Ecke in beide Richtungen.
-      const r = RATIO;
-      const h = from.w / r;
-      const right = from.x + from.w;
-      const bottom = from.y + h;
-      const roomX = sx < 0 ? right : root.clientWidth - from.x;
-      const roomY = sy < 0 ? bottom - top() : root.clientHeight - from.y;
-      const grow = (dx * sx * r + dy * sy) / (r + 1 / r);
-      const w = clamp(MIN_W, Math.max(MIN_W, Math.min(maxWidth(), roomX, roomY * r)), from.w + grow);
-      resize({ x: sx < 0 ? right - w : from.x, y: sy < 0 ? bottom - w / r : from.y, w });
+      if (mode === "pinch") {
+        const w = clamp(MIN_W, maxWidth(), (from.w * gap()) / spread);
+        const grow = (w - from.w) / 2;
+        resize({ x: from.x + dx - grow, y: from.y + dy - grow / RATIO, w });
+        return;
+      }
+      if (mode === "corner") {
+        // Die gegenueberliegende Ecke bleibt stehen. Der Zeiger wird auf die
+        // Diagonale projiziert, so folgt die Ecke in beide Richtungen.
+        const right = from.x + from.w;
+        const bottom = from.y + from.w / RATIO;
+        const roomX = sx < 0 ? right : root.clientWidth - from.x;
+        const roomY = sy < 0 ? bottom - top() : root.clientHeight - from.y;
+        const grow = (dx * sx * RATIO + dy * sy) / (RATIO + 1 / RATIO);
+        const w = clamp(MIN_W, Math.max(MIN_W, Math.min(maxWidth(), roomX, roomY * RATIO)), from.w + grow);
+        resize({ x: sx < 0 ? right - w : from.x, y: sy < 0 ? bottom - w / RATIO : from.y, w });
+        return;
+      }
+      const y = from.y + dy;
+      place({ x: from.x + dx, y, w: from.w });
+      if (!touch) return;
+      const rest = Math.round(frame.offsetTop - y);
+      if (rest !== scrolled) {
+        scrolled = rest;
+        scrollPage(Math.max(0, scrollFrom + rest));
+      }
+      const now = performance.now();
+      if (now > last.t) {
+        const v = Math.abs(rest) > 1 ? (last.y - p.y) / (now - last.t) : 0;
+        speed = speed * 0.6 + v * 0.4;
+        last = { y: p.y, t: now };
+      }
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0 || points.size > 1 || (points.size && !touch)) return;
+      getLenis()?.scrollTo(getScrollY(), { immediate: true }); // laufendes Ausrollen anhalten
+      points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      frame.setPointerCapture(e.pointerId);
+      if (points.size === 2) {
+        moved = true;
+        root.dataset.dragging = "";
+        begin("pinch");
+        return;
+      }
+      touch = e.pointerType === "touch";
+      moved = false;
+      const grip = (e.target as Element).closest<HTMLElement>("[data-grip]")?.dataset.grip ?? "";
+      sx = grip ? (grip.includes("w") ? -1 : 1) : 0;
+      sy = grip ? (grip.includes("n") ? -1 : 1) : 0;
+      begin("press");
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!points.has(e.pointerId)) return;
+      points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (!frameRequest) frameRequest = requestAnimationFrame(update);
     };
     const onUp = (e: PointerEvent) => {
-      if (e.pointerId !== drag?.id) return;
-      drag = null;
+      if (!points.has(e.pointerId)) return;
+      if (frameRequest) {
+        cancelAnimationFrame(frameRequest);
+        update();
+      }
+      points.delete(e.pointerId);
+      if (points.size) {
+        // ein Finger bleibt liegen: mit ihm weiter verschieben
+        sx = sy = 0;
+        begin("move");
+        return;
+      }
+      // Seite mit Schwung auslaufen lassen, wenn zuletzt gescrollt wurde
+      const lenis = getLenis();
+      if (mode === "move" && scrolled && lenis && performance.now() - last.t < 80 && Math.abs(speed) > 0.2) {
+        lenis.scrollTo(Math.max(0, getScrollY() + clamp(-3, 3, speed) * 400), { duration: 1.1 });
+      }
+      mode = null;
+      delete root.dataset.dragging;
+      note();
       if (wanted !== null) setWidth(Math.round(wanted));
     };
     // Klick ohne Ziehen (auch Enter und Leertaste): naechstes Foto
@@ -201,6 +304,7 @@ export default function HeroFrame({
     frame.addEventListener("click", onClick);
     frame.addEventListener("keydown", onKey);
     return () => {
+      cancelAnimationFrame(frameRequest);
       narrow.removeEventListener("change", home);
       window.removeEventListener("resize", onResize);
       frame.removeEventListener("pointerdown", onDown);

@@ -266,8 +266,10 @@ body::after {
   -webkit-user-select: none;
   cursor: grab;
 }
-/* Finger: senkrecht scrollt die Seite, waagerecht angesetzt zieht das Foto */
-@media (pointer: coarse) { .frame { touch-action: pan-y; } }
+/* Finger: das Foto folgt immer, stoesst es an, scrollt die Seite weiter
+   (HeroFrame). Kein Kontextmenue und kein Aufblitzen beim Tippen. */
+.frame { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.hero__lens[data-dragging] .frame__bar { opacity: 0; }
 .frame:active { cursor: grabbing; }
 .frame:focus-visible { outline-offset: 10px; }
 .frame__photos { display: block; }
@@ -298,6 +300,7 @@ body::after {
   font-size: var(--text-xs);
   letter-spacing: var(--track-mono);
   white-space: nowrap;
+  transition: opacity var(--dur) var(--ease);
 }
 .frame__next { color: var(--color-fg-60); transition: color var(--dur) var(--ease); }
 .frame:hover .frame__next, .frame:focus-visible .frame__next { color: var(--color-fg); }
@@ -774,7 +777,7 @@ html:not(.js) .gallery__controls { visibility: hidden; }
   border-radius: 48px;
   outline: 2px solid var(--phone-edge);
   overflow: hidden;
-  background: url("/images/phone-wald.webp") center / cover;
+  background: url("/images/phone-reiter.webp") center / cover;
   color: var(--phone-light);
   font-family: var(--font-phone);
   font-size: var(--text-sm);
