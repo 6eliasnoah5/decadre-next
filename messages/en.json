@@ -26,7 +26,7 @@
     "frameHint": "drag, resize at the corners",
     "frameLabel": "Photo behind the lettering. Arrow keys move it, with Shift they resize it, Enter switches the photo.",
     "lead": "Documentary and investigative work in film, photography and text.",
-    "frameNext": "[ next photo → ]",
+    "frameNext": "next photo →",
     "photos": {
       "stau": "Queue of cars, a boy standing at the roadside",
       "tankstelle": "Petrol station on a country road below a mountainside, two people on a scooter",
@@ -161,13 +161,14 @@
     ],
     "phone": {
       "label": "Phone with Instagram and mail",
-      "mail": "mail",
-      "to": "to",
-      "subject": "subject",
+      "mail": "Mail",
+      "to": "To:",
+      "subject": "Subject:",
       "draft": "Hello Elias",
-      "openMail": "[ → open mail ]",
-      "openInstagram": "[ ↗ open profile ]",
-      "back": "[ ← back ]"
+      "openMail": "Open in Mail",
+      "openInstagram": "Open profile",
+      "back": "Back",
+      "newMail": "New message"
     }
   },
   "footer": {

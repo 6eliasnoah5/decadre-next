@@ -280,7 +280,6 @@ export default function HeroFrame({
           <span className="frame__ticks">
             {HERO_PHOTOS.map((key, i) => <i key={key} data-on={i === photo ? "" : undefined} />)}
           </span>
-          <span className="frame__count">{`${two(photo + 1)} / ${two(COUNT)}`}</span>
           <span className="frame__next">{next}</span>
           <span className="frame__hint">{hint}</span>
         </span>

@@ -26,7 +26,7 @@
     "frameHint": "ziehen, an den ecken skalieren",
     "frameLabel": "Foto hinter der Schrift. Pfeiltasten bewegen es, mit Umschalttaste ändern sie seine Größe, Enter wechselt das Foto.",
     "lead": "Dokumentarische und investigative Arbeit in Film, Foto und Text.",
-    "frameNext": "[ nächstes bild → ]",
+    "frameNext": "nächstes bild →",
     "photos": {
       "stau": "Autoschlange, am Straßenrand steht ein Junge",
       "tankstelle": "Tankstelle an einer Landstraße unter einem Berghang, zwei Menschen auf einem Roller",
@@ -161,13 +161,14 @@
     ],
     "phone": {
       "label": "Handy mit Instagram und Mail",
-      "mail": "mail",
-      "to": "an",
-      "subject": "betreff",
+      "mail": "Mail",
+      "to": "An:",
+      "subject": "Betreff:",
       "draft": "Hallo Elias",
-      "openMail": "[ → mail öffnen ]",
-      "openInstagram": "[ ↗ profil öffnen ]",
-      "back": "[ ← zurück ]"
+      "openMail": "In Mail öffnen",
+      "openInstagram": "Profil öffnen",
+      "back": "Zurück",
+      "newMail": "Neue E-Mail"
     }
   },
   "footer": {

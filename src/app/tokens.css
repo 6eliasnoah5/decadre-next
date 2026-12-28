@@ -17,6 +17,17 @@
   --color-fg-40: rgba(14, 26, 21, 0.40);   /* inactive        */
   --color-fg-15: rgba(14, 26, 21, 0.18);   /* hairline        */
 
+  /* Handy-Bildschirm im Kontakt (ContactPhone), sonst nirgends */
+  --phone-frame: #0B0D0C;
+  --phone-edge:  #59645E;
+  --phone-light: #FFFFFF;
+  --phone-dark:  #111412;
+  --phone-blue:  #0068D6;
+  --phone-line:  rgba(17, 20, 18, 0.14);
+  --phone-glass: rgba(18, 36, 28, 0.42);
+  /* auf Apple-Geraeten die Systemschrift */
+  --font-phone: -apple-system, BlinkMacSystemFont, var(--font-body-src), system-ui, sans-serif;
+
   /* Fotos: groesste Breite je Bildpixel. Auf hochaufloesenden Displays
      kleiner, sonst werden sie weich (siehe MAX_STRETCH in HeroFrame.tsx). */
   --photo-scale: 1;

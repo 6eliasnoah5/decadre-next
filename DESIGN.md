@@ -18,8 +18,13 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 
 - Bewusst nur zwei Farben, dazu Fotos und Filme in Schwarz-Weiß. Eine
   Signalfarbe gibt es nicht mehr, sie hat den Fluss unterbrochen.
-- Kontakt und Footer (`.ink`) tauschen Papier und Tinte. Kontakt liegt auf
-  einem dunklen Film (`.section--film`), höchstens mittleres Grau, damit die
+- Das dunkle Grün der Tinte kommt zweimal als Fläche (`.ink`): in der Mitte
+  als Band mit Wasser und den Punkten (`.band`), am Ende bei Kontakt und
+  Footer. Die beiden Naturfilme sind im selben Grün eingefärbt.
+- Ausnahme: der Handy-Bildschirm (`--phone-*`, `--font-phone`) darf aussehen
+  wie ein echtes Gerät, samt Farben und runden Ecken. Nur dort. Kein
+  Apple-Logo, keine Symbole von Apple.
+- `.ink` tauscht Papier und Tinte. Kontakt liegt auf einem dunklen Film (`.section--film`), höchstens mittleres Grau, damit die
   Schrift lesbar bleibt.
 - Keine weiteren Farben, keine Schatten, keine Verläufe, keine runden Ecken.
 
@@ -33,7 +38,8 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 - Kein Zoom. Größer als die Auflösung nur in Grenzen (`--photo-scale`).
 - Die Schrift im Einstieg mischt sich mit dem Foto (`--color-invert`), auch
   deshalb nur Schwarz-Weiß. Sonst keine Schrift auf Fotos.
-- Videos stumm, Schwarz-Weiß, anhaltbar, vom eigenen Server.
+- Videos stumm, anhaltbar, vom eigenen Server. Elias in Schwarz-Weiß, Wasser
+  und Wald im Grün der Tinte.
 - Vor dem Veröffentlichen: Metadaten entfernen, Telefonnummern und
   Kennzeichen unkenntlich machen, erkennbare Personen nur mit Einwilligung.
 

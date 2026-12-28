@@ -30,7 +30,8 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
 - Impressum und Datenschutz nur auf Deutsch; /en/... leitet um.
 - Farben: nur Papier (`--color-bg`) und Tinte (`--color-fg`) samt
   Alpha-Stufen. Kontakt und Footer: `.ink`, Kontakt zusaetzlich mit Film im
-  Hintergrund (`.section--film`). Keine weiteren Farben.
+  Hintergrund (`.section--film`), Punkte im Band `.band`. Keine weiteren
+  Farben ausser im Handy-Bildschirm (`--phone-*`).
 - Leitidee "Ausschnitt verschieben": Schwarz-Weiss-Foto hinter der Schrift
   (`motion/HeroFrame.tsx`, ziehbar, an den Ecken skalierbar, per Tastatur
   bedienbar, Klick wechselt das Foto), Bilder oeffnen sich aus einem Ausschnitt ohne Zoom
@@ -38,7 +39,7 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   mit Handy-Bildschirm (`ContactPhone.tsx`, echte Links, nichts Externes),
   Cursor als Sucher.
 - Fotos nur im Hero, alle Schwarz-Weiss, gleicher Look, gleiches Format;
-  Daten in `src/lib/photos.ts`. Videos Schwarz-Weiss vom eigenen Server
+  Daten in `src/lib/photos.ts`. Videos einfarbig (siehe DESIGN.md) vom eigenen Server
   (`LoopVideo`), ohne Ton, anhaltbar. Vor dem Commit Metadaten entfernen,
   Telefonnummern und Kennzeichen unkenntlich machen.
 - Startseite: genau drei Abschnitte ([ 01 ] décadre, [ 02 ] projekte,

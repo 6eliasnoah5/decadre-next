@@ -114,26 +114,30 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
           </div>
 
-          {/* Wasser als Trenner, ueber die volle Breite */}
-          <LoopVideo
-            variant="wide"
-            src="/video/wasser.mp4"
-            poster="/video/wasser.jpg"
-            label={t("video.water")}
-            play={t("video.play")}
-            pause={t("video.pause")}
-          />
+          {/* Band in Tinte ueber die volle Breite: Wasser, darunter die Punkte */}
+          <div className="band ink">
+            <LoopVideo
+              variant="wide"
+              src="/video/wasser.mp4"
+              poster="/video/wasser.jpg"
+              label={t("video.water")}
+              play={t("video.play")}
+              pause={t("video.pause")}
+            />
+
+            <div className="container">
+              <dl className="points">
+                {(t.raw("decadre.points") as { label: string; text: string }[]).map((p) => (
+                  <div className="points__row" key={p.label}>
+                    <dt>{p.label}</dt>
+                    <dd data-split="">{p.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
 
           <div className="container">
-            <dl className="points">
-              {(t.raw("decadre.points") as { label: string; text: string }[]).map((p) => (
-                <div className="points__row" key={p.label}>
-                  <dt>{p.label}</dt>
-                  <dd data-split="">{p.text}</dd>
-                </div>
-              ))}
-            </dl>
-
             <div className="person">
               <LoopVideo
                 src="/video/elias.mp4"
@@ -228,11 +232,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               </div>
               {/* Handy-Bildschirm mit Instagram und Mail; die Links links bleiben */}
               <ContactPhone
+                locale={locale}
                 email={CONTACT_EMAIL}
                 instagram={INSTAGRAM_URL}
                 texts={{
                   label: t("contact.phone.label"),
                   mail: t("contact.phone.mail"),
+                  newMail: t("contact.phone.newMail"),
                   to: t("contact.phone.to"),
                   subject: t("contact.phone.subject"),
                   draft: t("contact.phone.draft"),

@@ -299,23 +299,26 @@ body::after {
   letter-spacing: var(--track-mono);
   white-space: nowrap;
 }
-.frame__next {
-  padding: 6px 10px;
-  background: var(--color-fg);
-  color: var(--color-bg);
-  font-size: var(--text-sm);
-  cursor: pointer;
+.frame__next { color: var(--color-fg-60); transition: color var(--dur) var(--ease); }
+.frame:hover .frame__next, .frame:focus-visible .frame__next { color: var(--color-fg); }
+/* Hinweis zum Ziehen erst, wenn man am Foto ist */
+.frame__hint {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  color: var(--color-fg-60);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
 }
-.frame:hover .frame__next { text-decoration: underline; text-underline-offset: 4px; }
-.frame__hint { position: absolute; right: 0; top: calc(100% + 10px); color: var(--color-fg-60); }
+.frame:hover .frame__hint, .frame:focus-visible .frame__hint { opacity: 1; }
 .frame__ticks { display: flex; gap: 4px; }
-.frame__ticks i { width: 18px; height: 2px; background: var(--color-fg-40); }
-.frame__ticks i[data-on] { height: 6px; background: var(--color-fg); }
+.frame__ticks i { width: 14px; height: 1px; background: var(--color-fg-40); }
+.frame__ticks i[data-on] { height: 2px; background: var(--color-fg); }
 .hero__lens[data-flip="true"] .frame__bar {
   top: auto;
   right: 12px;
   bottom: 12px;
-  padding-left: 10px;
+  padding: 6px 10px;
   background: var(--color-bg);
 }
 .hero__lens[data-flip="true"] .frame__hint { display: none; }
@@ -327,9 +330,7 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
   .hero__lens[data-flip="true"] .frame__bar { top: 12px; right: auto; bottom: auto; left: 12px; }
   .frame__hint { display: none; }
   .frame__next { order: -1; }
-  .hero__lens[data-flip="true"] .frame__bar { padding: 0 10px 0 0; }
 }
-@media (max-width: 480px) { .frame__count { display: none; } }
 /* Schrift ueber dem Foto. Sie rechnet sich gegen den Untergrund: Tinte auf
    Papier und hellem Himmel, hell auf dunklem Grund. Deshalb hat .hero__overlay
    kein eigenes z-index (sonst mischt sie sich nicht mit dem Foto). */
@@ -494,7 +495,10 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
 .person__copy p { max-width: 56ch; margin: 0; text-wrap: pretty; }
 .loop video { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .loop__toggle { margin-top: 12px; padding: 4px 0; font-family: var(--font-mono); font-size: var(--text-sm); }
-.loop--wide { margin: var(--section-spacing) 0; }
+/* Band in Tinte: Wasser, darunter Ziel bis Transparenz. Greift das Gruen
+   vom Seitenende in der Mitte auf. */
+.band { margin-top: var(--section-spacing); padding-bottom: var(--section-spacing); }
+.band .points { margin-top: 64px; }
 .loop--wide video { aspect-ratio: auto; height: auto; }
 .loop--wide .loop__toggle { margin-left: max(var(--pad-x), calc((100% - var(--max-width)) / 2 + var(--pad-x))); }
 /* Film als Hintergrund des Abschnitts, Knopf unten rechts */
@@ -749,55 +753,111 @@ html:not(.js) .gallery__controls { visibility: hidden; }
   padding-top: 32px;
   border-top: 1px solid var(--color-fg-15);
 }
+/* Handy-Bildschirm: Ausnahme vom Rest der Seite, er soll nach einem echten
+   Geraet aussehen (runde Ecken, Systemschrift, eigene Farben als Token). */
 .phone {
-  width: 232px;
-  height: 464px;
+  position: relative;
+  width: 268px;
+  height: 560px;
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  /* einzige runde Ecken der Seite: ein Handy ohne sie liest sich nicht */
-  border: 6px solid var(--color-bg);
-  border-radius: 38px;
-  outline: 1px solid var(--color-fg-40);
-  background: var(--color-fg);
-  color: var(--color-bg);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--track-mono);
+  border: 7px solid var(--phone-frame);
+  border-radius: 48px;
+  outline: 2px solid var(--phone-edge);
+  overflow: hidden;
+  background: url("/images/phone-wald.webp") center / cover;
+  color: var(--phone-light);
+  font-family: var(--font-phone);
+  font-size: var(--text-sm);
 }
-.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
-.phone__status i { width: 18px; height: 8px; border: 1px solid currentColor; background: linear-gradient(currentColor, currentColor) 0 0 / 70% 100% no-repeat; }
-.phone__screen { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-.phone__screen:not([data-view="home"]) { justify-content: flex-start; padding-top: 40px; }
-.phone__apps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-html:not(.js) .phone__time { visibility: hidden; }
-.phone__time { padding-top: 28px; font-family: var(--font-display); font-weight: 600; font-size: min(var(--text-next), 64px); line-height: 1; letter-spacing: var(--track-display); text-align: center; }
-.phone__apps a:link, .phone__apps a:visited { color: inherit; }
-.phone__apps a { display: grid; justify-items: center; gap: 8px; }
-.phone__apps svg {
-  width: 72px;
-  height: 72px;
-  padding: 18px;
-  border-radius: 18px;
-  background: var(--color-bg);
-  fill: none;
-  stroke: var(--color-fg);
-  stroke-width: 1.5;
-  transition: transform var(--dur) var(--ease);
+.phone__status {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 22px 0 28px;
+  font-weight: 600;
+  line-height: 1;
 }
-.phone__apps a:active svg { transform: scale(0.94); }
-.phone a:focus-visible, .phone button:focus-visible { outline-color: var(--color-bg); }
+.phone__status svg { width: 58px; height: 12px; fill: currentColor; }
+.phone__island {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 50%;
+  width: 76px;
+  height: 22px;
+  margin-left: -38px;
+  border-radius: 11px;
+  background: var(--phone-frame);
+}
+.phone__indicator {
+  position: absolute;
+  z-index: 2;
+  bottom: 7px;
+  left: 50%;
+  width: 92px;
+  height: 4px;
+  margin-left: -46px;
+  border-radius: 2px;
+  background: currentColor;
+  pointer-events: none;
+}
+.phone[data-view="mail"], .phone[data-view="instagram"] { color: var(--phone-dark); }
+.phone__screen { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 12px 20px; }
+.phone__widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 6px; }
+html:not(.js) .phone__widgets, html:not(.js) .phone__status span { visibility: hidden; }
+.phone__widget {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  padding: 13px;
+  border-radius: 22px;
+  background: var(--phone-glass);
+  backdrop-filter: blur(16px);
+  font-weight: 500;
+}
+.phone__widget b { font-size: var(--text-read); font-weight: 400; line-height: 1; letter-spacing: var(--track-tight); }
+.phone__dock {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 14px 12px 10px;
+  border-radius: 32px;
+  background: var(--phone-glass);
+  backdrop-filter: blur(16px);
+}
+.phone__dock a { display: grid; justify-items: center; gap: 5px; font-size: var(--text-xs); }
+.phone__dock a:link, .phone__dock a:visited { color: inherit; }
+.phone__icon { width: 60px; height: 60px; border-radius: 14px; transition: filter var(--dur) var(--ease); }
+.phone__dock a:active .phone__icon { filter: brightness(0.7); }
+.phone a:focus-visible, .phone button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.phone__sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 18px 28px;
+  background: var(--phone-light);
+}
+.phone__back { align-self: flex-start; min-height: 44px; color: var(--phone-blue); }
+.phone__title { margin: 4px 0 16px; font-size: var(--text-lg); font-weight: 700; letter-spacing: var(--track-tight); }
 .phone__mail { margin: 0; }
-.phone__mail div { padding: 10px 0; border-bottom: 1px solid currentColor; }
-.phone__mail dd { margin: 4px 0 0; overflow-wrap: anywhere; }
-.phone__handle { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); letter-spacing: var(--track-tight); }
-.phone__open { padding: 14px; background: var(--color-bg); color: var(--color-fg); text-align: center; }
-.phone__open:link, .phone__open:visited { color: var(--color-fg); }
-.phone__back { color: inherit; min-height: 44px; margin-top: auto; text-align: left; }
+.phone__mail div { display: flex; gap: 6px; padding: 11px 0; border-bottom: 1px solid var(--phone-line); }
+.phone__mail dt { opacity: 0.6; }
+.phone__mail dd { margin: 0; overflow-wrap: anywhere; }
+.phone__open { margin-top: 20px; padding: 13px; border-radius: 14px; background: var(--phone-blue); font-weight: 600; text-align: center; }
+.phone__open:link, .phone__open:visited { color: var(--phone-light); }
+.phone__profile { flex: 1; display: grid; align-content: center; justify-items: center; }
+.phone__profile .phone__icon { width: 84px; height: 84px; border-radius: 20px; }
+.phone__profile .phone__title { margin: 16px 0 0; }
+.phone__profile .phone__open { justify-self: stretch; }
 @media (prefers-reduced-motion: no-preference) {
-  .phone__screen:not([data-view="home"]) { animation: phone-open var(--dur-slow) var(--ease); }
+  .phone__sheet { animation: phone-open var(--dur-slow) var(--ease); }
 }
-@keyframes phone-open { from { clip-path: inset(70% 20% 10% 20%); } to { clip-path: inset(0); } }
+@keyframes phone-open { from { clip-path: inset(78% 30% 6% 30% round 14px); } to { clip-path: inset(0 round 40px); } }
 
 /* Aufruf an Mitwirkende: Lesetext plus Mono-Link */
 .join__text {
