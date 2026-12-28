@@ -879,6 +879,7 @@ html:not(.js) .phone__widgets, html:not(.js) .phone__status span { visibility: h
   line-height: 1.32;
   letter-spacing: var(--track-read);
 }
+.join__text + .join__text { margin-top: 0.9em; }
 .join__link { display: inline-block; margin: 24px 0 0; padding: 4px 0; font-family: var(--font-mono); font-size: var(--text-sm); }
 .join__link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
