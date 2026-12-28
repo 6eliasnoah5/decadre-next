@@ -106,10 +106,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
             {/* Wortbedeutung */}
             <div className="meaning">
-              <p className="meaning__entry">
-                <b lang="fr">{t("decadre.meaning.term")}</b>
-                <span>{t("decadre.meaning.note")}</span>
-              </p>
+              <p className="meaning__label">{t("decadre.meaning.label")}</p>
               <p className="meaning__text" data-focus="">{t("decadre.meaning.text")}</p>
             </div>
 

@@ -436,17 +436,11 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
   gap: 32px var(--gutter);
   margin-top: 96px;
 }
-.meaning__entry {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 30ch;
+.meaning__label {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
 }
-.meaning__entry b { font-weight: 500; }
-.meaning__entry span { color: var(--color-fg-60); }
 .meaning__text,
 .person__lead {
   margin: 0;
