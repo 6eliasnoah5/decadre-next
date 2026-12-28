@@ -59,7 +59,7 @@ export default function Datenschutz() {
                 <p>Sie haben das Recht auf Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), auf Löschung (Art. 17 DSGVO), auf Einschränkung der Verarbeitung (Art. 18 DSGVO) sowie auf Datenübertragbarkeit (Art. 20 DSGVO). Sie können einer Verarbeitung, die auf Art. 6 Abs. 1 lit. f DSGVO beruht, jederzeit widersprechen (Art. 21 DSGVO). Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>
 
                 <h3>zuständige aufsichtsbehörde</h3>
-                <p>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
+                <p>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Heilbronner Straße 35, 70191 Stuttgart.</p>
 
                 <h3>stand</h3>
                 <p>Diese Datenschutzerklärung wird bei Bedarf aktualisiert, insbesondere bei Änderungen der angebotenen Funktionen (z. B. Einführung eines Kontaktformulars oder von Analyse-Tools).</p>

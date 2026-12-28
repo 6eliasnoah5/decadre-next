@@ -54,7 +54,7 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   `src/app/[locale]/(site)/projekte/[slug]` (en: /en/projects/[slug]).
   `placeholder: true` = nirgends oeffentlich (keine Kachel, keine Seite,
   nicht in der Sitemap); Ausgabe nur ueber `VISIBLE_PROJECTS`. Videos erst
-  nach Klick (`VideoEmbed`), Hosts in der CSP unter frame-src; vor dem
+  nach Klick (`VideoEmbed`), Hosts in der CSP unter frame-src (`src/lib/csp.ts`); vor dem
   ersten echten Video die Datenschutzerklaerung ergaenzen.
 - Keine ausgeschriebenen Jahreszahlen ("twentytwentysix" o. ae.),
   Jahreszahlen in Ziffern.
@@ -77,6 +77,13 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
 - Globaler UI-Zustand in `src/store/useAppStore.ts`; nichts, was sich pro
   Frame aendert. Cursor: die Ecken legen sich um Links, Buttons und
   `data-cursor="fill"`; `data-cursor="none"` blendet sie aus.
+- Sicherheit: CSP mit Nonce pro Anfrage (`src/lib/csp.ts`, gesetzt in
+  `src/proxy.ts`), deshalb werden alle Seiten dynamisch gerendert. Keine
+  Inline-Scripts ohne Nonce, keine `style`-Attribute im HTML, keine externen
+  Hosts. Uebrige Header und die CSP fuer Dateien in `next.config.ts`; matcher
+  des Proxys und `FILES` dort zusammen aendern. 404: `NotFoundText.tsx`.
+- `public/.well-known/security.txt` vor dem Ablaufdatum (Dezember 2027)
+  erneuern.
 - Die Seite muss ohne JS vollstaendig sichtbar sein.
 
 @AGENTS.md

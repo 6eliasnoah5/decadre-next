@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Décadre Studio — Elias Noah Nies, Producer",
-    "description": "Décadre Studio ist das Studio von Elias Noah Nies. Produktion für Projekte, die es wert sind, Zeit zu bekommen. Film, Fotografie, Raum. Weltweit."
+    "description": "Décadre Studio ist das Studio von Elias Noah Nies. Dokumentarische und investigative Arbeiten in Film, Foto und Text."
   },
   "lang": {
     "label": "sprache",
@@ -67,42 +67,44 @@
     ],
     "meaning": {
       "term": "décadrer",
-      "note": "französisch, fotografie: ein motiv bewusst anders rahmen, als es üblich ist.",
-      "text": "Décadre heißt: den Ausschnitt verschieben. Raus aus dem Rahmen, den jemand anderes gesetzt hat, weil das Entscheidende darin nicht vorkommt."
+      "note": "französisch, aus dem gewohnten rahmen lösen.",
+      "text": "Décadre heißt: den Ausschnitt verschieben, hin zu Themen, die sonst nicht im Fokus stehen. Raus aus dem Rahmen, den jemand anderes gesetzt hat, weil das Entscheidende darin nicht vorkommt."
     },
     "points": [
       {
         "label": "ziel",
-        "text": "Ich will Dingen auf den Grund gehen, sie festhalten und so zugänglich machen, dass sie Leute erreichen. Nicht weil Aufmerksamkeit etwas repariert, sondern weil sich nichts ändert, was niemand gesehen hat."
+        "text": [
+          "Ich will Dingen auf den Grund gehen, sie festhalten und so zugänglich machen, dass sie Leute erreichen. Nicht weil Aufmerksamkeit etwas repariert, sondern weil sich nichts ändert, was niemand gesehen hat."
+        ]
       },
       {
         "label": "themen",
-        "text": "Mich interessiert, was unter der Oberfläche liegt und wer darin nicht vorkommt. Menschen, die niemand fragt. Tiere und Orte, die keine Lobby haben. Zustände, die alle kennen und niemand aufschreibt."
+        "text": [
+          "Mich interessiert, was unter der Oberfläche liegt und wie die Dinge zusammenhängen. Ich bringe Themen zusammen, die sonst getrennt betrachtet werden, und mache komplexe Zustände und Verflechtungen sichtbar. Im Mittelpunkt stehen Menschen, die niemand fragt, Tiere und Orte ohne Lobby und Zustände, die alle kennen und niemand aufschreibt.",
+          "Im Sport interessiert mich mehr als das Ergebnis: der Mensch hinter der Leistung, der Druck, die Zweifel, das Leben daneben. Und das, was um den Platz herum verhandelt wird: Geld, Macht, Gefälligkeiten."
+        ]
       },
       {
         "label": "arbeitsweise",
-        "text": "Recherchieren, was sich belegen lässt. Mit den Leuten reden, um die es geht. Hinfahren und es ansehen. Das Medium ergibt sich aus der Sache: Film, Fotostrecke, Text, Ausstellung, ein Abend mit Publikum."
+        "text": [
+          "Recherchieren, was sich belegen lässt. Mit den Leuten reden, um die es geht. Hinfahren und es ansehen. Mal ist es ein spontanes Interview, mal eine große Produktion. Vieles ist möglich, nichts ist gesetzt. Das Medium ergibt sich aus der Sache: Film, Fotostrecke, Text, Ausstellung, ein Abend mit Publikum."
+        ]
       },
       {
         "label": "transparenz",
-        "text": "Wer ein Projekt finanziert oder beauftragt, steht dabei. So ist erkennbar, was unabhängig entstanden ist und was ein Auftrag war."
+        "text": [
+          "Wer ein Projekt finanziert oder beauftragt, steht dabei. So ist erkennbar, was unabhängig entstanden ist und was ein Auftrag war."
+        ]
       }
     ],
     "person": {
       "lead": "Ich bin Elias Noah Nies. Producer.",
-      "text": "Von Haus aus bin ich Wirtschaftsingenieur. Ich habe KI- und Softwareprojekte geleitet und ein EdTech-Unternehmen aufgebaut, bevor ich über ein Praktikum in die Videoproduktion gekommen bin; aktuell arbeite ich angestellt als Producer. Strukturdenken auf der einen Seite, visueller Instinkt auf der anderen. Ich kann die Technik lesen und den Film drehen und halte das nicht für zwei getrennte Bereiche.",
+      "text": [
+        "Von Haus aus bin ich Wirtschaftsingenieur. Ich habe KI- und Softwareprojekte geleitet und ein EdTech-Unternehmen aufgebaut, bevor ich über ein Praktikum in die Videoproduktion gekommen bin; aktuell arbeite ich angestellt als Producer. Strukturdenken auf der einen Seite, visueller Instinkt auf der anderen. Technik, Wirtschaft und Gestaltung sind für mich keine getrennten Bereiche. Oft entsteht das Interessante genau dazwischen.",
+        "Was mich dabei leitet: Leidenschaft, weil gute Arbeit Ausdauer braucht. Ehrlichkeit, auch wenn sie eine Geschichte komplizierter macht. Gerechtigkeit, weil nicht alle gleich gehört werden. Am liebsten setze ich gemeinsam mit anderen um, was uns wirklich etwas bedeutet."
+      ],
       "videoLabel": "Elias Noah Nies sitzt auf einer Bank und trinkt Kaffee"
     },
-    "more": "[ + mehr lesen ]",
-    "body": [
-      "Sport gehört dazu. Kaum etwas wird so genau beobachtet und so wenig durchschaut. Auf dem Platz sieht jeder alles; daneben wechseln Geld, Macht und Gefälligkeiten den Besitzer, wo keine Kamera hinzeigt. Mich interessiert beides: der Wettkampf und das, was um ihn herum verhandelt wird.",
-      "Dabei rede ich für niemanden. Ich baue die Bedingungen, unter denen Leute selbst reden können, und sorge dafür, dass sie die Kontrolle behalten.",
-      "Das Entscheidende lässt sich nicht bestellen. Der Moment, in dem jemand sich öffnet, steht in keinem Drehplan. Man kann ihn nur wahrscheinlicher machen: durch Zeit, durch Zugang, der gewachsen ist, durch die Bereitschaft, einen Drehtag zu verlieren. Genau das ist meine Arbeit.",
-      "Praktisch heißt das: Kalkulation, Zeitplan, Crew. Drehgenehmigungen, Verträge, Persönlichkeitsrechte, Lizenzen. Am Set ansprechbar für alle, vor allem für die, die gefilmt werden. Danach Schnitt, Rechteprüfung und Freigabe organisieren.",
-      "In kleinen Teams bleibt es selten dabei. Ich entwickle Konzepte, schreibe mit, denke Bildsprache und Styling mit, stehe hinter der Kamera, fotografiere. Wo es die Sache besser macht, mache ich es selbst.",
-      "Neben der investigativen Arbeit arbeite ich gern mit Leuten, die etwas Echtes gebaut haben. Gründerinnen und Teams, die über ihr Produkt reden können, ohne eine Folie zu brauchen. Junge Modelabels. Sport- und Performance-Marken, die Bewegung als kulturelles Feld behandeln und nicht als Lifestyle-Content. Künstlerinnen und Kulturarbeiter, die an etwas bauen, für das es noch keine Schublade gibt.",
-      "Welches Thema, ist zweitrangig. Die Frage ist, ob es Leute erreichen sollte, die es bisher nicht erreicht."
-    ],
     "keywords": "producing · foto · video · styling"
   },
   "projekte": {
@@ -128,7 +130,7 @@
   "contact": {
     "title": "Kontakt.",
     "big": "[ → schreib mir ]",
-    "joinText": "Ich suche Leute, die Projekte mit umsetzen: Recherche, Text, Kamera, Ton, Schnitt, Fotografie. Schreib mir, was du machst und woran du arbeiten willst.",
+    "joinText": "Ich suche Leute, die Projekte mit umsetzen: Recherche, Text, Kamera, Ton, Schnitt, Fotografie. Alle sind willkommen, eigene Ideen auch. Schreib mir, was du machst und woran du arbeiten willst.",
     "joinLink": "[ → mitmachen ]",
     "joinSubject": "Mitmachen",
     "meta": [

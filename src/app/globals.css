@@ -426,18 +426,6 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
   line-height: 1.55;
 }
 .about__copy p { margin: 0; text-wrap: pretty; }
-.about__more { margin-top: 1em; font-size: var(--text-md); line-height: 1.55; letter-spacing: var(--track-body); }
-.about__more summary {
-  width: fit-content;
-  padding: 4px 0;
-  list-style: none;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-}
-.about__more summary::-webkit-details-marker { display: none; }
-.about__more[open] summary { opacity: 0.4; }
-.about__more p { max-width: 56ch; margin-top: 16px; }
 /* Wortbedeutung, Punkte, Person */
 .meaning {
   display: grid;
@@ -484,6 +472,8 @@ html:not(.js) .frame__bar, html:not(.js) .frame__grips { display: none; }
   letter-spacing: var(--track-read);
   text-wrap: pretty;
 }
+.points dd p { margin: 0; }
+.points dd p + p { margin-top: 0.9em; }
 
 .person {
   display: grid;
@@ -1113,3 +1103,11 @@ canvas, img, video, svg { max-width: 100%; }
 @media (max-width: 374px) {
   .contact__meta { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   404
+   ============================================================ */
+.missing { min-height: 100vh; min-height: 100svh; padding: 20px var(--pad-x) 28px; display: flex; flex-direction: column; justify-content: space-between; }
+.missing p { margin: 24px 0 0; font-size: var(--text-lg); letter-spacing: var(--track-read); }
+.missing p span { color: var(--color-fg-60); }
+.missing__back { font-family: var(--font-mono); font-size: var(--text-sm); }

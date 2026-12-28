@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Décadre Studio — Elias Noah Nies, Producer",
-    "description": "Décadre Studio is the studio of Elias Noah Nies. Production for projects worth giving time to. Film, photography, space. Worldwide."
+    "description": "Décadre Studio is the studio of Elias Noah Nies. Documentary and investigative work in film, photography and text."
   },
   "lang": {
     "label": "language",
@@ -67,42 +67,44 @@
     ],
     "meaning": {
       "term": "décadrer",
-      "note": "french, photography: to frame a subject deliberately differently from what is usual.",
-      "text": "Décadre means shifting the frame. Stepping out of the one someone else has set, because what matters isn't in it."
+      "note": "french, to break out of the usual frame.",
+      "text": "Décadre means shifting the frame, towards subjects that are otherwise out of focus. Stepping out of the one someone else has set, because what matters isn't in it."
     },
     "points": [
       {
         "label": "aim",
-        "text": "I want to get to the bottom of things, record them and make them accessible enough to reach people. Not because attention fixes anything, but because nothing changes that nobody has seen."
+        "text": [
+          "I want to get to the bottom of things, record them and make them accessible enough to reach people. Not because attention fixes anything, but because nothing changes that nobody has seen."
+        ]
       },
       {
         "label": "subjects",
-        "text": "I'm interested in what lies beneath the surface, and in who is missing from it. People nobody asks. Animals and places without a lobby. Conditions everyone knows and nobody writes down."
+        "text": [
+          "I'm interested in what lies beneath the surface and in how things connect. I bring together subjects that are usually looked at separately, and make complex conditions and entanglements visible. At the centre are people nobody asks, animals and places without a lobby, and conditions everyone knows and nobody writes down.",
+          "In sport, I'm interested in more than the result: the person behind the performance, the pressure, the doubts, the life alongside it. And in what gets negotiated around the pitch: money, power, favours."
+        ]
       },
       {
         "label": "approach",
-        "text": "Researching what can be proven. Talking to the people it's about. Going there and looking. The medium follows from the subject: a film, a photo series, a text, an exhibition, an evening with an audience."
+        "text": [
+          "Researching what can be proven. Talking to the people it's about. Going there and looking. Sometimes it's a spontaneous interview, sometimes a large production. Much is possible, nothing is fixed. The medium follows from the subject: a film, a photo series, a text, an exhibition, an evening with an audience."
+        ]
       },
       {
         "label": "transparency",
-        "text": "Whoever funds or commissions a project is named alongside it. That shows what was made independently and what was a commission."
+        "text": [
+          "Whoever funds or commissions a project is named alongside it. That shows what was made independently and what was a commission."
+        ]
       }
     ],
     "person": {
       "lead": "I'm Elias Noah Nies. Producer.",
-      "text": "I trained as an industrial engineer, led AI and software projects, and built an EdTech company before a placement brought me into video production; I currently work as a producer in-house. Structural thinking on one side, visual instinct on the other. I can read the engineering and I can shoot the film, and I don't think those are separate fields.",
+      "text": [
+        "I trained as an industrial engineer, led AI and software projects, and built an EdTech company before a placement brought me into video production; I currently work as a producer in-house. Structural thinking on one side, visual instinct on the other. For me, technology, business and design are not separate fields. The interesting things often happen right in between.",
+        "What guides me: passion, because good work takes stamina. Honesty, even when it makes a story more complicated. Justice, because not everyone is heard equally. Most of all I like working with others on things that really mean something to us."
+      ],
       "videoLabel": "Elias Noah Nies sitting on a bench, drinking coffee"
     },
-    "more": "[ + read more ]",
-    "body": [
-      "Sport is part of it. Few things are watched so closely and understood so little. On the pitch, everyone sees everything; around it, money, power and favours change hands where no camera points. I'm interested in both: the competition, and what gets negotiated around it.",
-      "I don't speak for anyone. I build the conditions in which people can speak for themselves, and I make sure they stay in control.",
-      "What matters can't be ordered. The moment someone opens up isn't on any shooting schedule. You can only make it more likely: with time, with access that has grown, with the willingness to lose a shoot day. That is my work.",
-      "In practice: budget, schedule, crew. Filming permits, contracts, personality rights, licences. On set, available to everyone, above all to the people being filmed. Afterwards, organising the edit, rights clearance and sign-off.",
-      "In small teams it rarely ends there. I develop concepts, co-write, help shape the visual language and styling, work behind the camera, take photographs. Where it makes the work better, I do it myself.",
-      "Alongside the investigative work I like working with people who built something real. Founders and teams who can talk about their product without needing a slide. Emerging fashion labels. Performance and sport brands treating movement as a cultural field rather than lifestyle content. Artists and cultural operators building something that doesn't fit an existing category.",
-      "The subject is secondary. The question is whether it should reach people it currently doesn't."
-    ],
     "keywords": "producing · photo · video · styling"
   },
   "projekte": {
@@ -128,7 +130,7 @@
   "contact": {
     "title": "Contact.",
     "big": "[ → write me ]",
-    "joinText": "I'm looking for people to make projects with: research, writing, camera, sound, editing, photography. Tell me what you do and what you want to work on.",
+    "joinText": "I'm looking for people to make projects with: research, writing, camera, sound, editing, photography. Everyone is welcome, and so are your own ideas. Tell me what you do and what you want to work on.",
     "joinLink": "[ → join in ]",
     "joinSubject": "Join in",
     "meta": [

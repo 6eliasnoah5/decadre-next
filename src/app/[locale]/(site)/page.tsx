@@ -134,10 +134,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
             <div className="container">
               <dl className="points">
-                {(t.raw("decadre.points") as { label: string; text: string }[]).map((p) => (
+                {(t.raw("decadre.points") as { label: string; text: string[] }[]).map((p) => (
                   <div className="points__row" key={p.label}>
                     <dt>{p.label}</dt>
-                    <dd data-split="">{p.text}</dd>
+                    <dd>{p.text.map((x) => <p key={x} data-split="">{x}</p>)}</dd>
                   </div>
                 ))}
               </dl>
@@ -155,12 +155,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               />
               <div className="person__copy">
                 <p className="person__lead" data-split="">{t("decadre.person.lead")}</p>
-                <p data-split="">{t("decadre.person.text")}</p>
-                {/* Ausfuehrlicher Text, klappt auch ohne JS auf */}
-                <details className="about__more">
-                  <summary data-cursor="fill">{t("decadre.more")}</summary>
-                  {(t.raw("decadre.body") as string[]).map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
-                </details>
+                {(t.raw("decadre.person.text") as string[]).map((x) => <p key={x} data-split="">{x}</p>)}
                 <p className="work__note">{t("decadre.keywords")}</p>
               </div>
             </div>
