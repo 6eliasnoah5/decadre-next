@@ -14,7 +14,7 @@ export const alt = "Décadre Studio — Elias Noah Nies, Producer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#F2F1ED";
+const BG = "#EEEEEE";
 const FG = "#111111";
 const TITLE_SIZE = 136;
 

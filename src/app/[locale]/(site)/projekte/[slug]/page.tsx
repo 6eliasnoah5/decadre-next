@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, OG_LOCALE, type Locale } from "@/i18n/routing";
 import { HOME_PATHS, localeAlternates, projectPaths } from "@/lib/i18n-meta";
-import { getNextProject, getProject, PROJECTS, projectMeta } from "@/lib/content";
+import { getNextProject, getProject, projectMeta, VISIBLE_PROJECTS } from "@/lib/content";
 import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { SiteHeaderBar, SiteFooter } from "@/components/site/SiteChrome";
 import VideoEmbed from "@/components/VideoEmbed";
@@ -13,12 +13,13 @@ import TextReveal from "@/components/motion/TextReveal";
 
 // Projektseite, statisch aus src/lib/content.ts erzeugt.
 // Deutsch: /projekte/[slug], Englisch: /en/projects/[slug].
+// Platzhalter haben keine Seite (404).
 // Vollstaendig serverseitig gerendert, also auch ohne JS lesbar.
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PROJECTS.map((p) => ({ slug: p.slug }));
+  return VISIBLE_PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
 type Params = { locale: Locale; slug: string };
@@ -46,8 +47,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projekte
       images,
     },
     twitter: { card: "summary_large_image", title: `${title} — ${SITE_NAME}`, description, images },
-    // Platzhalter nicht indexieren
-    robots: project.placeholder ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
 
@@ -101,6 +100,11 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               <span>{project.role[locale]}</span>
             </p>
 
+            <p className="project__role">
+              <span className="project__label">{t("project.fundingLabel")}</span>
+              <span>{project.funding[locale]}</span>
+            </p>
+
             <section className="project__credits" aria-labelledby="credits-title">
               <h2 className="project__label" id="credits-title">{t("project.credits")}</h2>
               <dl className="credits">
@@ -114,12 +118,14 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </section>
           </div>
 
-          <nav className="project__next" aria-label={t("project.next")}>
-            <span className="project__label">{t("project.next")}</span>
-            <Link href={projectPaths(next.slug)[locale]} className="project__next-link">
-              {next.title[locale]}
-            </Link>
-          </nav>
+          {next && (
+            <nav className="project__next" aria-label={t("project.next")}>
+              <span className="project__label">{t("project.next")}</span>
+              <Link href={projectPaths(next.slug)[locale]} className="project__next-link">
+                {next.title[locale]}
+              </Link>
+            </nav>
+          )}
         </div>
       </main>
 

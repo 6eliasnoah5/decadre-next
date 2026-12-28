@@ -1,8 +1,10 @@
-// Projekte fuer [ 03 ] projekte und die Detailseiten /projekte/[slug]
+// Projekte fuer den Abschnitt projekte und die Detailseiten /projekte/[slug]
 // (englisch /en/projects/[slug]). Reihenfolge der Galerie = Reihenfolge hier.
-// placeholder: true kennzeichnet Dummy-Eintraege ("Platzhalter" steht
-// sichtbar im Titel); sie erscheinen in der
-// Galerie, aber nicht in der Sitemap, und ihre Detailseiten sind noindex.
+// placeholder: true kennzeichnet Dummy-Eintraege; sie sind nirgends
+// oeffentlich (keine Kachel, keine Detailseite, nicht in der Sitemap).
+// Gibt es kein echtes Projekt, entfaellt der ganze Abschnitt samt
+// Navigationspunkt (src/lib/sections.ts). Der erste Eintrag mit
+// placeholder: false bringt beides zurueck.
 
 // Credit-Rollen sind ein einziger String fuer beide Sprachen, deshalb in den
 // branchenueblichen englischen Bezeichnungen.
@@ -18,6 +20,9 @@ export type Project = {
   /** Mono-Beschriftung, daher klein geschrieben */
   format: { de: string; en: string };
   role: { de: string; en: string };
+  /** Wer das Projekt finanziert oder beauftragt hat, sonst "eigenfinanziert".
+   *  Pflicht: die Startseite sagt diese Offenlegung zu. */
+  funding: { de: string; en: string };
   /** 2-4 Saetze */
   synopsis: { de: string; en: string };
   /** Vimeo- oder YouTube-Embed-URL */
@@ -28,7 +33,7 @@ export type Project = {
   placeholder: boolean;
 };
 
-export const PROJECTS: Project[] = [
+const PROJECTS: Project[] = [
   {
     slug: "platzhalter-eins",
     index: 1,
@@ -37,6 +42,7 @@ export const PROJECTS: Project[] = [
     year: 2026,
     format: { de: "kurzfilm", en: "short film" },
     role: { de: "Producer", en: "Producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Ein Kurzfilm über eine Nacht, in der nichts passiert und trotzdem alles kippt. Gedreht an drei Orten in vier Tagen. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A short film about a night in which nothing happens and everything still shifts. Shot in three locations over four days. This text is a placeholder and will be replaced.",
@@ -63,6 +69,7 @@ export const PROJECTS: Project[] = [
     year: 2025,
     format: { de: "musikvideo", en: "music video" },
     role: { de: "Producer", en: "Producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Ein Musikvideo in einer einzigen Einstellung. Die Kamera bleibt, die Menschen gehen. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A music video in a single take. The camera stays, the people leave. This text is a placeholder and will be replaced.",
@@ -87,6 +94,7 @@ export const PROJECTS: Project[] = [
     year: 2025,
     format: { de: "kampagne", en: "campaign" },
     role: { de: "Producer, Herstellungsleitung", en: "Producer, line producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Eine Kampagne aus Film und Fotografie, entstanden an einem Drehtag mit zwei Teams. Ein Motiv, zwei Medien, ein Zeitplan. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A campaign in film and photography, made on a single shoot day with two crews. One subject, two media, one schedule. This text is a placeholder and will be replaced.",
@@ -115,6 +123,7 @@ export const PROJECTS: Project[] = [
     year: 2024,
     format: { de: "dokumentarfilm", en: "documentary" },
     role: { de: "Producer", en: "Producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Ein Dokumentarfilm über einen Ort, der im Winter verschwindet. Ohne Kommentar, ohne Musik. Gedreht über ein Jahr. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A documentary about a place that disappears in winter. No narration, no score. Filmed over one year. This text is a placeholder and will be replaced.",
@@ -134,14 +143,21 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** Oeffentliche Projekte, ohne Platzhalter. Nur diese Liste verwenden. */
+export const VISIBLE_PROJECTS = PROJECTS.filter((p) => !p.placeholder);
+
 export function getProject(slug: string): Project | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
+  return VISIBLE_PROJECTS.find((p) => p.slug === slug);
 }
 
-/** Naechstes Projekt in der Reihenfolge, nach dem letzten wieder das erste. */
-export function getNextProject(slug: string): Project {
-  const i = PROJECTS.findIndex((p) => p.slug === slug);
-  return PROJECTS[(i + 1) % PROJECTS.length];
+/**
+ * Naechstes Projekt in der Reihenfolge, nach dem letzten wieder das erste;
+ * null, solange es nur ein Projekt gibt.
+ */
+export function getNextProject(slug: string): Project | null {
+  if (VISIBLE_PROJECTS.length < 2) return null;
+  const i = VISIBLE_PROJECTS.findIndex((p) => p.slug === slug);
+  return VISIBLE_PROJECTS[(i + 1) % VISIBLE_PROJECTS.length];
 }
 
 /** Mono-Zeile "auftraggeber · format · jahr"; fehlende Werte fallen weg. */

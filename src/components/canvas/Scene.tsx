@@ -6,6 +6,11 @@ import type { MotionTier } from "@/hooks/useMotionCapability";
 // Seitenweites WebGL-Canvas: fix, ganzflaechig, hinter dem Inhalt, ohne
 // Pointer-Events. Rendert vorerst nichts.
 //
+// Derzeit bewusst nicht eingebunden: three.js waere rund die Haelfte des
+// geladenen JavaScripts, ohne etwas zu zeigen. Zum Aktivieren in
+// src/app/Providers.tsx per next/dynamic mit { ssr: false } laden und nur bei
+// canWebGL rendern: {canWebGL && <Scene tier={tier} />}
+//
 // Hinweis fuer spaeter: z-index -1 liegt unter dem opaken Hintergrund von
 // <body> (var(--color-bg)). Damit Szenen sichtbar werden, muss der
 // Body-Hintergrund transparent werden und die Farbe auf <html> bleiben.

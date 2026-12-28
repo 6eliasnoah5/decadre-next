@@ -3,34 +3,24 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-// Content-Security-Policy, erzwungen. Vorher im Report-Only-Modus geprueft:
-// lokal und in der Vercel-Preview keine Verstoesse (ausser vercel.live, das
-// nur in Previews eingeblendet wird).
-// 'unsafe-inline' bei script-src ist noetig fuer das FadeInScript im <head>
-// und die Inline-Scripts, mit denen Next.js die RSC-Daten ausliefert.
-// Im Dev-Modus braucht React zusaetzlich 'unsafe-eval' (Fehler-Stacks).
-const isDev = process.env.NODE_ENV === "development";
-const csp = [
+// Die CSP der Seiten setzt src/proxy.ts pro Anfrage (Nonce, src/lib/csp.ts).
+// Fuer alles, was der Proxy auslaesst (Dateien, Fehlerseiten zu Pfaden mit
+// Endung), gilt diese feste Fassung: keinerlei Scripts. Der Ausdruck ist das
+// Gegenstueck zum matcher in src/proxy.ts; beide zusammen aendern.
+const fileCsp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "script-src 'none'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "media-src 'self'",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "worker-src 'self' blob:",
-  // Projektvideos, erst nach Klick geladen (src/components/VideoEmbed.tsx)
-  "frame-src https://player.vimeo.com https://www.youtube-nocookie.com",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
+  "img-src 'self' data:",
   "object-src 'none'",
-  "upgrade-insecure-requests",
-].join("; ") + ";";
+  "frame-ancestors 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+const FILES = "/:path((?:api|_next|_vercel|opengraph-image|robots.txt|sitemap.xml).*|.*\\..*)";
 
 // Sicherheits-Header fuer alle Routen.
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
   // Nur HTTPS, 2 Jahre, inkl. Subdomains; Voraussetzung fuer die HSTS-Preload-Liste.
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   // Kein MIME-Sniffing: Dateien nur mit ihrem deklarierten Content-Type ausfuehren.
@@ -39,15 +29,35 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   // Fremde Seiten sehen nur den Origin, nicht den vollen Pfad.
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Keine Kamera, kein Mikrofon, keine Ortung.
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Geraetefunktionen, die die Seite nicht braucht, sind abgeschaltet.
+  {
+    key: "Permissions-Policy",
+    value:
+      "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()",
+  },
   // Eigenes Browsing-Context-Fenster, kein Zugriff durch geoeffnete Popups.
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // Fremde Seiten duerfen Fotos und Videos nicht direkt einbinden.
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+  // Keine Freigaben fuer alte Plugins (Flash, PDF).
+  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
 ];
 
 const nextConfig: NextConfig = {
+  // Kein Hinweis auf das Framework in den Antworten.
+  poweredByHeader: false,
+  // next/image wird nicht benutzt; der Bild-Endpunkt nimmt nichts an.
+  images: { unoptimized: true },
+  // Eigene 404-Seite trotz zweier Root-Layouts (src/app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
+
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: FILES, headers: [{ key: "Content-Security-Policy", value: fileCsp }] },
+      // Das Vorschaubild muessen Chats und soziale Netzwerke zeigen koennen.
+      { source: "/opengraph-image", headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }] },
+    ];
   },
 
   // Alte URLs der statischen Site auf die neuen Routen umleiten.

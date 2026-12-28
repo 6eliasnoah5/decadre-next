@@ -5,7 +5,7 @@ import { useState } from "react";
 // Video-Einbettung erst auf Klick (Zwei-Klick-Loesung): vorher wird keine
 // Verbindung zu Vimeo oder YouTube aufgebaut. Ohne videoUrl rendert die
 // Detailseite stattdessen den Platzhalter "[ video folgt ]".
-// Die Hosts muessen in der CSP unter frame-src stehen (next.config.ts).
+// Die Hosts muessen in der CSP unter frame-src stehen (src/lib/csp.ts).
 
 export default function VideoEmbed({
   url,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { HOME_PATHS, type LocalePaths } from "@/lib/i18n-meta";
+import { getSections } from "@/lib/sections";
 import { INSTAGRAM_URL } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
 import ScrollSpy from "@/components/ScrollSpy";
@@ -12,19 +13,6 @@ import LocalClock from "@/components/LocalClock";
 // Gemeinsamer Rahmen der Site-Seiten (Startseite, Notizen): Header mit
 // Navigation und Sprachumschalter, mobiles Menue, Footer.
 // Texte aus messages/<locale>.json, Sektions-IDs je Sprache.
-
-type Section = { id: string; num: string; label: string; inHeader: boolean };
-
-async function getSections(locale: Locale): Promise<Section[]> {
-  const t = await getTranslations({ locale, namespace: "sections" });
-  const keys = t.raw("order") as string[];
-  return keys.map((key) => ({
-    id: t(`${key}.id`),
-    num: t(`${key}.num`),
-    label: t(`${key}.label`),
-    inHeader: t.raw(`${key}.inHeader`) === true,
-  }));
-}
 
 export async function SiteHeaderBar({
   locale,
@@ -78,7 +66,7 @@ export async function SiteHeaderBar({
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "footer" });
   return (
-    <footer>
+    <footer className="ink">
       <div className="ftr">
         <div><b>{t("brand")}</b> {t("left")}</div>
         <div className="center"><LocalClock clockId="clock" /></div>

@@ -1,0 +1,4 @@
+Contact: mailto:hello@decadre.studio
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://www.decadre.studio/.well-known/security.txt

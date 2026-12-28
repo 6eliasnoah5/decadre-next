@@ -1,93 +1,109 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { useAppStore, type CursorMode } from "@/store/useAppStore";
 import { useMotionCapability } from "@/hooks/useMotionCapability";
 
-// Cursor: leerer 24px-Kreis mit 1px Rand in --color-fg, ohne Blend-Modus
-// (die Seite hat nur einen Hintergrund). Folgt dem Zeiger verzoegert per
-// gsap.quickTo. Ueber Links, Buttons und Elementen mit data-cursor="fill"
-// waechst er auf 56px und fuellt sich. Zustand ueber cursorMode im Store,
-// gesetzt von einer zentralen Delegation (keine Listener pro Komponente).
+// Cursor als Sucher: ein Punkt sitzt genau auf dem Zeiger, vier Ecken folgen
+// verzoegert. Ueber Links, Buttons und data-cursor="fill" legen sich die
+// Ecken um das Element. data-cursor="none" blendet sie aus (Hero-Rahmen, der
+// eigene Ecken hat). Eine zentrale Delegation, keine Listener pro Element.
+// Alles, was sich pro Frame aendert, wird direkt ans DOM geschrieben.
 //
 // Nicht gerendert bei Touch oder reduced motion; dann bleibt der native Cursor.
+
+const SIZE = 28;
+const PADDING = 6;
 
 export default function Cursor() {
   const { isTouch, reducedMotion } = useMotionCapability();
   if (isTouch || reducedMotion) return null;
-  return <CursorCircle />;
+  return <CursorFrame />;
 }
 
-function modeFor(target: EventTarget | null): CursorMode {
-  if (!(target instanceof Element)) return "default";
-  return target.closest('[data-cursor="fill"], a, button') ? "fill" : "default";
-}
-
-function CursorCircle() {
-  const ref = useRef<HTMLDivElement>(null);
-  const cursorMode = useAppStore((s) => s.cursorMode);
-  const setCursorMode = useAppStore((s) => s.setCursorMode);
-  const [visible, setVisible] = useState(false);
+function CursorFrame() {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Nur mit feinem Zeiger und Hover; sonst bleibt der native Cursor.
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const el = ref.current;
-    if (!el) return;
+    const frame = frameRef.current;
+    const dot = dotRef.current;
+    if (!frame || !dot) return;
     const root = document.documentElement;
     root.classList.add("has-cursor");
 
-    gsap.set(el, { xPercent: -50, yPercent: -50 });
-    const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3" });
+    const pointer = { x: 0, y: 0 };
+    const cur = { x: 0, y: 0, w: SIZE, h: SIZE };
+    let target: Element | null = null;
     let placed = false;
 
+    const setVisible = (visible: boolean) => {
+      frame.dataset.visible = dot.dataset.visible = String(visible);
+    };
+    const tick = (_time: number, delta: number) => {
+      if (!placed) return;
+      const goal = { x: pointer.x - SIZE / 2, y: pointer.y - SIZE / 2, w: SIZE, h: SIZE };
+      if (target?.isConnected) {
+        const r = target.getBoundingClientRect();
+        goal.x = r.left - PADDING;
+        goal.y = r.top - PADDING;
+        goal.w = r.width + PADDING * 2;
+        goal.h = r.height + PADDING * 2;
+      }
+      // unabhaengig von der Bildrate
+      const k = 1 - Math.exp(-delta / 60);
+      cur.x += (goal.x - cur.x) * k;
+      cur.y += (goal.y - cur.y) * k;
+      cur.w += (goal.w - cur.w) * k;
+      cur.h += (goal.h - cur.h) * k;
+      frame.style.transform = `translate(${cur.x}px, ${cur.y}px)`;
+      frame.style.width = `${cur.w}px`;
+      frame.style.height = `${cur.h}px`;
+    };
+
     const onMove = (e: PointerEvent) => {
-      // Erste Bewegung: direkt an den Zeiger setzen, dann einblenden.
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
       if (!placed) {
-        gsap.set(el, { x: e.clientX, y: e.clientY });
+        cur.x = e.clientX - SIZE / 2;
+        cur.y = e.clientY - SIZE / 2;
         placed = true;
       }
-      xTo(e.clientX);
-      yTo(e.clientY);
       setVisible(true);
     };
-    const onOver = (e: PointerEvent) => setCursorMode(modeFor(e.target));
+    const onOver = (e: PointerEvent) => {
+      const el = e.target instanceof Element ? e.target.closest("[data-cursor], a, button") : null;
+      const none = el?.getAttribute("data-cursor") === "none";
+      target = none ? null : el;
+      frame.dataset.mode = none ? "none" : el ? "fill" : "default";
+    };
     // Zeiger verlaesst das Fenster: relatedTarget ist dann null.
     const onOut = (e: PointerEvent) => {
-      if (!e.relatedTarget) {
-        setVisible(false);
-        setCursorMode("default");
-      }
+      if (e.relatedTarget) return;
+      target = null;
+      setVisible(false);
     };
-    const onDown = () => gsap.to(el, { scale: 0.85, duration: 0.12, ease: "power2.out" });
-    const onUp = () => gsap.to(el, { scale: 1, duration: 0.3, ease: "power3.out" });
 
+    gsap.ticker.add(tick);
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerover", onOver);
     document.addEventListener("pointerout", onOut);
-    window.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointerup", onUp);
     return () => {
+      gsap.ticker.remove(tick);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerover", onOver);
       document.removeEventListener("pointerout", onOut);
-      window.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointerup", onUp);
       root.classList.remove("has-cursor");
-      gsap.killTweensOf(el);
-      setCursorMode("default");
     };
-  }, [setCursorMode]);
+  }, []);
 
   return (
-    <div
-      ref={ref}
-      className="cursor"
-      aria-hidden="true"
-      data-visible={visible ? "true" : "false"}
-      data-mode={cursorMode}
-    />
+    <>
+      <div ref={frameRef} className="cursor" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+    </>
   );
 }

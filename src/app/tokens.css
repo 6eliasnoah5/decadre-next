@@ -1,23 +1,64 @@
 /* ============================================================
    TOKENS — change these to retune the system
    Gemeinsame Quelle fuer globals.css (site) und legal.css (legal).
-   Eine Flaeche (Papier), eine Schriftfarbe (Tinte).
+   Papier und Tinte.
    ============================================================ */
 :root {
   /* colors -------------------------------------------------- */
-  --color-bg:       #F2F1ED;   /* Papier, minimal entsaettigt   */
-  --color-fg:       #111111;   /* Tinte                          */
+  --color-bg:       #EEEEEE;   /* Papier: helles, neutrales Grau */
+  --color-fg:       #111111;   /* Tinte: fast schwarz           */
+
+  /* Papier minus Tinte: ergibt mit mix-blend-mode difference auf Papier genau
+     Tinte und wird auf dunklen Fotos hell. Nur fuer die Schrift im Hero. */
+  --color-invert:   #DDDDDD;
 
   /* alpha derivatives of --color-fg (NOT separate colors) -- */
-  --color-fg-60: rgba(17, 17, 17, 0.60);   /* meta / captions */
+  --color-fg-60: rgba(17, 17, 17, 0.66);   /* meta / captions */
   --color-fg-40: rgba(17, 17, 17, 0.40);   /* inactive        */
-  --color-fg-15: rgba(17, 17, 17, 0.15);   /* hairline        */
+  --color-fg-15: rgba(17, 17, 17, 0.18);   /* hairline        */
+
+  /* Handy-Bildschirm im Kontakt (ContactPhone), sonst nirgends */
+  --phone-frame: #0B0B0B;
+  --phone-edge:  #5F5F5F;
+  --phone-light: #FFFFFF;
+  --phone-dark:  #121212;
+  --phone-blue:  #0068D6;
+  --phone-line:  rgba(18, 18, 18, 0.14);
+  --phone-glass: rgba(24, 24, 24, 0.42);
+  /* auf Apple-Geraeten die Systemschrift */
+  --font-phone: -apple-system, BlinkMacSystemFont, var(--font-body-src), system-ui, sans-serif;
+
+  /* Fotos: groesste Breite je Bildpixel. Auf hochaufloesenden Displays
+     kleiner, sonst werden sie weich (siehe MAX_STRETCH in HeroFrame.tsx). */
+  --photo-scale: 1;
 
   /* fonts -------------------------------------------------- */
   /* *-src setzt next/font, siehe src/app/fonts.ts */
   --font-display: var(--font-display-src), system-ui, sans-serif;
   --font-body:    var(--font-body-src), system-ui, sans-serif;
   --font-mono:    var(--font-mono-src), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Schriftgroessen. Neue Groessen nur hier, siehe DESIGN.md -- */
+  --text-xs:          11px;                      /* kleinste Mono-Labels    */
+  --text-sm:          13px;                      /* Mono: Labels, Navigation */
+  --text-md:          17px;                      /* Fliesstext              */
+  --text-lg:          24px;                      /* Kacheltitel, Rolle      */
+  --text-read:        clamp(23px, 2.5vw, 40px);  /* grosser Lesetext        */
+  --text-statement:   clamp(30px, 4.4vw, 76px);  /* Kernaussage             */
+  --text-next:        clamp(40px, 6vw, 96px);    /* Link naechstes Projekt  */
+  --text-title-stack: clamp(48px, 7vw, 120px);   /* mehrzeilige Ueberschrift */
+  --text-title:       clamp(56px, 8vw, 140px);   /* Abschnittsueberschrift  */
+  --text-menu:        clamp(48px, 14vw, 120px);  /* mobiles Menue           */
+  --text-contact:     clamp(72px, 14vw, 232px);  /* Kontaktlink             */
+  --text-hero:        clamp(64px, min(17vw, 27vh), 340px);
+  --text-brand:       17px;
+
+  /* Laufweiten ---------------------------------------------- */
+  --track-mono:    0.02em;
+  --track-body:    -0.011em;
+  --track-read:    -0.02em;
+  --track-tight:   -0.03em;
+  --track-display: -0.05em;
 
   /* layout ------------------------------------------------- */
   --max-width:             1440px;
@@ -53,8 +94,39 @@
   :root { --pad-x: 24px; }
 }
 
+@media (max-width: 700px) {
+  :root { --text-brand: 15px; }
+}
+/* kleine Telefone: einzeilige Titel passen bis 320px ins Raster */
+@media (max-width: 480px) {
+  :root {
+    --text-hero:        25vw;
+    --text-title:       clamp(44px, 14vw, 72px);
+    --text-title-stack: clamp(36px, 12vw, 120px);
+    --text-contact:     clamp(30px, 11vw, 72px);
+  }
+}
+
 /* very small phones — tightest side padding (later than the 768
    query, so this 16px wins at ≤374px) */
 @media (max-width: 374px) {
   :root { --pad-x: 16px; }
 }
+
+/* Tintenflaeche (Kontakt, Footer): Papier und Tinte vertauscht */
+.ink {
+  --color-bg:    #111111;
+  --color-fg:    #EEEEEE;
+  --color-fg-60: rgba(238, 238, 238, 0.66);
+  --color-fg-40: rgba(238, 238, 238, 0.50);
+  --color-fg-15: rgba(238, 238, 238, 0.18);
+}
+
+/* auf dem Film (Kontakt) braucht Nebentext mehr Kontrast */
+.section--film.ink {
+  --color-fg-60: rgba(238, 238, 238, 0.88);
+  --color-fg-15: rgba(238, 238, 238, 0.34);
+}
+
+@media (min-resolution: 1.6dppx) { :root { --photo-scale: 0.75; } }
+@media (min-resolution: 2.5dppx) { :root { --photo-scale: 0.5; } }

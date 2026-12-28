@@ -18,9 +18,9 @@ button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer
 /* scroll-behavior: smooth entfernt: kollidiert mit Lenis, Anker-Links scrollt Lenis */
 body {
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: var(--text-md);
   line-height: 1.45;
-  letter-spacing: -0.011em;
+  letter-spacing: var(--track-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -73,13 +73,13 @@ body.is-loaded { opacity: 1; }
 .hdr__brand {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 17px;
-  letter-spacing: -0.03em;
+  font-size: var(--text-brand);
+  letter-spacing: var(--track-tight);
   white-space: nowrap;
 }
 .hdr__back {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 4px 2px;
   white-space: nowrap;
   text-decoration: none;
@@ -88,7 +88,6 @@ body.is-loaded { opacity: 1; }
 }
 .hdr__back:hover, .hdr__back:focus-visible { opacity: 1; }
 @media (max-width: 700px) {
-  .hdr__brand { font-size: 15px; }
 }
 
 /* ============ MAIN ============ */
@@ -102,16 +101,16 @@ main { padding-top: 96px; }
   align-items: baseline;
   margin-bottom: 48px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .section-head__num,
-.section-head__lbl { white-space: nowrap; letter-spacing: 0.02em; }
-.section-head__hint { color: var(--color-fg-60); font-size: 11px; letter-spacing: 0.02em; text-align: right; white-space: nowrap; }
+.section-head__lbl { white-space: nowrap; letter-spacing: var(--track-mono); }
+.section-head__hint { color: var(--color-fg-60); font-size: var(--text-xs); letter-spacing: var(--track-mono); text-align: right; white-space: nowrap; }
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(56px, 8vw, 140px);
+  font-size: var(--text-title);
   line-height: 0.9;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--track-display);
   font-weight: 600;
   margin: 0;
   text-wrap: balance;
@@ -129,14 +128,14 @@ main { padding-top: 96px; }
   flex-direction: column;
   gap: 20px;
   max-width: 60ch;
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1.55;
 }
 .legal__copy p { margin: 0; text-wrap: pretty; }
 .legal__copy h3 {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: var(--text-xs);
+  letter-spacing: var(--track-mono);
   font-weight: 400;
   color: var(--color-fg-60);
   margin: 24px 0 4px;
@@ -145,8 +144,8 @@ main { padding-top: 96px; }
 
 .legal__meta {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: var(--text-xs);
+  letter-spacing: var(--track-mono);
   color: var(--color-fg-60);
   display: flex;
   flex-direction: column;
@@ -168,8 +167,8 @@ main { padding-top: 96px; }
   align-items: end;
   border-top: 1px solid var(--color-fg-15);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: var(--text-xs);
+  letter-spacing: var(--track-mono);
   color: var(--color-fg-60);
 }
 .ftr b { color: var(--color-fg); font-weight: 400; white-space: nowrap; }
@@ -179,8 +178,8 @@ main { padding-top: 96px; }
 .ftr__base {
   padding: 0 var(--pad-x) 24px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: var(--text-xs);
+  letter-spacing: var(--track-mono);
   color: var(--color-fg-40);
 }
 @media (max-width: 700px) {
@@ -214,35 +213,31 @@ img, svg { max-width: 100%; }
 /* tablet- und 374px-Padding: siehe tokens.css */
 
 /* ============================================================
-   CURSOR — leerer Kreis in Tinte, gefuellt ueber Links/Buttons
-   Position setzt GSAP (transform), Groesse/Fuellung per data-mode.
+   CURSOR — Sucher: Punkt auf dem Zeiger, vier Ecken folgen und legen
+   sich um Links und Buttons. Lage und Groesse setzt Cursor.tsx.
+   difference: in Papier auf Tinte und in Tinte auf Papier sichtbar.
    ============================================================ */
-.cursor {
+.cursor,
+.cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
   pointer-events: none;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--color-fg);
-  border-radius: 50%;
-  background-color: transparent;
+  color: var(--color-bg);
+  mix-blend-mode: difference;
   opacity: 0;
-  transition:
-    width 300ms var(--ease),
-    height 300ms var(--ease),
-    background-color 300ms var(--ease),
-    border-color 300ms var(--ease),
-    opacity 200ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
-.cursor[data-visible="true"] { opacity: 1; }
-.cursor[data-mode="fill"] {
-  width: 56px;
-  height: 56px;
-  background-color: var(--color-fg);
-  border-color: transparent;
-}
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: currentColor; }
+.cursor[data-visible="true"],
+.cursor-dot[data-visible="true"] { opacity: 1; }
+.cursor[data-mode="none"] { opacity: 0; }
+.cursor i { position: absolute; width: 8px; height: 8px; border: 0 solid currentColor; }
+.cursor i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.cursor i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.cursor i:nth-child(3) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.cursor i:nth-child(4) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
 /* nativen Cursor nur ausblenden, wenn der eigene laeuft */
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor,
