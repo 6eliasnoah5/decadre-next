@@ -100,6 +100,11 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               <span>{project.role[locale]}</span>
             </p>
 
+            <p className="project__role">
+              <span className="project__label">{t("project.fundingLabel")}</span>
+              <span>{project.funding[locale]}</span>
+            </p>
+
             <section className="project__credits" aria-labelledby="credits-title">
               <h2 className="project__label" id="credits-title">{t("project.credits")}</h2>
               <dl className="credits">

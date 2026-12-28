@@ -56,6 +56,13 @@
       "Looking where",
       "no one else does."
     ],
+    "summary": [
+      "Décadre makes visible what should be shown and isn't heard enough.",
+      "It can be as small as an animal sanctuary or as big as the crises of world politics. It has to be made well enough that people look.",
+      "I'm Elias Noah Nies, producer. I work with film, photography and text.",
+      "Whoever funds or commissions a project is named alongside it. That shows what was made independently and what was a commission."
+    ],
+    "more": "[ + read more ]",
     "body": [
       "Décadre means shifting the frame. Stepping out of the one someone else has set, because what matters isn't in it.",
       "I'm Elias Noah Nies. Producer.",
@@ -90,12 +97,16 @@
     "videoLoad": "[ ▶ load video ]",
     "videoNote": "loading sends data to {host}.",
     "roleLabel": "my role",
+    "fundingLabel": "funding / commission",
     "credits": "Credits",
     "next": "next project"
   },
   "contact": {
     "title": "Contact.",
     "big": "[ → write me ]",
+    "joinText": "I'm looking for people to make projects with: research, writing, camera, sound, editing, photography. Tell me what you do and what you want to work on.",
+    "joinLink": "[ → join in ]",
+    "joinSubject": "Join in",
     "meta": [
       {
         "label": "email",

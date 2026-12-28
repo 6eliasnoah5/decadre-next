@@ -20,6 +20,9 @@ export type Project = {
   /** Mono-Beschriftung, daher klein geschrieben */
   format: { de: string; en: string };
   role: { de: string; en: string };
+  /** Wer das Projekt finanziert oder beauftragt hat, sonst "eigenfinanziert".
+   *  Pflicht: die Startseite sagt diese Offenlegung zu. */
+  funding: { de: string; en: string };
   /** 2-4 Saetze */
   synopsis: { de: string; en: string };
   /** Vimeo- oder YouTube-Embed-URL */
@@ -39,6 +42,7 @@ const PROJECTS: Project[] = [
     year: 2026,
     format: { de: "kurzfilm", en: "short film" },
     role: { de: "Producer", en: "Producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Ein Kurzfilm über eine Nacht, in der nichts passiert und trotzdem alles kippt. Gedreht an drei Orten in vier Tagen. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A short film about a night in which nothing happens and everything still shifts. Shot in three locations over four days. This text is a placeholder and will be replaced.",
@@ -65,6 +69,7 @@ const PROJECTS: Project[] = [
     year: 2025,
     format: { de: "musikvideo", en: "music video" },
     role: { de: "Producer", en: "Producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Ein Musikvideo in einer einzigen Einstellung. Die Kamera bleibt, die Menschen gehen. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A music video in a single take. The camera stays, the people leave. This text is a placeholder and will be replaced.",
@@ -89,6 +94,7 @@ const PROJECTS: Project[] = [
     year: 2025,
     format: { de: "kampagne", en: "campaign" },
     role: { de: "Producer, Herstellungsleitung", en: "Producer, line producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Eine Kampagne aus Film und Fotografie, entstanden an einem Drehtag mit zwei Teams. Ein Motiv, zwei Medien, ein Zeitplan. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A campaign in film and photography, made on a single shoot day with two crews. One subject, two media, one schedule. This text is a placeholder and will be replaced.",
@@ -117,6 +123,7 @@ const PROJECTS: Project[] = [
     year: 2024,
     format: { de: "dokumentarfilm", en: "documentary" },
     role: { de: "Producer", en: "Producer" },
+    funding: { de: "Platzhalter", en: "Placeholder" },
     synopsis: {
       de: "Ein Dokumentarfilm über einen Ort, der im Winter verschwindet. Ohne Kommentar, ohne Musik. Gedreht über ein Jahr. Der Text ist ein Platzhalter und wird ersetzt.",
       en: "A documentary about a place that disappears in winter. No narration, no score. Filmed over one year. This text is a placeholder and will be replaced.",

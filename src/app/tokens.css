@@ -19,6 +19,27 @@
   --font-body:    var(--font-body-src), system-ui, sans-serif;
   --font-mono:    var(--font-mono-src), ui-monospace, "SF Mono", Menlo, monospace;
 
+  /* Schriftgroessen. Neue Groessen nur hier, siehe DESIGN.md -- */
+  --text-xs:          11px;                      /* kleinste Mono-Labels    */
+  --text-sm:          13px;                      /* Mono: Labels, Navigation */
+  --text-md:          17px;                      /* Fliesstext              */
+  --text-lg:          24px;                      /* Kacheltitel, Rolle      */
+  --text-read:        clamp(23px, 2.5vw, 40px);  /* grosser Lesetext        */
+  --text-next:        clamp(40px, 6vw, 96px);    /* Link naechstes Projekt  */
+  --text-title-stack: clamp(48px, 7vw, 120px);   /* mehrzeilige Ueberschrift */
+  --text-title:       clamp(56px, 8vw, 140px);   /* Abschnittsueberschrift  */
+  --text-menu:        clamp(48px, 14vw, 120px);  /* mobiles Menue           */
+  --text-contact:     clamp(72px, 14vw, 232px);  /* Kontaktlink             */
+  --text-hero:        clamp(64px, min(17vw, 27vh), 340px);
+  --text-brand:       17px;
+
+  /* Laufweiten ---------------------------------------------- */
+  --track-mono:    0.02em;
+  --track-body:    -0.011em;
+  --track-read:    -0.02em;
+  --track-tight:   -0.03em;
+  --track-display: -0.05em;
+
   /* layout ------------------------------------------------- */
   --max-width:             1440px;
   --gutter:                24px;
@@ -51,6 +72,19 @@
    clobbers the mobile --pad-x set in the earlier 768 query) */
 @media (min-width: 769px) and (max-width: 1024px) {
   :root { --pad-x: 24px; }
+}
+
+@media (max-width: 700px) {
+  :root { --text-brand: 15px; }
+}
+/* kleine Telefone: einzeilige Titel passen bis 320px ins Raster */
+@media (max-width: 480px) {
+  :root {
+    --text-hero:        25vw;
+    --text-title:       clamp(44px, 14vw, 72px);
+    --text-title-stack: clamp(36px, 12vw, 120px);
+    --text-contact:     clamp(30px, 11vw, 72px);
+  }
 }
 
 /* very small phones — tightest side padding (later than the 768

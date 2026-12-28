@@ -16,6 +16,9 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   Listentitel. Fliesstext und Ueberschriften normal.
 - Kommentare und Commit-Messages auf Deutsch.
 
+- Design-System: `DESIGN.md`. Vor jeder Gestaltungsaenderung lesen. Farben,
+  Schriftgroessen und Laufweiten nur als Token aus `src/app/tokens.css`.
+
 ## Architektur
 - Zwei Root-Layouts unter `src/app/[locale]/`: `(site)` mit globals.css,
   `(legal)` mit legal.css. Beide binden `src/app/Providers.tsx` ein;
@@ -37,7 +40,8 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   [ 02 ]; Nummern und Auswahl nur in `src/lib/sections.ts`.
   Keine Laufschrift. Abschnittskopf: Nummer, Ueberschrift
   und hint auf einer Grundlinie (Grid-Baseline, keine Pixelwerte).
-- Projekte: Daten nur in `src/lib/content.ts` (Typ `Project`). Galerie in
+- Projekte: Daten nur in `src/lib/content.ts` (Typ `Project`), Finanzierung
+  oder Auftraggeber (`funding`) ist Pflicht. Galerie in
   `src/components/Gallery.tsx` (Endlosschleife, Klone nach Viewportbreite,
   kein Selbstlauf; bei reduced motion nativ), Detailseiten unter
   `src/app/[locale]/(site)/projekte/[slug]` (en: /en/projects/[slug]).

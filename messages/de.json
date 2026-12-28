@@ -56,6 +56,13 @@
       "Da hinsehen,",
       "wo es keiner tut."
     ],
+    "summary": [
+      "Décadre macht sichtbar, was gezeigt werden sollte und zu wenig Gehör findet.",
+      "Das kann klein sein wie ein Gnadenhof oder groß wie die Krisen der Weltpolitik. Es muss so gut gemacht sein, dass Leute hinsehen.",
+      "Ich bin Elias Noah Nies, Producer. Ich arbeite mit Film, Foto und Text.",
+      "Wer ein Projekt finanziert oder beauftragt, steht dabei. So ist erkennbar, was unabhängig entstanden ist und was ein Auftrag war."
+    ],
+    "more": "[ + mehr lesen ]",
     "body": [
       "Décadre heißt: den Ausschnitt verschieben. Raus aus dem Rahmen, den jemand anderes gesetzt hat, weil das Entscheidende darin nicht vorkommt.",
       "Ich bin Elias Noah Nies. Producer.",
@@ -90,12 +97,16 @@
     "videoLoad": "[ ▶ video laden ]",
     "videoNote": "beim laden werden daten an {host} übertragen.",
     "roleLabel": "meine rolle",
+    "fundingLabel": "finanzierung / auftrag",
     "credits": "Credits",
     "next": "nächstes projekt"
   },
   "contact": {
     "title": "Kontakt.",
     "big": "[ → schreib mir ]",
+    "joinText": "Ich suche Leute, die Projekte mit umsetzen: Recherche, Text, Kamera, Ton, Schnitt, Fotografie. Schreib mir, was du machst und woran du arbeiten willst.",
+    "joinLink": "[ → mitmachen ]",
+    "joinSubject": "Mitmachen",
     "meta": [
       {
         "label": "email",

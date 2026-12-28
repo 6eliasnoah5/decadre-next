@@ -13,15 +13,14 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // (html[data-reading]); sonst steht der Text ganz in Tinte und das Portrait
 // unbeschnitten daneben.
 
-// Vergroesserung und Mittelpunkt (Prozent des Bildes) je Absatz. Absatz 2
-// ("Ich bin Elias Noah Nies") zeigt das ganze Portrait.
+// Vergroesserung und Mittelpunkt (Prozent des Bildes) je Absatz der
+// Zusammenfassung. Absatz 3 ("Ich bin Elias Noah Nies") zeigt das ganze
+// Portrait.
 const CROPS: [scale: number, x: number, y: number][] = [
   [2, 47, 34],
-  [1, 50, 50],
   [1.8, 80, 40],
+  [1, 50, 50],
   [2, 40, 88],
-  [1.5, 50, 20],
-  [1.9, 45, 50],
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -56,7 +55,12 @@ export default function ReadingFocus() {
           onEnterBack: () => show(i),
         });
       });
+      // Aufklappen aendert die Seitenhoehe, alle Trigger neu messen
+      const more = document.querySelector<HTMLDetailsElement>(".about__more");
+      const refresh = () => ScrollTrigger.refresh();
+      more?.addEventListener("toggle", refresh);
       return () => {
+        more?.removeEventListener("toggle", refresh);
         delete root.dataset.reading;
         items.forEach((el) => el.removeAttribute("data-active"));
         if (count) count.textContent = "";

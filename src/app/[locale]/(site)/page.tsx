@@ -119,7 +119,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             )}
             <div className="about__body">
               <div className="about__copy">
-                {paragraphs(t.raw("decadre.body") as string[])}
+                {paragraphs(t.raw("decadre.summary") as string[])}
+                {/* Ausfuehrlicher Text, klappt auch ohne JS auf */}
+                <details className="about__more">
+                  <summary data-cursor="fill">{t("decadre.more")}</summary>
+                  {(t.raw("decadre.body") as string[]).map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+                </details>
                 <p className="work__note">{t("decadre.keywords")}</p>
               </div>
               <div className="about__slot">
@@ -171,6 +176,17 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             <p className="contact__big">
               <MagneticLink href={`mailto:${CONTACT_EMAIL}`} split>{t("contact.big")}</MagneticLink>
             </p>
+
+            {/* Aufruf an Leute, die Projekte mit umsetzen wollen */}
+            <div className="join">
+              <p className="join__text" data-split="">{t("contact.joinText")}</p>
+              <a
+                className="join__link"
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("contact.joinSubject"))}`}
+              >
+                {t("contact.joinLink")}
+              </a>
+            </div>
 
             {/* Eintraege im Raster (mobil zwei Spalten). Ein leerer
                 Wert laesst die Zelle stehen, damit das Raster nicht umbricht. */}
