@@ -28,7 +28,8 @@ richtig, wenn sie einen Ausschnitt verschiebt, öffnet oder schließt.
 - Keine weiteren Farben, keine Schatten, keine Verläufe, keine runden Ecken.
 
 ## Bilder
-- Fotos stehen nur im Einstieg (`src/lib/photos.ts`), sonst nirgends. Einzelne
+- Fotos stehen nur im Einstieg (`src/lib/photos.ts`) und als Hintergrund des
+  Handy-Bildschirms (Reiter, abgedunkelt), sonst nirgends. Einzelne
   Projekte bringen eigene Bilder mit.
 - Alle in Schwarz-Weiß mit gleichem Look: tiefes, nicht ganz geschlossenes
   Schwarz, Weiß bei etwa 236, sichtbares Filmkorn. Grün eher dunkel umsetzen.
@@ -92,7 +93,8 @@ auf dem Handy kleiner, damit „Datenschutz.“ in eine Zeile passt.
 - Ohne JavaScript und bei reduzierter Bewegung ist alles sofort sichtbar.
 - Scroll-Effekte sparsam: höchstens einer je Abschnitt, immer als
   verschobener oder geöffneter Ausschnitt. Kein Effekt hält das Scrollen an.
-- Alles Ziehbare geht auch mit der Tastatur und blockiert das Scrollen nicht.
+- Alles Ziehbare geht auch mit der Tastatur und blockiert das Scrollen nicht:
+  Am Rand angekommen, scrollt dieselbe Bewegung die Seite weiter.
 
 ## Etwas Neues bauen
 1. Vorhandenen Baustein und vorhandene Tokens verwenden.
