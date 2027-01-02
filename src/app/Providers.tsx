@@ -5,6 +5,7 @@ import SmoothScroll from "@/providers/SmoothScroll";
 import { useMotionCapability } from "@/hooks/useMotionCapability";
 import { useAppStore } from "@/store/useAppStore";
 import Cursor from "@/components/Cursor";
+import PageViews from "@/components/PageViews";
 
 // Gemeinsamer Client-Rahmen fuer beide Root-Layouts (site) und (legal).
 // Alles, was seitenweit laeuft (Scroll, Cursor, globaler State), haengt
@@ -32,6 +33,8 @@ export default function Providers({ children }: { children: ReactNode }) {
       {children}
       {/* Custom-Cursor, nur feiner Zeiger ohne reduced motion */}
       <Cursor />
+      {/* Anonyme Aufrufstatistik, ohne Cookies */}
+      <PageViews />
     </>
   );
 }

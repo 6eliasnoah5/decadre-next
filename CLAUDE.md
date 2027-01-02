@@ -82,6 +82,9 @@ Design und Inhalt werden NACH der Architektur ueberarbeitet.
   Inline-Scripts ohne Nonce, keine `style`-Attribute im HTML, keine externen
   Hosts. Uebrige Header und die CSP fuer Dateien in `next.config.ts`; matcher
   des Proxys und `FILES` dort zusammen aendern. 404: `NotFoundText.tsx`.
+- Statistik: Vercel Web Analytics ohne Paket (`src/components/PageViews.tsx`),
+  nur ueber die eigene Domain, ohne URL-Parameter, aus bei Global Privacy
+  Control und Do Not Track. Aenderungen mit der Datenschutzerklaerung abgleichen.
 - `public/.well-known/security.txt` vor dem Ablaufdatum (Dezember 2027)
   erneuern.
 - Die Seite muss ohne JS vollstaendig sichtbar sein.

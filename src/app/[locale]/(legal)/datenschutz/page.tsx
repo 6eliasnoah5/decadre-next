@@ -44,10 +44,14 @@ export default function Datenschutz() {
                    Telefon: 0172 6916961</p>
 
                 <h3>allgemeines</h3>
-                <p>Der Schutz personenbezogener Daten ist mir ein wichtiges Anliegen. Diese Website ist eine reine Informationsseite. Es werden keine Cookies gesetzt, kein Tracking eingesetzt und keine Analyse-Tools verwendet. Personenbezogene Daten werden nur in dem technisch notwendigen Umfang verarbeitet, der für den Betrieb der Website erforderlich ist.</p>
+                <p>Der Schutz personenbezogener Daten ist mir ein wichtiges Anliegen. Diese Website ist eine reine Informationsseite. Es werden keine Cookies gesetzt und keine Profile über Besucherinnen und Besucher erstellt. Die Aufrufe der Seite werden nur anonym gezählt (siehe „aufrufstatistik“). Personenbezogene Daten werden nur in dem technisch notwendigen Umfang verarbeitet, der für den Betrieb der Website erforderlich ist.</p>
 
                 <h3>server-logfiles und hosting</h3>
                 <p>Diese Website wird bei Vercel Inc. (340 S Lemon Ave #4133, Walnut, CA 91789, USA) gehostet. Beim Aufruf der Website verarbeitet der Hosting-Anbieter automatisch technische Informationen, die Ihr Browser übermittelt (insbesondere IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, verwendeter Browser und Betriebssystem). Diese Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zur Gewährleistung eines sicheren und stabilen Betriebs der Website. Die Datenübermittlung in die USA ist durch entsprechende Garantien (Standardvertragsklauseln) abgesichert.</p>
+
+                <h3>aufrufstatistik</h3>
+                <p>Um zu sehen, wie oft diese Website aufgerufen wird und worüber Besucherinnen und Besucher zu ihr finden, nutze ich Vercel Web Analytics, einen Dienst des Hosting-Anbieters Vercel Inc. Erfasst werden Zeitpunkt, aufgerufene Seite (ohne angehängte Parameter), die zuvor besuchte Seite (Referrer), der ungefähre Standort (Land, Region, Stadt), Gerätetyp, Betriebssystem und Browser. Es werden keine Cookies gesetzt. Um mehrere Aufrufe desselben Tages zu erkennen, bildet Vercel aus der Anfrage einen Kennwert (Hash), der nach 24 Stunden verworfen wird. Ich sehe nur zusammengefasste Zahlen und kann keine einzelnen Personen erkennen.</p>
+                <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, die Nutzung der Website zu verstehen und sie zu verbessern. Sie können der Erfassung widersprechen: Ist in Ihrem Browser „Global Privacy Control“ oder „Do Not Track“ eingeschaltet, wird die Statistik nicht geladen. Zur Übermittlung in die USA gilt das unter „server-logfiles und hosting“ Gesagte.</p>
 
                 <h3>schriftarten</h3>
                 <p>Die auf dieser Website verwendeten Schriftarten werden lokal vom Server dieser Website ausgeliefert. Es findet keine Verbindung zu Servern Dritter (etwa Google Fonts) statt. Beim Laden der Schriftarten werden keine personenbezogenen Daten an Dritte übertragen.</p>
@@ -62,14 +66,14 @@ export default function Datenschutz() {
                 <p>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Heilbronner Straße 35, 70191 Stuttgart.</p>
 
                 <h3>stand</h3>
-                <p>Diese Datenschutzerklärung wird bei Bedarf aktualisiert, insbesondere bei Änderungen der angebotenen Funktionen (z. B. Einführung eines Kontaktformulars oder von Analyse-Tools).</p>
+                <p>Diese Datenschutzerklärung wird bei Bedarf aktualisiert, insbesondere bei Änderungen der angebotenen Funktionen (z. B. Einführung eines Kontaktformulars).</p>
 
               </div>
 
               <aside className="legal__meta">
                 <div><b>verantwortlich</b> — elias noah nies</div>
                 <div><b>cookies</b> — keine</div>
-                <div><b>tracking</b> — keines</div>
+                <div><b>statistik</b> — anonym</div>
                 <div><b>fragen</b> — <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
               </aside>
             </div>
